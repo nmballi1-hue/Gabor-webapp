@@ -5,35 +5,34 @@ Egyszerű webapp: belépés után mindketten felírhatjátok az ötleteiteket, �
 
 Technika: Cloudflare Pages (statikus oldal + Functions) és Cloudflare D1 (SQLite adatbázis). Ingyenes csomagban elfut.
 
-## Telepítés (egyszer, kb. 10 perc)
+## Telepítés böngészőből (telefonról is megy)
 
-Kell hozzá: Node.js 20+ és egy Cloudflare fiók.
+1. A kód legyen egy GitHub repóban (pl. `gabor-webapp`).
+2. dash.cloudflare.com → **Storage & Databases → D1** → Create → név: `otletek`.
+3. **Workers & Pages → Create → Pages → Connect to Git** → válaszd a repót.
+   Framework preset: None, Build command: üres, Build output directory: `public` → Save and Deploy.
+4. A Pages projektben **Settings → Bindings → Add → D1 database**: Variable name `DB`, database `otletek`.
+5. **Settings → Variables and Secrets → Add**, mindkettő típusa Secret:
+   - `USERS` = `daniel:Jelszo1,gabor:Jelszo2`
+   - `SESSION_SECRET` = hosszú véletlen szöveg
+6. **Deployments** → a legutóbbi → **Retry deployment**, hogy a beállítások érvénybe lépjenek.
+
+Az adatbázis táblája az első használatkor magától létrejön. Ezután minden push a `main` ágra automatikusan frissíti az oldalt.
+
+## Telepítés parancssorból (alternatíva)
 
 ```bash
-npm install
-npx wrangler login                       # megnyitja a böngészőt, engedélyezd
-
-npx wrangler d1 create otletek           # kiírja a database_id-t
-# -> másold be a database_id értékét a wrangler.toml-ba (IDE_JON_A_D1_ADATBAZIS_ID helyére)
-
-npm run db:init                          # létrehozza a táblát a felhőben
-
+npm install && npx wrangler login
+npx wrangler d1 create otletek      # database_id-t írd be a wrangler.toml.example-be, és nevezd át wrangler.toml-ra
 npx wrangler pages project create gabor-webapp --production-branch main
-
 npx wrangler pages secret put USERS --project-name gabor-webapp
-# érték pl.: daniel:ErősJelszó1,gabor:ErősJelszó2
-
 npx wrangler pages secret put SESSION_SECRET --project-name gabor-webapp
-# érték: egy hosszú véletlen szöveg, pl. az `openssl rand -hex 32` kimenete
-
-npm run deploy                           # kiírja az URL-t, pl. https://gabor-webapp.pages.dev
+npm run deploy
 ```
-
-Az URL-t és a haverod nevét/jelszavát küldd el neki, és már használhatja is.
 
 ## Felhasználók módosítása
 
-A `USERS` titkot írd felül új értékkel (`npx wrangler pages secret put USERS ...`), majd `npm run deploy`.
+A `USERS` titkot írd át a Cloudflare felületen, majd Retry deployment.
 Formátum: `nev:jelszo,nev2:jelszo2`. Aki kikerül a listából, azonnal kijelentkezik.
 
 ## Helyi futtatás
