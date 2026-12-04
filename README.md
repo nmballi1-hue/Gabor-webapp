@@ -1,5 +1,7 @@
 # Ötletek – közös ötletfal két embernek
 
+Élő oldal: https://gabor-webapp.pages.dev
+
 Egyszerű webapp: belépés után mindketten felírhatjátok az ötleteiteket, és látjátok a másikét is
 (szerző + dátum). Mindenki csak a saját ötletét tudja törölni.
 
