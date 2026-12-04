@@ -1,0 +1,4 @@
+# Felhasznalok: nev:jelszo, vesszovel elvalasztva
+USERS=daniel:titok1,gabor:titok2
+# Hosszu veletlen szoveg a session sutik alairasahoz
+SESSION_SECRET=valami-hosszu-veletlen-szoveg

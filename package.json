@@ -1,0 +1,13 @@
+{
+  "name": "gabor-webapp",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "db:init:local": "wrangler d1 execute otletek --local --file=schema.sql",
+    "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

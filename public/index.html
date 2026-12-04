@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ötletek</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7385; --accent:#2f6fde; --line:#e2e5ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  h1 { font-size: 1.5rem; margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  input, textarea { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; background:#fff; }
+  textarea { min-height: 90px; resize: vertical; }
+  button { font:inherit; padding:9px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  button.link { background:none; color:var(--muted); padding:0; font-size:.85rem; }
+  .meta { color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .author { font-weight:600; color:var(--accent); text-transform:capitalize; }
+  .idea h3 { margin:0 0 6px; font-size:1.05rem; }
+  .idea p { margin:0; white-space:pre-wrap; line-height:1.45; }
+  .error { color:#c0392b; min-height:1.2em; margin:0 0 8px; font-size:.9rem; }
+  .filters { display:flex; gap:6px; margin:18px 0 10px; flex-wrap:wrap; }
+  .filters button { background:#fff; color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
+  .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .empty { color:var(--muted); text-align:center; padding:30px 0; }
+  .hidden { display:none; }
+  #login { max-width: 340px; margin: 12vh auto 0; }
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card hidden">
+    <h1 style="margin-bottom:14px">Ötletek 💡</h1>
+    <form id="loginForm">
+      <input id="username" placeholder="Felhasználónév" autocomplete="username" required>
+      <input id="password" type="password" placeholder="Jelszó" autocomplete="current-password" required>
+      <p class="error" id="loginError"></p>
+      <button type="submit">Belépés</button>
+    </form>
+  </section>
+
+  <section id="app" class="hidden">
+    <header>
+      <h1>Ötletek 💡</h1>
+      <div><span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
+    </header>
+
+    <form id="ideaForm" class="card">
+      <input id="title" placeholder="Az ötlet címe" maxlength="200" required>
+      <textarea id="body" placeholder="Részletek (nem kötelező)" maxlength="5000"></textarea>
+      <p class="error" id="ideaError"></p>
+      <button type="submit">Ötlet mentése</button>
+    </form>
+
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let me = null, ideas = [], filter = "all";
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts,
+    headers: { "Content-Type": "application/json" },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== "/api/login") showLogin();
+  if (!res.ok) throw new Error(data.error || "Hiba történt");
+  return data;
+}
+
+function showLogin() { me = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+function showApp() {
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("who").textContent = me; loadIdeas();
+}
+
+function fmtDate(s) {
+  const d = new Date(s.replace(" ", "T") + "Z");
+  return d.toLocaleString("hu-HU", { year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+
+function render() {
+  const authors = [...new Set(ideas.map(i => i.author))].sort();
+  const opts = [["all", "Mind"], ...authors.map(a => [a, a])];
+  $("filters").innerHTML = "";
+  for (const [val, label] of opts) {
+    const b = document.createElement("button");
+    b.textContent = label + (val === "all" ? ` (${ideas.length})` : ` (${ideas.filter(i => i.author === val).length})`);
+    b.className = val === filter ? "on" : "";
+    b.style.textTransform = "capitalize";
+    b.onclick = () => { filter = val; render(); };
+    $("filters").appendChild(b);
+  }
+  const shown = filter === "all" ? ideas : ideas.filter(i => i.author === filter);
+  const list = $("list"); list.innerHTML = "";
+  if (!shown.length) { list.innerHTML = '<p class="empty">Még nincs ötlet. Írd be az elsőt!</p>'; return; }
+  for (const i of shown) {
+    const el = document.createElement("article");
+    el.className = "card idea";
+    el.innerHTML = '<div class="meta"><span><span class="author"></span> · <span class="date"></span></span></div><h3></h3><p></p>';
+    el.querySelector(".author").textContent = i.author;
+    el.querySelector(".date").textContent = fmtDate(i.created_at);
+    el.querySelector("h3").textContent = i.title;
+    el.querySelector("p").textContent = i.body;
+    if (i.author === me) {
+      const del = document.createElement("button");
+      del.className = "link"; del.textContent = "Törlés";
+      del.onclick = async () => {
+        if (!confirm("Biztosan törlöd ezt az ötletet?")) return;
+        try { await api(`/api/ideas/${i.id}`, { method: "DELETE" }); ideas = ideas.filter(x => x.id !== i.id); render(); }
+        catch (e) { alert(e.message); }
+      };
+      el.querySelector(".meta").appendChild(del);
+    }
+    list.appendChild(el);
+  }
+}
+
+async function loadIdeas() {
+  try { ideas = (await api("/api/ideas")).ideas; render(); }
+  catch (e) { $("list").innerHTML = ""; $("ideaError").textContent = e.message; }
+}
+
+$("loginForm").onsubmit = async (e) => {
+  e.preventDefault(); $("loginError").textContent = "";
+  try {
+    me = (await api("/api/login", { method: "POST", body: { username: $("username").value, password: $("password").value } })).user;
+    $("password").value = ""; showApp();
+  } catch (err) { $("loginError").textContent = err.message; }
+};
+
+$("logout").onclick = async () => { await api("/api/logout", { method: "POST" }).catch(() => {}); showLogin(); };
+
+$("ideaForm").onsubmit = async (e) => {
+  e.preventDefault(); $("ideaError").textContent = "";
+  try {
+    const { idea } = await api("/api/ideas", { method: "POST", body: { title: $("title").value, body: $("body").value } });
+    ideas.unshift(idea); $("title").value = ""; $("body").value = ""; render();
+  } catch (err) { $("ideaError").textContent = err.message; }
+};
+
+api("/api/me").then(d => { me = d.user; me ? showApp() : showLogin(); }).catch(showLogin);
+</script>
+</body>
+</html>

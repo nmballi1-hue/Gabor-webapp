@@ -1,0 +1,23 @@
+import { getUser, json } from "../../_auth.js";
+
+export async function onRequestGet({ request, env }) {
+  if (!(await getUser(request, env))) return json({ error: "Jelentkezz be" }, 401);
+  const { results } = await env.DB.prepare(
+    "SELECT id, author, title, body, created_at FROM ideas ORDER BY created_at DESC, id DESC LIMIT 500"
+  ).all();
+  return json({ ideas: results });
+}
+
+export async function onRequestPost({ request, env }) {
+  const user = await getUser(request, env);
+  if (!user) return json({ error: "Jelentkezz be" }, 401);
+  let data;
+  try { data = await request.json(); } catch { return json({ error: "Hibás kérés" }, 400); }
+  const title = String(data.title || "").trim().slice(0, 200);
+  const body = String(data.body || "").trim().slice(0, 5000);
+  if (!title) return json({ error: "Adj meg egy címet" }, 400);
+  const idea = await env.DB.prepare(
+    "INSERT INTO ideas (author, title, body) VALUES (?, ?, ?) RETURNING id, author, title, body, created_at"
+  ).bind(user, title, body).first();
+  return json({ idea }, 201);
+}
