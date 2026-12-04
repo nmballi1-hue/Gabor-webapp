@@ -5,7 +5,19 @@ Egyszerű webapp: belépés után mindketten felírhatjátok az ötleteiteket, �
 
 Technika: Cloudflare Pages (statikus oldal + Functions) és Cloudflare D1 (SQLite adatbázis). Ingyenes csomagban elfut.
 
-## Telepítés böngészőből (telefonról is megy)
+## Automatikus telepítés GitHub Actionsszel (ajánlott)
+
+Minden push a `main` ágra feltölti az oldalt Cloudflare-re (`.github/workflows/deploy.yml`).
+A D1 adatbázist és a Pages projektet is magától létrehozza. Egyszer kell beállítani:
+
+1. Cloudflare API token: dash.cloudflare.com/profile/api-tokens → Create Token → Custom token.
+   Jogosultságok: Account · Cloudflare Pages · Edit, Account · D1 · Edit, Account · Account Settings · Read.
+2. GitHub repó → Settings → Secrets and variables → Actions → New repository secret:
+   - `CLOUDFLARE_API_TOKEN` = a token
+   - `USERS` = `daniel:Jelszo1,gabor:Jelszo2`
+3. Actions → Deploy to Cloudflare → Run workflow.
+
+## Telepítés kézzel, böngészőből (telefonról is megy)
 
 1. A kód legyen egy GitHub repóban (pl. `gabor-webapp`).
 2. dash.cloudflare.com → **Storage & Databases → D1** → Create → név: `otletek`.
