@@ -15,9 +15,9 @@ jobs:
       PROJECT: gabor-webapp
       DB_NAME: otletek
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -72,3 +72,20 @@ jobs:
 
       - name: Deploy
         run: npx wrangler pages deploy public --project-name "$PROJECT" --branch main
+
+      - name: Smoke test live site
+        env:
+          USERS: ${{ secrets.USERS }}
+        run: |
+          SUB=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" | jq -r '.result.subdomain')
+          URL="https://$SUB"
+          FIRST="${USERS%%,*}"
+          BODY=$(jq -cn --arg u "${FIRST%%:*}" --arg p "${FIRST#*:}" '{username:$u,password:$p}')
+          for i in $(seq 1 12); do
+            if curl -fsS -c jar -H 'Content-Type: application/json' -d "$BODY" "$URL/api/login" > /dev/null; then break; fi
+            sleep 10
+          done
+          curl -fsS -b jar "$URL/api/ideas" | jq -e '.ideas | type == "array"' > /dev/null
+          echo "::notice title=Live URL::$URL (login and idea list OK)"
+          echo "Live: $URL" >> "$GITHUB_STEP_SUMMARY"
