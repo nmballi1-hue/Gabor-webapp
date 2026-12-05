@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "16c417ddcdb03696",
+  "forras_hash": "2b8abc0c5d14d8af",
   "mappak": [
     {
       "path": "./",
@@ -80,16 +80,9 @@
     },
     {
       "path": ".github/workflows/commit-ideas.yml",
-      "bytes": 3775,
-      "lines": 85,
-      "leiras": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja és commitolja.",
-      "auto": null
-    },
-    {
-      "path": ".github/workflows/delete-all-ideas.yml",
-      "bytes": 1495,
-      "lines": 32,
-      "leiras": "Egyszeri takarítás (Dani kérésére, 2026-12-05): az összes ötlet és jóváhagyás törlése; csak akkor fut, ha maga ez a fájl változik egy pushban. Lefutás után törlendő.",
+      "bytes": 3991,
+      "lines": 87,
+      "leiras": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja.",
       "auto": null
     },
     {
@@ -115,9 +108,9 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 3468,
-      "lines": 44,
-      "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: szabályok, aktuális állapot, napló és egymásnak szóló üzenetek. Mindig ez a legfrissebb.",
+      "bytes": 5307,
+      "lines": 55,
+      "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
     {
@@ -129,8 +122,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 6858,
-      "lines": 67,
+      "bytes": 6720,
+      "lines": 66,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -497,13 +490,6 @@
       "on": [
         "schedule",
         "workflow_dispatch",
-        "push"
-      ]
-    },
-    {
-      "file": ".github/workflows/delete-all-ideas.yml",
-      "name": "Delete all ideas (one-off)",
-      "on": [
         "push"
       ]
     },
