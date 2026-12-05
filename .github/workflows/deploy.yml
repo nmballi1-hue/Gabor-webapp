@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * *" # every morning (~5-6 AM Budapest), refreshes the Tesco prices
 
 concurrency: deploy
 
@@ -69,6 +71,12 @@ jobs:
           # Stable session key derived from the API token, so no extra secret is needed
           printf '%s' "$CLOUDFLARE_API_TOKEN:session" | sha256sum | cut -d' ' -f1 | tr -d '\n' \
             | npx wrangler pages secret put SESSION_SECRET --project-name "$PROJECT"
+
+      - name: Download today's Tesco prices
+        run: |
+          node scripts/tesco-prices.mjs public/tesco-arak.xml \
+            || curl -fsS -o public/tesco-arak.xml https://gabor-webapp.pages.dev/tesco-arak.xml \
+            || echo "::warning::Tesco prices are unavailable today"
 
       - name: Deploy
         run: npx wrangler pages deploy public --project-name "$PROJECT" --branch main

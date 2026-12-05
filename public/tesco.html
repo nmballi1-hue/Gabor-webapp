@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesco árak</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#f4f5f7; color:#1d2330; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px 12px 60px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .muted { color:#6b7385; font-size:.9rem; }
+  a { color:#2f6fde; }
+  input { width:100%; box-sizing:border-box; font:inherit; padding:10px; border:1px solid #e2e5ea; border-radius:8px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:.92rem; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid #e2e5ea; vertical-align:top; }
+  th { position:sticky; top:0; background:#fff; }
+  td.num { text-align:right; white-space:nowrap; }
+  .sale { color:#c0392b; font-weight:600; }
+  .cat { color:#6b7385; font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Vissza az ötletekhez</a></p>
+  <h1>Tesco árak</h1>
+  <p class="muted" id="info">Betöltés…</p>
+  <p class="muted">Forrás: <a href="https://arfigyelo.gvh.hu" target="_blank" rel="noopener">GVH Árfigyelő</a>. Minden reggel frissül. <a href="/tesco-arak.xml" download>XML letöltése</a></p>
+  <input id="q" type="search" placeholder="Keresés (pl. tej, kenyér, Riska)…">
+  <table>
+    <thead><tr><th>Termék</th><th>Ár</th><th>Akciós</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script>
+const ft = (n) => n ? Number(n).toLocaleString("hu-HU") + " Ft" : "";
+let items = [];
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const list = q ? items.filter((i) => i.text.includes(q)) : items;
+  const shown = list.slice(0, 300);
+  document.getElementById("rows").innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const i of shown) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td></td><td class="num"></td><td class="num sale"></td>`;
+    tr.children[0].textContent = i.name + (i.pack ? ` (${i.pack})` : "");
+    const c = document.createElement("div"); c.className = "cat"; c.textContent = i.cat; tr.children[0].append(c);
+    tr.children[1].textContent = ft(i.normal);
+    tr.children[2].textContent = ft(i.sale);
+    frag.append(tr);
+  }
+  document.getElementById("rows").append(frag);
+  document.getElementById("info").textContent =
+    `${window.datum} · ${items.length} termék` + (list.length > shown.length ? ` · az első ${shown.length} látszik, szűkíts kereséssel` : q ? ` · ${list.length} találat` : "");
+}
+fetch("/tesco-arak.xml", { cache: "no-cache" })
+  .then((r) => { if (!r.ok) throw new Error(); return r.text(); })
+  .then((txt) => {
+    const doc = new DOMParser().parseFromString(txt, "application/xml");
+    window.datum = doc.documentElement.getAttribute("datum");
+    items = [...doc.getElementsByTagName("termek")].map((t) => {
+      const ar = (type) => [...t.getElementsByTagName("ar")].find((a) => a.getAttribute("tipus") === type)?.textContent;
+      const k = t.getElementsByTagName("kiszereles")[0];
+      const name = t.getElementsByTagName("nev")[0]?.textContent || "";
+      const cat = t.getAttribute("kategoria") || "";
+      const pack = k ? `${k.textContent} ${k.getAttribute("egyseg") || ""}`.trim() : "";
+      return { name, cat, pack, normal: ar("normal"), sale: ar("akcios"), text: (name + " " + cat).toLowerCase() };
+    });
+    render();
+  })
+  .catch(() => { document.getElementById("info").textContent = "Az árlista még nincs kész, nézz vissza később."; });
+document.getElementById("q").addEventListener("input", render);
+</script>
+</body>
+</html>
