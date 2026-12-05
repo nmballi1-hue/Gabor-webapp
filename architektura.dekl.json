@@ -26,7 +26,7 @@
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
     ".gitignore": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.",
     "README.md": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
-    "CLAUDE.md": "Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.",
+    "CLAUDE.md": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: szabályok, aktuális állapot, napló és egymásnak szóló üzenetek. Mindig ez a legfrissebb.",
     "architektura.dekl.json": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
     "architektura.mjs": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
     "claude_ora.mjs": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
