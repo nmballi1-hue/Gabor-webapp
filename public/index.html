@@ -26,8 +26,19 @@
   .filters button { background:#fff; color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
   .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
   .empty { color:var(--muted); text-align:center; padding:30px 0; }
-  .hidden { display:none; }
+  .hidden { display:none !important; }
   #login { max-width: 340px; margin: 12vh auto 0; }
+  .tabs { display:flex; gap:6px; margin-bottom:16px; }
+  .tabs button { flex:1; background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .badge { display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:#e74c3c; color:#fff; font-size:.75rem; line-height:18px; }
+  #msgs { height: calc(100vh - 260px); min-height: 260px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:12px; }
+  .msg { max-width: 80%; padding:8px 12px; border-radius:14px; background:#eceef2; align-self:flex-start; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; }
+  .msg.mine { background:var(--accent); color:#fff; align-self:flex-end; }
+  .msg small { display:block; font-size:.72rem; opacity:.7; margin-top:2px; }
+  .daysep { align-self:center; color:var(--muted); font-size:.75rem; margin:6px 0; }
+  #chatForm { display:flex; gap:8px; margin-top:10px; }
+  #chatForm textarea { min-height:44px; height:44px; margin:0; flex:1; }
 </style>
 </head>
 <body>
@@ -48,6 +59,21 @@
       <div><span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
     </header>
 
+    <nav class="tabs">
+      <button id="tabIdeas" class="on">Ötletek</button>
+      <button id="tabChat">Üzenetek<span id="unread" class="badge hidden"></span></button>
+    </nav>
+
+    <div id="chatView" class="hidden">
+      <div id="msgs" class="card"></div>
+      <form id="chatForm">
+        <textarea id="msgInput" placeholder="Írj üzenetet…" maxlength="2000"></textarea>
+        <button type="submit">Küldés</button>
+      </form>
+      <p class="error" id="chatError"></p>
+    </div>
+
+    <div id="ideasView">
     <form id="ideaForm" class="card">
       <input id="title" placeholder="Az ötlet címe" maxlength="200" required>
       <textarea id="body" placeholder="Részletek (nem kötelező)" maxlength="5000"></textarea>
@@ -57,6 +83,7 @@
 
     <div class="filters" id="filters"></div>
     <div id="list"></div>
+    </div>
   </section>
 </main>
 
@@ -76,10 +103,10 @@ async function api(path, opts = {}) {
   return data;
 }
 
-function showLogin() { me = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+function showLogin() { me = null; clearInterval(pollTimer); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
 function showApp() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
-  $("who").textContent = me; loadIdeas();
+  $("who").textContent = me; loadIdeas(); startChat();
 }
 
 function fmtDate(s) {
@@ -146,6 +173,76 @@ $("ideaForm").onsubmit = async (e) => {
     ideas.unshift(idea); $("title").value = ""; $("body").value = ""; render();
   } catch (err) { $("ideaError").textContent = err.message; }
 };
+
+// ---- Messenger ----
+let msgs = [], lastId = 0, unread = 0, tab = "ideas", pollTimer = null;
+
+function setTab(t) {
+  tab = t;
+  $("tabIdeas").classList.toggle("on", t === "ideas");
+  $("tabChat").classList.toggle("on", t === "chat");
+  $("ideasView").classList.toggle("hidden", t !== "ideas");
+  $("chatView").classList.toggle("hidden", t !== "chat");
+  if (t === "chat") { unread = 0; showUnread(); scrollDown(); $("msgInput").focus(); }
+}
+$("tabIdeas").onclick = () => setTab("ideas");
+$("tabChat").onclick = () => setTab("chat");
+
+function showUnread() {
+  $("unread").textContent = unread;
+  $("unread").classList.toggle("hidden", !unread);
+}
+function scrollDown() { const m = $("msgs"); m.scrollTop = m.scrollHeight; }
+
+function dayOf(s) { return new Date(s.replace(" ", "T") + "Z").toLocaleDateString("hu-HU", { month:"long", day:"numeric", weekday:"long" }); }
+function timeOf(s) { return new Date(s.replace(" ", "T") + "Z").toLocaleTimeString("hu-HU", { hour:"2-digit", minute:"2-digit" }); }
+
+function appendMsgs(list) {
+  const box = $("msgs");
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  for (const m of list) {
+    if (m.id <= lastId) continue;
+    const prev = msgs[msgs.length - 1];
+    if (!prev || dayOf(prev.created_at) !== dayOf(m.created_at)) {
+      const d = document.createElement("div"); d.className = "daysep"; d.textContent = dayOf(m.created_at); box.appendChild(d);
+    }
+    const el = document.createElement("div");
+    el.className = "msg" + (m.author === me ? " mine" : "");
+    el.textContent = m.body;
+    const meta = document.createElement("small");
+    meta.textContent = (m.author === me ? "" : m.author + " · ") + timeOf(m.created_at);
+    el.appendChild(meta); box.appendChild(el);
+    msgs.push(m); lastId = m.id;
+    if (m.author !== me && tab !== "chat") unread++;
+  }
+  showUnread();
+  if (nearBottom || tab !== "chat") scrollDown();
+}
+
+async function pollMsgs() {
+  if (!me || document.hidden) return;
+  try { appendMsgs((await api(`/api/messages?after=${lastId}`)).messages); $("chatError").textContent = ""; }
+  catch (e) { $("chatError").textContent = e.message; }
+}
+
+function startChat() {
+  msgs = []; lastId = 0; unread = 0; $("msgs").innerHTML = "";
+  api("/api/messages").then(d => { appendMsgs(d.messages); unread = 0; showUnread(); scrollDown(); }).catch(() => {});
+  clearInterval(pollTimer); pollTimer = setInterval(pollMsgs, 4000);
+}
+document.addEventListener("visibilitychange", pollMsgs);
+
+async function sendMsg() {
+  const body = $("msgInput").value.trim();
+  if (!body) return;
+  $("msgInput").value = "";
+  try { appendMsgs([(await api("/api/messages", { method: "POST", body: { body } })).message]); scrollDown(); }
+  catch (e) { $("chatError").textContent = e.message; $("msgInput").value = body; }
+}
+$("chatForm").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
+$("msgInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !("ontouchstart" in window)) { e.preventDefault(); sendMsg(); }
+});
 
 api("/api/me").then(d => { me = d.user; me ? showApp() : showLogin(); }).catch(showLogin);
 </script>

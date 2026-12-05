@@ -1,20 +1,5 @@
 import { getUser, json } from "../../_auth.js";
-
-// Creates the table on first use, so no separate DB setup step is needed
-let schemaReady = false;
-async function ensureSchema(db) {
-  if (schemaReady) return;
-  await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS ideas (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      author TEXT NOT NULL,
-      title TEXT NOT NULL,
-      body TEXT NOT NULL DEFAULT '',
-      created_at TEXT NOT NULL DEFAULT (datetime('now')))`),
-    db.prepare("CREATE INDEX IF NOT EXISTS ideas_created ON ideas (created_at DESC)"),
-  ]);
-  schemaReady = true;
-}
+import { ensureSchema } from "../../_db.js";
 
 export async function onRequestGet({ request, env }) {
   if (!(await getUser(request, env))) return json({ error: "Jelentkezz be" }, 401);
