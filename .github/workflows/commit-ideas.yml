@@ -38,6 +38,7 @@ jobs:
           export CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID
           DB_ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="otletek") | .uuid')
           printf '[[d1_databases]]\nbinding = "DB"\ndatabase_name = "otletek"\ndatabase_id = "%s"\n' "$DB_ID" > /tmp/wrangler.toml
+          npx wrangler d1 execute otletek --remote --config /tmp/wrangler.toml --file=schema.sql > /dev/null
           # Number of users who must approve = number of entries in USERS
           NEED=$(printf '%s' "$USERS" | tr ',' '\n' | grep -c ':')
           npx wrangler d1 execute otletek --remote --json --config /tmp/wrangler.toml --command "
@@ -46,7 +47,7 @@ jobs:
             FROM ideas i
             WHERE i.id NOT IN (SELECT idea_id FROM idea_commits)
               AND (SELECT count(*) FROM approvals a WHERE a.idea_id = i.id) >= $NEED
-            ORDER BY i.id" > out.json 2>/dev/null || echo '[{"results":[]}]' > out.json
+            ORDER BY i.id" > out.json
           jq -c '.[0].results // []' out.json > approved.json
           echo "count=$(jq length approved.json)" >> "$GITHUB_OUTPUT"
           cat approved.json

@@ -12,3 +12,15 @@ CREATE TABLE IF NOT EXISTS messages (
   body TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS approvals (
+  idea_id INTEGER NOT NULL,
+  user TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (idea_id, user)
+);
+CREATE TABLE IF NOT EXISTS idea_commits (
+  idea_id INTEGER PRIMARY KEY,
+  sha TEXT NOT NULL,
+  path TEXT NOT NULL,
+  committed_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
