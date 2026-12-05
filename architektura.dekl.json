@@ -17,6 +17,8 @@
     "functions/": "A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.",
     "functions/api/": "Az /api/... végpontok, fájlonként egy útvonal.",
     "functions/api/ideas/": "Ötletek: lista, új, törlés.",
+    "functions/api/ideas/[id]/": "Egy adott ötlethez tartozó műveletek (jóváhagyás).",
+    "public/icons/": "A telepített app ikonjai (az új logóból).",
     "functions/api/messages/": "Üzenetek: lekérés (újabbak egy id után) és küldés.",
     "public/": "Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest)."
   },
@@ -30,7 +32,7 @@
     "claude_ora.mjs": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
     "kuld.mjs": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
     "package.json": "npm-parancsok (dev, db:init, deploy) és a wrangler függőség.",
-    "schema.sql": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, vallalas, munkamenet).",
+    "schema.sql": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).",
     "wrangler.toml.example": "Minta a Cloudflare-beállításhoz; a deploy workflow a valódit magától írja meg.",
     ".github/list-ideas-request": "Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.",
     ".github/workflows/deploy.yml": "Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.",
@@ -47,10 +49,16 @@
     "functions/api/orak.js": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, és Claude órája a data/-ból.",
     "functions/api/architektura.js": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
     "public/index.html": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.",
-    "public/logo.svg": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok.",
-    "public/icon-192.png": "Ikon a telepített apphoz (Android).",
-    "public/icon-512.png": "Nagy ikon a telepített apphoz.",
-    "public/apple-touch-icon.png": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
-    "public/manifest.webmanifest": "Telepíthetőség: név, ikonok, címsor nélküli megnyitás."
+    "public/logo.svg": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).",
+    "public/manifest.webmanifest": "Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.",
+    "public/sw.js": "Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.",
+    "public/favicon.png": "Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).",
+    "public/icons/icon-192.png": "Ikon a telepített apphoz (Android).",
+    "public/icons/icon-512.png": "Nagy ikon a telepített apphoz.",
+    "public/icons/maskable-512.png": "Androidos maszkolható ikon: a logó biztonsági margóval, sötét alapon.",
+    "public/icons/apple-touch-icon.png": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
+    "functions/api/ideas/[id]/approve.js": "POST: ötlet jóváhagyása GitHubra küldéshez; DELETE: visszavonás (amíg nincs fent). Ha mindenki jóváhagyta, a commit-ideas workflow feltölti.",
+    ".github/commit-ideas-request": "Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.",
+    ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja és commitolja."
   }
 }

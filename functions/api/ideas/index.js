@@ -1,13 +1,17 @@
-import { getUser, json } from "../../_auth.js";
+import { getUser, parseUsers, json } from "../../_auth.js";
 import { ensureSchema } from "../../_db.js";
 
 export async function onRequestGet({ request, env }) {
   if (!(await getUser(request, env))) return json({ error: "Jelentkezz be" }, 401);
   await ensureSchema(env.DB);
   const { results } = await env.DB.prepare(
-    "SELECT id, author, title, body, created_at FROM ideas ORDER BY created_at DESC, id DESC LIMIT 500"
+    `SELECT i.id, i.author, i.title, i.body, i.created_at,
+            (SELECT group_concat(a.user) FROM approvals a WHERE a.idea_id = i.id) AS approvals,
+            c.sha AS commit_sha, c.path AS commit_path
+     FROM ideas i LEFT JOIN idea_commits c ON c.idea_id = i.id
+     ORDER BY i.created_at DESC, i.id DESC LIMIT 500`
   ).all();
-  return json({ ideas: results });
+  return json({ ideas: results, approvers: Object.keys(parseUsers(env)), repo: "nmballi1-hue/gabor-webapp" });
 }
 
 export async function onRequestPost({ request, env }) {

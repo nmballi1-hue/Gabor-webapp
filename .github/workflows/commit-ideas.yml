@@ -1,0 +1,84 @@
+name: Commit approved ideas
+
+# Ideas approved in the app by every user are written to ideas/ and committed.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/commit-ideas-request"]
+
+concurrency: commit-ideas
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      USERS: ${{ secrets.USERS }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Find approved ideas
+        id: find
+        run: |
+          ACCOUNT_ID=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID" >> "$GITHUB_ENV"
+          export CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID
+          DB_ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="otletek") | .uuid')
+          printf '[[d1_databases]]\nbinding = "DB"\ndatabase_name = "otletek"\ndatabase_id = "%s"\n' "$DB_ID" > /tmp/wrangler.toml
+          npx wrangler d1 execute otletek --remote --config /tmp/wrangler.toml --file=schema.sql > /dev/null
+          # Number of users who must approve = number of entries in USERS
+          NEED=$(printf '%s' "$USERS" | tr ',' '\n' | grep -c ':')
+          npx wrangler d1 execute otletek --remote --json --config /tmp/wrangler.toml --command "
+            SELECT i.id, i.author, i.title, i.body, i.created_at,
+                   (SELECT group_concat(user, ', ') FROM approvals a WHERE a.idea_id = i.id) AS approved_by
+            FROM ideas i
+            WHERE i.id NOT IN (SELECT idea_id FROM idea_commits)
+              AND (SELECT count(*) FROM approvals a WHERE a.idea_id = i.id) >= $NEED
+            ORDER BY i.id" > out.json
+          jq -c '.[0].results // []' out.json > approved.json
+          echo "count=$(jq length approved.json)" >> "$GITHUB_OUTPUT"
+          cat approved.json
+
+      - name: Commit each idea
+        if: steps.find.outputs.count != '0'
+        run: |
+          git config user.name "otletek-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p ideas
+          for row in $(jq -r '.[] | @base64' approved.json); do
+            get() { printf '%s' "$row" | base64 -d | jq -r "$1"; }
+            ID=$(get .id)
+            SLUG=$(get .title | python3 -c 'import sys,re,unicodedata; t=unicodedata.normalize("NFKD",sys.stdin.read()).encode("ascii","ignore").decode().lower(); print(re.sub(r"[^a-z0-9]+","-",t).strip("-")[:50])')
+            FILE="ideas/$(printf '%04d' "$ID")-${SLUG:-otlet}.md"
+            {
+              echo "# $(get .title)"
+              echo
+              echo "- Szerző: $(get .author)"
+              echo "- Létrehozva: $(get .created_at) UTC"
+              echo "- Jóváhagyta: $(get .approved_by)"
+              echo
+              get .body
+            } > "$FILE"
+            git add "$FILE"
+            printf 'Ötlet: %s\n\nSzerző: %s, jóváhagyta: %s\n' "$(get .title)" "$(get .author)" "$(get .approved_by)" > /tmp/msg
+            git commit -q -F /tmp/msg
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+            SHA=$(git rev-parse HEAD)
+            npx wrangler d1 execute otletek --remote --config /tmp/wrangler.toml \
+              --command "INSERT OR IGNORE INTO idea_commits (idea_id, sha, path) VALUES ($ID, '$SHA', '$FILE')"
+            echo "::notice title=Committed idea $ID::$FILE $SHA"
+          done

@@ -60,7 +60,7 @@ npm run dev            # http://localhost:8788
 ## Fájlok
 
 - `public/index.html` – a teljes felület (sima HTML + JS)
-- `functions/api/` – login, logout, me, ideas (lista, új, törlés), messages, orak
+- `functions/api/` – login, logout, me, ideas (lista, új, törlés, jóváhagyás), messages, orak, architektura
 - `functions/api/orak.js` – Órák fül: heti óravállalás és saját stopper (munkamenetek).
   A hét hétfőtől vasárnapig tart (budapesti idő), egy munkamenet arra a hétre számít, amelyiken elindult.
   Lezárt hét vállalása nem módosítható; mindenki csak a saját lezárt munkamenetét törölheti.
@@ -72,7 +72,8 @@ npm run dev            # http://localhost:8788
   `… ellenoriz` jelzi az eltérést, `… keres <szó>` megmondja, hol van valami. A deploy is lefuttatja.
   Agenteknek: `CLAUDE.md`.
 - `kuld.mjs` – üzenet / ötlet küldése parancssorból; a belépési adatok a `.env`-ben (nincs a git-ben).
-- `public/logo.svg`, `icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifest` – logó, és hogy a
-  telefon főképernyőjére kitéve alkalmazásként (címsor nélkül) nyíljon.
-- `functions/_auth.js` – aláírt session süti (HMAC), 30 napig érvényes
+- `public/logo.svg` – a logó (Dani és Gábor nevével); belőle készülnek a `public/icons/` ikonjai és a `favicon.png`. A
+  telepíthetőséget (`manifest.webmanifest`, `sw.js`) Dani készítette.
+- `functions/_auth.js` – aláírt session süti (HMAC), 400 napig érvényes, minden oldalbetöltéskor megújul
 - `schema.sql` – adatbázis séma
+- `.github/workflows/commit-ideas.yml` – 5 percenként feltölti az `ideas/` mappába azokat az ötleteket, amiket mindketten jóváhagytatok
