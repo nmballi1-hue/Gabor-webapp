@@ -1,5 +1,6 @@
 const COOKIE = "session";
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 nap
+// Browsers cap cookies at 400 days; /api/me renews it on every page load
+const MAX_AGE = 60 * 60 * 24 * 400;
 const enc = new TextEncoder();
 
 function b64url(buf) {

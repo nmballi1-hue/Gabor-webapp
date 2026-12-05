@@ -61,5 +61,5 @@ npm run dev            # http://localhost:8788
 
 - `public/index.html` – a teljes felület (sima HTML + JS)
 - `functions/api/` – login, logout, me, ideas (lista, új, törlés)
-- `functions/_auth.js` – aláírt session süti (HMAC), 30 napig érvényes
+- `functions/_auth.js` – aláírt session süti (HMAC), 400 napig érvényes, minden oldalbetöltéskor megújul
 - `schema.sql` – adatbázis séma
