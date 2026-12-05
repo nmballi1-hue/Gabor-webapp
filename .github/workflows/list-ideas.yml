@@ -1,0 +1,33 @@
+name: List ideas
+
+# Runs when .github/list-ideas-request changes; prints all ideas as a notice
+on:
+  push:
+    branches: [main]
+    paths: [".github/list-ideas-request"]
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Query ideas
+        run: |
+          ACCOUNT_ID=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          export CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID
+          DB_ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="otletek") | .uuid')
+          printf '[[d1_databases]]\nbinding = "DB"\ndatabase_name = "otletek"\ndatabase_id = "%s"\n' "$DB_ID" > wrangler.toml
+          npx wrangler d1 execute otletek --remote --json \
+            --command "SELECT id, author, title, body, created_at FROM ideas ORDER BY id" > out.json
+          jq -c '.[0].results' out.json > ideas.json
+          cat ideas.json
+          # Notices are single-line; escape newlines
+          echo "::notice title=Ideas::$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' ideas.json)"
