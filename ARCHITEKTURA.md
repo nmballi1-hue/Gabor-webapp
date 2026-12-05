@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: c0131851b242ddd6
+> forrás-hash: 81313f0caea88a42
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -17,7 +17,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **./** – A repó gyökere: beállítások, séma, agent-eszközök.
   - `.dev.vars.example` (5 sor) – Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
-  - `CLAUDE.md` (11 sor) – Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.
+  - `CLAUDE.md` (32 sor) – Utasítások Claude-agenteknek: mit olvass először, mit futtass, projekt-összefoglaló, szabályok és a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
   - `architektura.dekl.json` (65 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
@@ -30,7 +30,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.github/commit-ideas-request` (2 sor) – Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.
   - `.github/list-ideas-request` (2 sor) – Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.
 - **.github/workflows/** – Automatikus futások: élesítés minden push után, ötletlista kérésre.
-  - `.github/workflows/commit-ideas.yml` (85 sor) – 5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja és commitolja.
+  - `.github/workflows/commit-ideas.yml` (87 sor) – 5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja.
   - `.github/workflows/deploy.yml` (96 sor) – Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.
   - `.github/workflows/list-ideas.yml` (38 sor) – Kérésre kilistázza az adatbázisban tárolt ötleteket.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).

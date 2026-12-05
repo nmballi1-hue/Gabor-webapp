@@ -26,7 +26,7 @@
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
     ".gitignore": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.",
     "README.md": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
-    "CLAUDE.md": "Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.",
+    "CLAUDE.md": "Utasítások Claude-agenteknek: mit olvass először, mit futtass, projekt-összefoglaló, szabályok és a közösen jóváhagyott ötletek listája (ebből indulj ki).",
     "architektura.dekl.json": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
     "architektura.mjs": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
     "claude_ora.mjs": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
@@ -59,6 +59,6 @@
     "public/icons/apple-touch-icon.png": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
     "functions/api/ideas/[id]/approve.js": "POST: ötlet jóváhagyása GitHubra küldéshez; DELETE: visszavonás (amíg nincs fent). Ha mindenki jóváhagyta, a commit-ideas workflow feltölti.",
     ".github/commit-ideas-request": "Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.",
-    ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja és commitolja."
+    ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja."
   }
 }

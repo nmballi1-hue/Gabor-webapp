@@ -72,7 +72,9 @@ jobs:
               echo
               get .body
             } > "$FILE"
-            git add "$FILE"
+            # Also list it in CLAUDE.md, so every Claude starts from the shared ideas
+            echo "- **$(get .title)** ($(get .author), $(get .created_at | cut -c1-10)): [$FILE]($FILE)" >> CLAUDE.md
+            git add "$FILE" CLAUDE.md
             printf 'Ötlet: %s\n\nSzerző: %s, jóváhagyta: %s\n' "$(get .title)" "$(get .author)" "$(get .approved_by)" > /tmp/msg
             git commit -q -F /tmp/msg
             git pull -q --rebase origin main
