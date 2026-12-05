@@ -1,0 +1,23 @@
+name: Arfigyelo probe
+# Temporary: finds how the GVH price monitor serves its data, for the daily Tesco price export
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/arfigyelo-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          UA="Mozilla/5.0"
+          curl -sSL -A "$UA" https://arfigyelo.gvh.hu/ -o index.html -w "status %{http_code}\n" > found.txt
+          grep -oE '(src|href)="[^"]+"' index.html | head -30 >> found.txt
+          for js in $(grep -oE 'src="[^"]+\.js"' index.html | sed 's/src="//;s/"//'); do
+            case "$js" in http*) u="$js";; *) u="https://arfigyelo.gvh.hu/${js#/}";; esac
+            curl -sSL -A "$UA" "$u" -o b.js
+            echo "== $u $(wc -c < b.js)" >> found.txt
+            grep -oE '"/?api/[^"]{0,80}"|`/?api/[^`]{0,80}`|https://[a-z0-9.-]*gvh[^"`]{0,80}' b.js | sort -u | head -60 >> found.txt
+          done
+          cat found.txt
+          echo "::notice title=probe::$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' found.txt | head -c 60000)"
