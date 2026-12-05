@@ -28,6 +28,10 @@ jobs:
           npx wrangler d1 execute otletek --remote --json \
             --command "SELECT id, author, title, body, created_at FROM ideas ORDER BY id" > out.json
           jq -c '.[0].results' out.json > ideas.json
-          cat ideas.json
+          npx wrangler d1 execute otletek --remote --json \
+            --command "SELECT id, author, body, created_at FROM messages ORDER BY id DESC LIMIT 30" > msg.json || echo '[{"results":[]}]' > msg.json
+          jq -c '.[0].results' msg.json > messages.json
           # Notices are single-line; escape newlines
-          echo "::notice title=Ideas::$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' ideas.json)"
+          esc() { sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' "$1"; }
+          echo "::notice title=Ideas::$(esc ideas.json)"
+          echo "::notice title=Messages::$(esc messages.json)"
