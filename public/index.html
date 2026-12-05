@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ötletek</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d2330">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ötletek">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7385; --accent:#2f6fde; --line:#e2e5ea; }
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7385; --accent:#2f6fde; --line:#e2e5ea; --claude:#c2622d; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
   main { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
@@ -39,12 +47,59 @@
   .daysep { align-self:center; color:var(--muted); font-size:.75rem; margin:6px 0; }
   #chatForm { display:flex; gap:8px; margin-top:10px; }
   #chatForm textarea { min-height:44px; height:44px; margin:0; flex:1; }
+  .tabs button { padding:9px 6px; font-size:.92rem; }
+  .arch-p { margin:0 0 8px; line-height:1.45; }
+  .arch-ul { margin:0; padding-left:18px; line-height:1.45; font-size:.92rem; }
+  .arch-ul li { margin-bottom:4px; }
+  details.dir { border-top:1px solid var(--line); padding:8px 0; }
+  details.dir:first-child { border-top:0; }
+  details.dir summary { cursor:pointer; list-style:none; display:flex; gap:8px; align-items:baseline; }
+  details.dir summary::-webkit-details-marker { display:none; }
+  details.dir summary::before { content:"▸"; color:var(--muted); width:10px; flex:none; }
+  details.dir[open] summary::before { content:"▾"; }
+  .dirname { font-family:ui-monospace, Consolas, monospace; font-weight:600; white-space:nowrap; }
+  .desc { color:var(--muted); font-size:.88rem; }
+  .file { display:flex; gap:8px; padding:5px 0 5px 18px; font-size:.88rem; align-items:baseline; }
+  .file code, .arch-row code { font-family:ui-monospace, Consolas, monospace; font-size:.85rem; background:#f0f2f6; padding:1px 5px; border-radius:4px; white-space:nowrap; }
+  .file .lines { color:var(--muted); font-size:.75rem; white-space:nowrap; }
+  .arch-row { padding:6px 0; border-top:1px solid var(--line); font-size:.9rem; line-height:1.45; }
+  .arch-row:first-child { border-top:0; }
+  .method { display:inline-block; font-size:.7rem; font-weight:700; color:#fff; background:var(--accent); border-radius:4px; padding:1px 5px; margin-right:4px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand img { width:36px; height:36px; }
+  .logo-big { display:block; width:88px; height:88px; margin:0 auto 10px; }
+  .weeknav { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .weeknav strong { font-size:1rem; }
+  .weeknav button { padding:6px 12px; }
+  .clock { font-size:2.6rem; font-variant-numeric:tabular-nums; font-weight:600; text-align:center; margin:4px 0 12px; letter-spacing:1px; }
+  .clock.run { color:#1e9e5a; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row input { margin:0; }
+  .row input[type=number] { width:90px; flex:none; }
+  button.go { background:#1e9e5a; width:100%; padding:12px; font-size:1.05rem; }
+  button.stop { background:#c0392b; width:100%; padding:12px; font-size:1.05rem; }
+  .person { margin-bottom:14px; }
+  .person:last-child { margin-bottom:0; }
+  .person.bot { border-top:1px dashed var(--line); padding-top:12px; }
+  .person.bot .author { color:var(--claude); text-transform:none; }
+  .person.bot .live { color:var(--claude); }
+  .person.bot .bar > div { background:var(--claude); }
+  .person .meta { margin-bottom:4px; }
+  .bar { height:12px; border-radius:6px; background:#eceef2; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); border-radius:6px; transition:width .4s; }
+  .bar > div.full { background:#1e9e5a; }
+  .live { color:#1e9e5a; font-size:.8rem; font-weight:600; }
+  .sess { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:.9rem; }
+  .sess:first-child { border-top:0; }
+  .sess .note { color:var(--muted); flex:1; overflow-wrap:anywhere; }
+  .sublabel { color:var(--muted); font-size:.85rem; margin:0 0 8px; }
 </style>
 </head>
 <body>
 <main>
   <section id="login" class="card hidden">
-    <h1 style="margin-bottom:14px">Ötletek 💡</h1>
+    <img src="/logo.svg" alt="" class="logo-big">
+    <h1 style="margin-bottom:14px;text-align:center">Ötletek</h1>
     <form id="loginForm">
       <input id="username" placeholder="Felhasználónév" autocomplete="username" required>
       <input id="password" type="password" placeholder="Jelszó" autocomplete="current-password" required>
@@ -55,14 +110,73 @@
 
   <section id="app" class="hidden">
     <header>
-      <h1>Ötletek 💡</h1>
+      <h1 class="brand"><img src="/logo.svg" alt="">Ötletek</h1>
       <div><span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
     </header>
 
     <nav class="tabs">
       <button id="tabIdeas" class="on">Ötletek</button>
       <button id="tabChat">Üzenetek<span id="unread" class="badge hidden"></span></button>
+      <button id="tabHours">Órák ⏱</button>
+      <button id="tabArch">Architektúra</button>
     </nav>
+
+    <div id="archView" class="hidden">
+      <div class="card">
+        <h3 id="archTitle" style="margin:0 0 6px"></h3>
+        <p id="archIntro" class="arch-p"></p>
+        <ul id="archElvek" class="arch-ul"></ul>
+      </div>
+      <div class="card">
+        <p class="sublabel">Mappák és fájlok</p>
+        <div id="archTree"></div>
+      </div>
+      <div class="card">
+        <p class="sublabel">API-végpontok</p>
+        <div id="archApi"></div>
+      </div>
+      <div class="card">
+        <p class="sublabel">Adatbázis-táblák</p>
+        <div id="archDb"></div>
+      </div>
+      <div class="card">
+        <p class="sublabel">Agent-eszközök (Claude futtatja, hogy kevesebbet kelljen olvasnia)</p>
+        <div id="archTools"></div>
+      </div>
+      <p class="sublabel" id="archFoot" style="text-align:center"></p>
+      <p class="error" id="archError"></p>
+    </div>
+
+    <div id="hoursView" class="hidden">
+      <div class="weeknav">
+        <button class="ghost" id="weekPrev">‹</button>
+        <strong id="weekLabel"></strong>
+        <button class="ghost" id="weekNext">›</button>
+      </div>
+
+      <div class="card" id="myCard">
+        <p class="sublabel">Saját órád</p>
+        <div class="clock" id="clock">0:00:00</div>
+        <div id="stopBox" class="hidden">
+          <input id="note" placeholder="Mit csináltál? (nem kötelező)" maxlength="500">
+        </div>
+        <button id="clockBtn" class="go">Indítás</button>
+        <p class="error" id="hoursError"></p>
+        <p class="sublabel" style="margin-top:6px">Heti vállalásom erre a hétre</p>
+        <form id="commitForm" class="row">
+          <input id="commit" type="number" min="0" max="168" step="0.5" placeholder="óra">
+          <span>óra / hét</span>
+          <button type="submit" style="margin-left:auto">Mentés</button>
+        </form>
+      </div>
+
+      <div class="card" id="people"></div>
+
+      <div class="card">
+        <p class="sublabel">A hét munkamenetei</p>
+        <div id="sessList"></div>
+      </div>
+    </div>
 
     <div id="chatView" class="hidden">
       <div id="msgs" class="card"></div>
@@ -103,10 +217,11 @@ async function api(path, opts = {}) {
   return data;
 }
 
-function showLogin() { me = null; clearInterval(pollTimer); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+function showLogin() { me = null; clearInterval(pollTimer); clearInterval(tickTimer); hours = null; viewWeek = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
 function showApp() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
-  $("who").textContent = me; loadIdeas(); startChat();
+  $("who").textContent = me; loadIdeas(); startChat(); startHoursTick();
+  if (tab === "hours") loadHours(viewWeek);
 }
 
 function fmtDate(s) {
@@ -181,12 +296,20 @@ function setTab(t) {
   tab = t;
   $("tabIdeas").classList.toggle("on", t === "ideas");
   $("tabChat").classList.toggle("on", t === "chat");
+  $("tabHours").classList.toggle("on", t === "hours");
   $("ideasView").classList.toggle("hidden", t !== "ideas");
   $("chatView").classList.toggle("hidden", t !== "chat");
+  $("hoursView").classList.toggle("hidden", t !== "hours");
+  $("tabArch").classList.toggle("on", t === "arch");
+  $("archView").classList.toggle("hidden", t !== "arch");
+  if (t === "arch") loadArch();
   if (t === "chat") { unread = 0; showUnread(); scrollDown(); $("msgInput").focus(); }
+  if (t === "hours") loadHours(viewWeek);
 }
 $("tabIdeas").onclick = () => setTab("ideas");
 $("tabChat").onclick = () => setTab("chat");
+$("tabHours").onclick = () => setTab("hours");
+$("tabArch").onclick = () => setTab("arch");
 
 function showUnread() {
   $("unread").textContent = unread;
@@ -243,6 +366,212 @@ $("chatForm").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 $("msgInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !("ontouchstart" in window)) { e.preventDefault(); sendMsg(); }
 });
+
+// ---- Órák: heti vállalás + saját stopper ----
+let hours = null, viewWeek = null, loadedAt = 0, serverSkew = 0, tickTimer = null, tickCount = 0;
+
+function fmtDur(min) {
+  const m = Math.max(0, Math.floor(min));
+  return `${Math.floor(m / 60)} ó ${String(m % 60).padStart(2, "0")} p`;
+}
+function fmtClock(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+function fmtHours(h) { return String(h).replace(".", ","); }
+function addDays(ymd, n) { const d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function shortDay(ymd) { return new Date(ymd + "T12:00:00Z").toLocaleDateString("hu-HU", { month: "short", day: "numeric" }); }
+function serverNow() { return Date.now() + serverSkew; }
+function isCurrentWeek() { return hours && hours.het === hours.aktualis_het; }
+
+async function loadHours(het) {
+  try {
+    hours = await api("/api/orak" + (het ? `?het=${het}` : ""));
+    viewWeek = hours.het; loadedAt = Date.now(); serverSkew = new Date(hours.most) - Date.now();
+    $("hoursError").textContent = "";
+    renderHours();
+  } catch (e) { $("hoursError").textContent = e.message; }
+}
+
+// Percek a betöltés óta eltelt idővel együtt, ha az illető órája épp ezen a héten fut
+function liveMinutes(u) {
+  const extra = u.fut && u.fut.het === hours.het ? (Date.now() - loadedAt) / 60000 : 0;
+  return u.perc + extra;
+}
+
+function renderHours() {
+  if (!hours) return;
+  const cur = isCurrentWeek();
+  $("weekLabel").textContent = `${shortDay(hours.het)} – ${shortDay(addDays(hours.het, 6))}` + (cur ? " (e hét)" : "");
+  $("weekNext").disabled = cur;
+  $("weekNext").style.visibility = cur ? "hidden" : "visible";
+
+  const mine = hours.users.find(u => u.user === me);
+  const running = !!(mine && mine.fut);
+  $("clockBtn").textContent = running ? "Megállítás" : "Indítás";
+  $("clockBtn").className = running ? "stop" : "go";
+  $("stopBox").classList.toggle("hidden", !running);
+  for (const id of ["clock", "clockBtn"]) $(id).classList.toggle("hidden", !cur && !running);
+  const ci = $("commit");
+  if (document.activeElement !== ci) ci.value = mine && mine.vallalas != null ? mine.vallalas : "";
+  ci.disabled = hours.het < hours.aktualis_het;
+  $("commitForm").querySelector("button").disabled = ci.disabled;
+
+  tickHours();
+  renderSessions();
+}
+
+function tickHours() {
+  if (!hours) return;
+  const mine = hours.users.find(u => u.user === me);
+  const clock = $("clock");
+  if (mine && mine.fut) { clock.textContent = fmtClock(serverNow() - new Date(mine.fut.kezdet)); clock.classList.add("run"); }
+  else { clock.textContent = "0:00:00"; clock.classList.remove("run"); }
+
+  const box = $("people"); box.innerHTML = "";
+  for (const u of hours.users) {
+    const min = liveMinutes(u);
+    const goal = u.vallalas ? u.vallalas * 60 : 0;
+    const pct = goal ? Math.round(min / goal * 100) : 0;
+    const el = document.createElement("div"); el.className = "person" + (u.bot ? " bot" : "");
+    el.innerHTML = '<div class="meta"><span><span class="author"></span> <span class="live"></span></span><span class="num"></span></div><div class="bar"><div></div></div>';
+    el.querySelector(".author").textContent = u.bot ? "🤖 Claude · fejlesztés" : u.user;
+    if (u.fut) el.querySelector(".live").textContent = u.bot ? "● épp fejleszt" : "● dolgozik";
+    el.querySelector(".num").textContent = u.bot ? `${fmtDur(min)} ezen a héten`
+      : goal ? `${fmtDur(min)} / ${fmtHours(u.vallalas)} ó (${pct}%)` : `${fmtDur(min)} · nincs vállalás`;
+    const fill = el.querySelector(".bar > div");
+    // Claude-nak nincs vállalása: a sávja a ti közös vállalásotokhoz mér
+    const teamGoal = hours.users.filter(x => !x.bot).reduce((s, x) => s + (x.vallalas || 0), 0) * 60;
+    fill.style.width = (u.bot ? (teamGoal ? Math.min(100, min / teamGoal * 100) : (min ? 100 : 0)) : Math.min(100, pct)) + "%";
+    if (goal && pct >= 100) fill.classList.add("full");
+    box.appendChild(el);
+  }
+}
+
+function renderSessions() {
+  const box = $("sessList"); box.innerHTML = "";
+  if (!hours.munkamenetek.length) { box.innerHTML = '<p class="empty" style="padding:10px 0">Ezen a héten még nincs munkamenet.</p>'; return; }
+  for (const s of hours.munkamenetek) {
+    const el = document.createElement("div"); el.className = "sess";
+    const start = new Date(s.kezdet);
+    const when = start.toLocaleDateString("hu-HU", { weekday: "short", month: "short", day: "numeric" }) + " " +
+      start.toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) +
+      (s.veg ? "–" + new Date(s.veg).toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) : "");
+    el.innerHTML = '<span><span class="author"></span><br><small class="when"></small></span><span class="note"></span><span class="dur"></span>';
+    el.querySelector(".author").textContent = s.user === "claude" ? "🤖 Claude" : s.user;
+    if (s.user === "claude") el.querySelector(".author").style.color = "var(--claude)";
+    el.querySelector(".when").textContent = when;
+    el.querySelector(".note").textContent = s.megjegyzes || "";
+    el.querySelector(".dur").textContent = s.veg ? fmtDur((new Date(s.veg) - start) / 60000) : "fut…";
+    if (s.user === me && s.veg) {
+      const del = document.createElement("button");
+      del.className = "link"; del.textContent = "✕"; del.title = "Törlés";
+      del.onclick = async () => {
+        if (!confirm("Törlöd ezt a munkamenetet?")) return;
+        try { await api("/api/orak", { method: "POST", body: { action: "torles", id: s.id } }); loadHours(viewWeek); }
+        catch (e) { alert(e.message); }
+      };
+      el.appendChild(del);
+    }
+    box.appendChild(el);
+  }
+}
+
+$("clockBtn").onclick = async () => {
+  const mine = hours && hours.users.find(u => u.user === me);
+  const running = !!(mine && mine.fut);
+  $("clockBtn").disabled = true;
+  try {
+    if (running) { await api("/api/orak", { method: "POST", body: { action: "stop", megjegyzes: $("note").value } }); $("note").value = ""; }
+    else await api("/api/orak", { method: "POST", body: { action: "start" } });
+    await loadHours(running ? viewWeek : null);
+  } catch (e) { $("hoursError").textContent = e.message; loadHours(viewWeek); }
+  $("clockBtn").disabled = false;
+};
+
+$("commitForm").onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api("/api/orak", { method: "POST", body: { action: "vallalas", orak: $("commit").value, het: viewWeek } });
+    $("commit").blur(); loadHours(viewWeek);
+  } catch (err) { $("hoursError").textContent = err.message; }
+};
+
+$("weekPrev").onclick = () => hours && loadHours(addDays(hours.het, -7));
+$("weekNext").onclick = () => hours && !isCurrentWeek() && loadHours(addDays(hours.het, 7));
+
+function startHoursTick() {
+  clearInterval(tickTimer);
+  tickTimer = setInterval(() => {
+    if (!me || tab !== "hours" || document.hidden) return;
+    tickHours();
+    if (++tickCount % 20 === 0) loadHours(viewWeek); // a másik ember állapota 20 mp-enként frissül
+  }, 1000);
+}
+
+// ---- Architektúra: a node architektura.mjs által generált összefoglaló ----
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+async function loadArch() {
+  try {
+    const a = await api("/api/architektura");
+    if (!a || !Array.isArray(a.fajlok)) throw new Error("Az architektúra-adat nem érhető el");
+    renderArch(a); $("archError").textContent = "";
+  }
+  catch (e) { $("archError").textContent = e.message; }
+}
+
+function renderArch(a) {
+  $("archTitle").textContent = a.cim;
+  $("archIntro").textContent = a.bevezeto;
+  const ul = $("archElvek"); ul.innerHTML = "";
+  for (const e of a.elvek) ul.appendChild(h("li", null, e));
+
+  const tree = $("archTree"); tree.innerHTML = "";
+  for (const d of a.mappak) {
+    const inDir = a.fajlok.filter(f => d.path === "./" ? !f.path.includes("/") : f.path.startsWith(d.path) && !f.path.slice(d.path.length).includes("/"));
+    const det = h("details", "dir");
+    const sum = h("summary");
+    sum.append(h("span", "dirname", d.path), h("span", "desc", (d.leiras || "") + (inDir.length ? ` · ${inDir.length} fájl` : "")));
+    det.appendChild(sum);
+    for (const f of inDir) {
+      const row = h("div", "file");
+      row.append(h("code", null, f.path.split("/").pop()));
+      if (f.lines) row.append(h("span", "lines", f.lines + " sor"));
+      row.append(h("span", "desc", f.leiras || f.auto || ""));
+      det.appendChild(row);
+    }
+    tree.appendChild(det);
+  }
+
+  const apiBox = $("archApi"); apiBox.innerHTML = "";
+  for (const r of a.api) {
+    const row = h("div", "arch-row");
+    for (const m of r.methods) row.appendChild(h("span", "method", m));
+    row.append(h("code", null, r.route), " ");
+    const f = a.fajlok.find(x => x.path === r.file);
+    row.append(h("span", "desc", (f && f.leiras) || ""));
+    if (r.actions) row.append(h("div", "desc", "action: " + r.actions.join(", ")));
+    apiBox.appendChild(row);
+  }
+
+  const db = $("archDb"); db.innerHTML = "";
+  for (const t of a.tablak) {
+    const row = h("div", "arch-row");
+    row.append(h("code", null, t.name), " ", h("span", "desc", t.columns.join(", ")));
+    if (t.note) row.append(h("div", "desc", t.note));
+    db.appendChild(row);
+  }
+
+  const tl = $("archTools"); tl.innerHTML = "";
+  for (const t of a.eszkozok) {
+    const row = h("div", "arch-row");
+    row.append(h("code", null, t.file), " ", h("span", "desc", t.summary));
+    for (const u of t.usage) { const d = h("div"); d.style.marginTop = "3px"; d.append(h("code", null, u)); row.appendChild(d); }
+    tl.appendChild(row);
+  }
+  $("archFoot").textContent = `${a.fajlok.length} fájl · ${a.api.length} végpont · ${a.tablak.length} tábla · forrás-hash ${a.forras_hash}`;
+}
 
 api("/api/me").then(d => { me = d.user; me ? showApp() : showLogin(); }).catch(showLogin);
 </script>

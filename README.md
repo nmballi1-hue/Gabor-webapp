@@ -60,6 +60,19 @@ npm run dev            # http://localhost:8788
 ## Fájlok
 
 - `public/index.html` – a teljes felület (sima HTML + JS)
-- `functions/api/` – login, logout, me, ideas (lista, új, törlés)
+- `functions/api/` – login, logout, me, ideas (lista, új, törlés), messages, orak
+- `functions/api/orak.js` – Órák fül: heti óravállalás és saját stopper (munkamenetek).
+  A hét hétfőtől vasárnapig tart (budapesti idő), egy munkamenet arra a hétre számít, amelyiken elindult.
+  Lezárt hét vállalása nem módosítható; mindenki csak a saját lezárt munkamenetét törölheti.
+- `claude_ora.mjs`, `data/claude_orak.json` – Claude fejlesztési órája. Claude maga indítja és állítja le,
+  amikor ezen az appon dolgozik (`node claude_ora.mjs start "mit"` / `stop`). Belépés nem kell hozzá:
+  a repóba ír, és a deployjal kerül ki; az Órák fülön külön sorban látszik.
+- `architektura.mjs`, `architektura.dekl.json`, `ARCHITEKTURA.md` – az Architektúra fül és az agent-összefoglaló.
+  A magyarázatok a `.dekl.json`-ban (kézzel), minden más a kódból jön. `node architektura.mjs` újragenerál,
+  `… ellenoriz` jelzi az eltérést, `… keres <szó>` megmondja, hol van valami. A deploy is lefuttatja.
+  Agenteknek: `CLAUDE.md`.
+- `kuld.mjs` – üzenet / ötlet küldése parancssorból; a belépési adatok a `.env`-ben (nincs a git-ben).
+- `public/logo.svg`, `icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifest` – logó, és hogy a
+  telefon főképernyőjére kitéve alkalmazásként (címsor nélkül) nyíljon.
 - `functions/_auth.js` – aláírt session süti (HMAC), 30 napig érvényes
 - `schema.sql` – adatbázis séma

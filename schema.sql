@@ -12,3 +12,21 @@ CREATE TABLE IF NOT EXISTS messages (
   body TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+-- Heti oravallalas: het = a het hetfoje (YYYY-MM-DD, budapesti ido)
+CREATE TABLE IF NOT EXISTS vallalas (
+  user TEXT NOT NULL,
+  het TEXT NOT NULL,
+  orak REAL NOT NULL,
+  modositva TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user, het)
+);
+-- Munkamenetek (stopper); veg IS NULL = eppen fut
+CREATE TABLE IF NOT EXISTS munkamenet (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user TEXT NOT NULL,
+  het TEXT NOT NULL,
+  kezdet TEXT NOT NULL,
+  veg TEXT,
+  megjegyzes TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS munkamenet_het ON munkamenet (het, user);

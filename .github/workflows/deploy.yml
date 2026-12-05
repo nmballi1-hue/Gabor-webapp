@@ -70,6 +70,9 @@ jobs:
           printf '%s' "$CLOUDFLARE_API_TOKEN:session" | sha256sum | cut -d' ' -f1 | tr -d '\n' \
             | npx wrangler pages secret put SESSION_SECRET --project-name "$PROJECT"
 
+      - name: Refresh architecture summary
+        run: node architektura.mjs
+
       - name: Deploy
         run: npx wrangler pages deploy public --project-name "$PROJECT" --branch main
 

@@ -1,0 +1,450 @@
+{
+  "cim": "Ötletek – Dani & Gábor közös webappja",
+  "bevezeto": "Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.",
+  "elvek": [
+    "Egy HTML-fájl a teljes felület (public/index.html): build-lépés nincs, a fájl úgy megy ki, ahogy van.",
+    "A backend fájlalapú útvonal: functions/api/<név>.js = /api/<név>. Minden végpont első lépése a getUser (belépés).",
+    "A táblák maguktól jönnek létre az első használatkor (functions/_db.js); a schema.sql ugyanezt írja le kézi futtatáshoz.",
+    "Titok nem kerül a repóba: jelszavak a Cloudflare USERS titkában, helyben .dev.vars és .env (mindkettő .gitignore-ban).",
+    "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
+    "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
+  ],
+  "forras_hash": "f0ef9f69347841bc",
+  "mappak": [
+    {
+      "path": "./",
+      "leiras": "A repó gyökere: beállítások, séma, agent-eszközök."
+    },
+    {
+      "path": ".github/",
+      "leiras": "GitHub-beállítások."
+    },
+    {
+      "path": ".github/workflows/",
+      "leiras": "Automatikus futások: élesítés minden push után, ötletlista kérésre."
+    },
+    {
+      "path": "data/",
+      "leiras": "A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló)."
+    },
+    {
+      "path": "functions/",
+      "leiras": "A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak."
+    },
+    {
+      "path": "functions/api/",
+      "leiras": "Az /api/... végpontok, fájlonként egy útvonal."
+    },
+    {
+      "path": "functions/api/ideas/",
+      "leiras": "Ötletek: lista, új, törlés."
+    },
+    {
+      "path": "functions/api/messages/",
+      "leiras": "Üzenetek: lekérés (újabbak egy id után) és küldés."
+    },
+    {
+      "path": "public/",
+      "leiras": "Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest)."
+    }
+  ],
+  "fajlok": [
+    {
+      "path": ".dev.vars.example",
+      "bytes": 185,
+      "lines": 5,
+      "leiras": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
+      "auto": null
+    },
+    {
+      "path": ".github/list-ideas-request",
+      "bytes": 30,
+      "lines": 2,
+      "leiras": "Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.",
+      "auto": null
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "bytes": 3735,
+      "lines": 96,
+      "leiras": "Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.",
+      "auto": null
+    },
+    {
+      "path": ".github/workflows/list-ideas.yml",
+      "bytes": 1355,
+      "lines": 34,
+      "leiras": "Kérésre kilistázza az adatbázisban tárolt ötleteket.",
+      "auto": null
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 44,
+      "lines": 5,
+      "leiras": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.",
+      "auto": null
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 943,
+      "lines": 11,
+      "leiras": "Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.",
+      "auto": null
+    },
+    {
+      "path": "README.md",
+      "bytes": 4441,
+      "lines": 79,
+      "leiras": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
+      "auto": null
+    },
+    {
+      "path": "architektura.dekl.json",
+      "bytes": 5222,
+      "lines": 57,
+      "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
+      "auto": null
+    },
+    {
+      "path": "architektura.mjs",
+      "bytes": 9606,
+      "lines": 196,
+      "leiras": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
+      "auto": "Architektura-kinyero: a kodbol es a deklaraciobol osszefoglalot keszit, hogy egy agentnek (Claude) ne kelljen minden fajlt vegigolvasnia."
+    },
+    {
+      "path": "claude_ora.mjs",
+      "bytes": 1837,
+      "lines": 37,
+      "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
+      "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
+    },
+    {
+      "path": "data/claude_orak.json",
+      "bytes": 342,
+      "lines": 15,
+      "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
+      "auto": null
+    },
+    {
+      "path": "functions/_auth.js",
+      "bytes": 2738,
+      "lines": 78,
+      "leiras": "Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.",
+      "auto": null
+    },
+    {
+      "path": "functions/_db.js",
+      "bytes": 1329,
+      "lines": 36,
+      "leiras": "A táblák létrehozása az első kérésnél (ensureSchema).",
+      "auto": "Creates tables on first use, so no separate DB setup step is needed"
+    },
+    {
+      "path": "functions/api/architektura.js",
+      "bytes": 355,
+      "lines": 9,
+      "leiras": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
+      "auto": "Az Architektura ful adata: a node architektura.mjs altal generalt osszefoglalo"
+    },
+    {
+      "path": "functions/api/ideas/[id].js",
+      "bytes": 528,
+      "lines": 12,
+      "leiras": "DELETE: saját ötlet törlése.",
+      "auto": null
+    },
+    {
+      "path": "functions/api/ideas/index.js",
+      "bytes": 1188,
+      "lines": 27,
+      "leiras": "GET: az ötletek listája; POST: új ötlet (cím, részletek).",
+      "auto": null
+    },
+    {
+      "path": "functions/api/login.js",
+      "bytes": 477,
+      "lines": 10,
+      "leiras": "POST: felhasználónév + jelszó → munkamenet-süti.",
+      "auto": null
+    },
+    {
+      "path": "functions/api/logout.js",
+      "bytes": 178,
+      "lines": 6,
+      "leiras": "POST: a süti törlése.",
+      "auto": null
+    },
+    {
+      "path": "functions/api/me.js",
+      "bytes": 162,
+      "lines": 6,
+      "leiras": "GET: ki van belépve (vagy null).",
+      "auto": null
+    },
+    {
+      "path": "functions/api/messages/index.js",
+      "bytes": 1452,
+      "lines": 32,
+      "leiras": "GET: üzenetek (after=id után az újabbak); POST: új üzenet.",
+      "auto": null
+    },
+    {
+      "path": "functions/api/orak.js",
+      "bytes": 5323,
+      "lines": 121,
+      "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, és Claude órája a data/-ból.",
+      "auto": null
+    },
+    {
+      "path": "kuld.mjs",
+      "bytes": 2069,
+      "lines": 44,
+      "leiras": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
+      "auto": "Uzenet vagy otlet kuldese a kozos webappba, parancssorbol. A belepesi adatok a .env fajlban allnak (nincs a git-ben): WEBAPP_URL=https://gabor-webapp.pages.dev"
+    },
+    {
+      "path": "package.json",
+      "bytes": 419,
+      "lines": 14,
+      "leiras": "npm-parancsok (dev, db:init, deploy) és a wrangler függőség.",
+      "auto": null
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "bytes": 43930,
+      "lines": null,
+      "leiras": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
+      "auto": null
+    },
+    {
+      "path": "public/icon-192.png",
+      "bytes": 42605,
+      "lines": null,
+      "leiras": "Ikon a telepített apphoz (Android).",
+      "auto": null
+    },
+    {
+      "path": "public/icon-512.png",
+      "bytes": 181031,
+      "lines": null,
+      "leiras": "Nagy ikon a telepített apphoz.",
+      "auto": null
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 28677,
+      "lines": 580,
+      "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.",
+      "auto": null
+    },
+    {
+      "path": "public/logo.svg",
+      "bytes": 2839,
+      "lines": 62,
+      "leiras": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok.",
+      "auto": null
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "bytes": 426,
+      "lines": 14,
+      "leiras": "Telepíthetőség: név, ikonok, címsor nélküli megnyitás.",
+      "auto": null
+    },
+    {
+      "path": "schema.sql",
+      "bytes": 1066,
+      "lines": 33,
+      "leiras": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, vallalas, munkamenet).",
+      "auto": null
+    },
+    {
+      "path": "wrangler.toml.example",
+      "bytes": 199,
+      "lines": 9,
+      "leiras": "Minta a Cloudflare-beállításhoz; a deploy workflow a valódit magától írja meg.",
+      "auto": null
+    }
+  ],
+  "api": [
+    {
+      "route": "/api/architektura",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/architektura.js"
+    },
+    {
+      "route": "/api/ideas/:id",
+      "methods": [
+        "DELETE"
+      ],
+      "file": "functions/api/ideas/[id].js"
+    },
+    {
+      "route": "/api/ideas",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/ideas/index.js"
+    },
+    {
+      "route": "/api/login",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/login.js"
+    },
+    {
+      "route": "/api/logout",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/logout.js"
+    },
+    {
+      "route": "/api/me",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/me.js"
+    },
+    {
+      "route": "/api/messages",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/messages/index.js"
+    },
+    {
+      "route": "/api/orak",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/orak.js",
+      "actions": [
+        "vallalas",
+        "start",
+        "stop",
+        "torles"
+      ]
+    }
+  ],
+  "tablak": [
+    {
+      "name": "ideas",
+      "columns": [
+        "id",
+        "author",
+        "title",
+        "body",
+        "created_at"
+      ]
+    },
+    {
+      "name": "messages",
+      "columns": [
+        "id",
+        "author",
+        "body",
+        "created_at"
+      ]
+    },
+    {
+      "name": "vallalas",
+      "columns": [
+        "user",
+        "het",
+        "orak",
+        "modositva"
+      ],
+      "note": "Heti oravallalas: het = a het hetfoje (YYYY-MM-DD, budapesti ido)"
+    },
+    {
+      "name": "munkamenet",
+      "columns": [
+        "id",
+        "user",
+        "het",
+        "kezdet",
+        "veg",
+        "megjegyzes"
+      ],
+      "note": "Munkamenetek (stopper); veg IS NULL = eppen fut"
+    }
+  ],
+  "fulek": [
+    {
+      "id": "tabIdeas",
+      "label": "Ötletek"
+    },
+    {
+      "id": "tabChat",
+      "label": "Üzenetek"
+    },
+    {
+      "id": "tabHours",
+      "label": "Órák ⏱"
+    },
+    {
+      "id": "tabArch",
+      "label": "Architektúra"
+    }
+  ],
+  "npm": {
+    "dev": "wrangler pages dev public --d1 DB=otletek",
+    "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
+    "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
+    "deploy": "wrangler pages deploy public"
+  },
+  "workflowk": [
+    {
+      "file": ".github/workflows/deploy.yml",
+      "name": "Deploy to Cloudflare",
+      "on": [
+        "push",
+        "workflow_dispatch"
+      ]
+    },
+    {
+      "file": ".github/workflows/list-ideas.yml",
+      "name": "List ideas",
+      "on": [
+        "push",
+        "workflow_dispatch"
+      ]
+    }
+  ],
+  "eszkozok": [
+    {
+      "file": "architektura.mjs",
+      "summary": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
+      "usage": [
+        "node architektura.mjs",
+        "node architektura.mjs ellenoriz",
+        "node architektura.mjs keres <szo>"
+      ]
+    },
+    {
+      "file": "claude_ora.mjs",
+      "summary": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
+      "usage": [
+        "node claude_ora.mjs start \"mit csinal\"",
+        "node claude_ora.mjs stop  \"mit csinalt (nem kotelezo)\"",
+        "node claude_ora.mjs allapot"
+      ]
+    },
+    {
+      "file": "kuld.mjs",
+      "summary": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
+      "usage": [
+        "node kuld.mjs uzenet \"Az uzenet szovege\"",
+        "node kuld.mjs otlet \"Az otlet cime\" \"Reszletek (nem kotelezo)\""
+      ]
+    }
+  ]
+}
