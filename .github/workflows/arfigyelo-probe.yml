@@ -13,9 +13,12 @@ jobs:
           UA="Mozilla/5.0"
           curl -sSL -A "$UA" https://arfigyelo.gvh.hu/ -o index.html -w "status %{http_code}\n" > found.txt
           curl -sSL -A "$UA" https://arfigyelo.gvh.hu/assets/index-5baaf084.js -o b.js
-          grep -oE '.{0,60}[^a-zA-Z](av|ov)=.{0,80}' b.js | head -6 >> found.txt
-          grep -oE '"(/?[a-z-]*(product|termek|categor|kategor|chain|retail|lanc|shop|store|bolt|price|ar|search|kereses)[a-zA-Z/_-]*)"' b.js | sort -u | head -60 >> found.txt
-          grep -oE '\.(get|post|put)\([^)]{1,90}' b.js | sort -u | head -60 >> found.txt
+          grep -oE '.{0,250}\$\{ov\}.{0,120}' b.js | head -2 >> found.txt
+          A=https://arfigyelo.gvh.hu/api
+          curl -sS -A "$UA" $A/chain-stores -o cs.json; echo "chain-stores $(wc -c < cs.json): $(head -c 900 cs.json)" >> found.txt
+          curl -sS -A "$UA" $A/categories -o cat.json; echo "categories $(wc -c < cat.json): $(head -c 900 cat.json)" >> found.txt
+          CID=$(jq -r '.. | objects | select(has("id")) | .id' cat.json 2>/dev/null | sed -n 3p)
+          curl -sS -A "$UA" "$A/products-by-category/$CID" -o p.json; echo "pbc $CID $(wc -c < p.json): $(head -c 2000 p.json)" >> found.txt
           cat found.txt
           echo "::notice title=probe::$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' found.txt | head -c 4000)"
           echo "::notice title=probe2::$(sed ":a;N;\$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g" found.txt | tail -c +4001 | head -c 4000)"
