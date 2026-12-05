@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 7356b22a1f02c036
+> forrás-hash: 6c73716d250f1391
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -19,7 +19,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
   - `CLAUDE.md` (11 sor) – Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `architektura.dekl.json` (66 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (67 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (37 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
@@ -31,6 +31,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.github/list-ideas-request` (2 sor) – Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.
 - **.github/workflows/** – Automatikus futások: élesítés minden push után, ötletlista kérésre.
   - `.github/workflows/commit-ideas.yml` (85 sor) – 5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja és commitolja.
+  - `.github/workflows/delete-all-ideas.yml` (32 sor) – Egyszeri takarítás (Dani kérésére, 2026-12-05): az összes ötlet és jóváhagyás törlése; csak akkor fut, ha maga ez a fájl változik egy pushban. Lefutás után törlendő.
   - `.github/workflows/deploy.yml` (96 sor) – Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.
   - `.github/workflows/list-ideas.yml` (38 sor) – Kérésre kilistázza az adatbázisban tárolt ötleteket.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
@@ -92,6 +93,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `npm run db:init` → `wrangler d1 execute otletek --remote --file=schema.sql`
 - `npm run deploy` → `wrangler pages deploy public`
 - workflow **Commit approved ideas** (schedule, workflow_dispatch, push) – `.github/workflows/commit-ideas.yml`
+- workflow **Delete all ideas (one-off)** (push) – `.github/workflows/delete-all-ideas.yml`
 - workflow **Deploy to Cloudflare** (push, workflow_dispatch) – `.github/workflows/deploy.yml`
 - workflow **List ideas** (push, workflow_dispatch) – `.github/workflows/list-ideas.yml`
 

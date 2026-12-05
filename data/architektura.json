@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "7356b22a1f02c036",
+  "forras_hash": "6c73716d250f1391",
   "mappak": [
     {
       "path": "./",
@@ -86,6 +86,13 @@
       "auto": null
     },
     {
+      "path": ".github/workflows/delete-all-ideas.yml",
+      "bytes": 1495,
+      "lines": 32,
+      "leiras": "Egyszeri takarítás (Dani kérésére, 2026-12-05): az összes ötlet és jóváhagyás törlése; csak akkor fut, ha maga ez a fájl változik egy pushban. Lefutás után törlendő.",
+      "auto": null
+    },
+    {
       "path": ".github/workflows/deploy.yml",
       "bytes": 3735,
       "lines": 96,
@@ -122,8 +129,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 6539,
-      "lines": 66,
+      "bytes": 6773,
+      "lines": 67,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -490,6 +497,13 @@
       "on": [
         "schedule",
         "workflow_dispatch",
+        "push"
+      ]
+    },
+    {
+      "file": ".github/workflows/delete-all-ideas.yml",
+      "name": "Delete all ideas (one-off)",
+      "on": [
         "push"
       ]
     },
