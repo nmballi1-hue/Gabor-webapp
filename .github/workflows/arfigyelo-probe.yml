@@ -12,12 +12,12 @@ jobs:
         run: |
           UA="Mozilla/5.0"
           curl -sSL -A "$UA" https://arfigyelo.gvh.hu/ -o index.html -w "status %{http_code}\n" > found.txt
-          grep -oE '(src|href)="[^"]+"' index.html | head -30 >> found.txt
-          for js in $(grep -oE 'src="[^"]+\.js"' index.html | sed 's/src="//;s/"//'); do
-            case "$js" in http*) u="$js";; *) u="https://arfigyelo.gvh.hu/${js#/}";; esac
-            curl -sSL -A "$UA" "$u" -o b.js
-            echo "== $u $(wc -c < b.js)" >> found.txt
-            grep -oE '"/?api/[^"]{0,80}"|`/?api/[^`]{0,80}`|https://[a-z0-9.-]*gvh[^"`]{0,80}' b.js | sort -u | head -60 >> found.txt
+          curl -sSL -A "$UA" https://arfigyelo.gvh.hu/assets/index-5baaf084.js -o b.js
+          grep -oE 'baseURL[^,;]{0,120}|"/[a-zA-Z_-]+/[a-zA-Z_/{}-]{2,60}"|`/[a-zA-Z_-]+/[^`]{2,80}`|\.(get|post)\("[^"]{1,100}"|\.(get|post)\(`[^`]{1,100}`|fetch\([^)]{0,100}' b.js | sort -u | head -150 >> found.txt
+          for path in api api/v1 api/products backend; do
+            echo "-- /$path $(curl -s -o /dev/null -w '%{http_code} %{content_type}' -A "$UA" https://arfigyelo.gvh.hu/$path)" >> found.txt
           done
           cat found.txt
-          echo "::notice title=probe::$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' found.txt | head -c 60000)"
+          echo "::notice title=probe::$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' found.txt | head -c 4000)"
+          echo "::notice title=probe2::$(sed ":a;N;\$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g" found.txt | tail -c +4001 | head -c 4000)"
+          echo "::notice title=probe3::$(sed ":a;N;\$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g" found.txt | tail -c +8001 | head -c 4000)"
