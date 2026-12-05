@@ -63,3 +63,4 @@ npm run dev            # http://localhost:8788
 - `functions/api/` – login, logout, me, ideas (lista, új, törlés)
 - `functions/_auth.js` – aláírt session süti (HMAC), 400 napig érvényes, minden oldalbetöltéskor megújul
 - `schema.sql` – adatbázis séma
+- `.github/workflows/commit-ideas.yml` – 5 percenként feltölti az `ideas/` mappába azokat az ötleteket, amiket mindketten jóváhagytatok

@@ -29,6 +29,9 @@
   .author { font-weight:600; color:var(--accent); text-transform:capitalize; }
   .idea h3 { margin:0 0 6px; font-size:1.05rem; }
   .idea p { margin:0; white-space:pre-wrap; line-height:1.45; }
+  .approve { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+  .approve a { color:#1e8449; font-weight:600; text-decoration:none; }
+  button.small { padding:6px 12px; font-size:.85rem; white-space:nowrap; }
   .error { color:#c0392b; min-height:1.2em; margin:0 0 8px; font-size:.9rem; }
   .filters { display:flex; gap:6px; margin:18px 0 10px; flex-wrap:wrap; }
   .filters button { background:#fff; color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
@@ -97,7 +100,8 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-let me = null, ideas = [], filter = "all";
+let ideasTimer = null;
+let me = null, ideas = [], filter = "all", approvers = [], repo = "";
 
 async function api(path, opts = {}) {
   const res = await fetch(path, {
@@ -115,6 +119,7 @@ function showLogin() { me = null; clearInterval(pollTimer); $("app").classList.a
 function showApp() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
   $("who").textContent = me; loadIdeas(); startChat();
+  clearInterval(ideasTimer); ideasTimer = setInterval(() => { if (!document.hidden) loadIdeas(); }, 20000);
 }
 
 function fmtDate(s) {
@@ -145,6 +150,7 @@ function render() {
     el.querySelector(".date").textContent = fmtDate(i.created_at);
     el.querySelector("h3").textContent = i.title;
     el.querySelector("p").textContent = i.body;
+    el.appendChild(approvalBar(i));
     if (i.author === me) {
       const del = document.createElement("button");
       del.className = "link"; del.textContent = "Törlés";
@@ -159,8 +165,41 @@ function render() {
   }
 }
 
+// Approval bar: both users must approve before the idea is committed to GitHub
+function approvalBar(i) {
+  const bar = document.createElement("div"); bar.className = "approve";
+  const got = (i.approvals || "").split(",").filter(Boolean);
+  const status = document.createElement("span");
+  if (i.commit_sha) {
+    const a = document.createElement("a");
+    a.href = `https://github.com/${repo}/blob/main/${i.commit_path}`; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "✅ Fent van a GitHubon";
+    status.appendChild(a);
+  } else if (approvers.length && approvers.every(u => got.includes(u))) {
+    status.textContent = "⏳ Mindketten jóváhagytátok, hamarosan felkerül a GitHubra";
+  } else {
+    const missing = approvers.filter(u => !got.includes(u));
+    status.textContent = got.length
+      ? `👍 ${got.join(", ")} jóváhagyta · ${missing.join(", ")} még nem`
+      : "Még senki nem hagyta jóvá";
+  }
+  bar.appendChild(status);
+  if (!i.commit_sha) {
+    const mine = got.includes(me);
+    const b = document.createElement("button");
+    b.className = mine ? "ghost small" : "small";
+    b.textContent = mine ? "Visszavonom" : "Jóváhagyom";
+    b.onclick = async () => {
+      try { await api(`/api/ideas/${i.id}/approve`, { method: mine ? "DELETE" : "POST" }); loadIdeas(); }
+      catch (e) { alert(e.message); }
+    };
+    bar.appendChild(b);
+  }
+  return bar;
+}
+
 async function loadIdeas() {
-  try { ideas = (await api("/api/ideas")).ideas; render(); }
+  try { const d = await api("/api/ideas"); ideas = d.ideas; approvers = d.approvers; repo = d.repo; render(); }
   catch (e) { $("list").innerHTML = ""; $("ideaError").textContent = e.message; }
 }
 
