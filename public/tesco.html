@@ -27,7 +27,7 @@
   <p class="muted">Forrás: <a href="https://arfigyelo.gvh.hu" target="_blank" rel="noopener">GVH Árfigyelő</a>. Minden reggel frissül. <a href="/tesco-arak.xml" download>XML letöltése</a></p>
   <input id="q" type="search" placeholder="Keresés (pl. tej, kenyér, Riska)…">
   <table>
-    <thead><tr><th>Termék</th><th>Ár</th><th>Akciós</th></tr></thead>
+    <thead><tr><th>Termék</th><th>Ár</th><th>Akció / Clubcard</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </main>
@@ -46,7 +46,7 @@ function render() {
     tr.children[0].textContent = i.name + (i.pack ? ` (${i.pack})` : "");
     const c = document.createElement("div"); c.className = "cat"; c.textContent = i.cat; tr.children[0].append(c);
     tr.children[1].textContent = ft(i.normal);
-    tr.children[2].textContent = ft(i.sale);
+    tr.children[2].textContent = i.sale ? ft(i.sale) : i.club ? ft(i.club) + " (Clubcard)" : "";
     frag.append(tr);
   }
   document.getElementById("rows").append(frag);
@@ -64,7 +64,7 @@ fetch("/tesco-arak.xml", { cache: "no-cache" })
       const name = t.getElementsByTagName("nev")[0]?.textContent || "";
       const cat = t.getAttribute("kategoria") || "";
       const pack = k ? `${k.textContent} ${k.getAttribute("egyseg") || ""}`.trim() : "";
-      return { name, cat, pack, normal: ar("normal"), sale: ar("akcios"), text: (name + " " + cat).toLowerCase() };
+      return { name, cat, pack, normal: ar("normal"), sale: ar("akcios"), club: ar("husegkartyas"), text: (name + " " + cat).toLowerCase() };
     });
     render();
   })
