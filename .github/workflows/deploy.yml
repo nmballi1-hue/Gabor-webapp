@@ -87,5 +87,6 @@ jobs:
             sleep 10
           done
           curl -fsS -b jar "$URL/api/ideas" | jq -e '.ideas | type == "array"' > /dev/null
-          echo "::notice title=Live URL::$URL (login and idea list OK)"
+          curl -fsS -b jar "$URL/api/messages" | jq -e '.messages | type == "array"' > /dev/null
+          echo "::notice title=Live URL::$URL (login, ideas and messages OK)"
           echo "Live: $URL" >> "$GITHUB_STEP_SUMMARY"
