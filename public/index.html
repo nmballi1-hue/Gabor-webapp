@@ -494,7 +494,8 @@ function renderSessions() {
   for (const s of hours.munkamenetek) {
     const el = document.createElement("div"); el.className = "sess";
     const start = new Date(s.kezdet);
-    const when = start.toLocaleDateString("hu-HU", { weekday: "short", month: "short", day: "numeric" }) + " " +
+    const when = s.kezi ? start.toLocaleDateString("hu-HU", { weekday: "short", month: "short", day: "numeric" }) + " · kézi" :
+      start.toLocaleDateString("hu-HU", { weekday: "short", month: "short", day: "numeric" }) + " " +
       start.toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) +
       (s.veg ? "–" + new Date(s.veg).toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) : "");
     el.innerHTML = '<span><span class="author"></span><br><small class="when"></small></span><span class="note"></span><span class="dur"></span>';
@@ -503,7 +504,7 @@ function renderSessions() {
     el.querySelector(".when").textContent = when;
     el.querySelector(".note").textContent = s.megjegyzes || "";
     el.querySelector(".dur").textContent = s.veg ? fmtDur((new Date(s.veg) - start) / 60000) : "fut…";
-    if (s.user === me && s.veg) {
+    if (s.user === me && s.veg && s.id) {
       const del = document.createElement("button");
       del.className = "link"; del.textContent = "✕"; del.title = "Törlés";
       del.onclick = async () => {

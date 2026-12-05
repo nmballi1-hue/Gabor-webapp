@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "c0131851b242ddd6",
+  "forras_hash": "7356b22a1f02c036",
   "mappak": [
     {
       "path": "./",
@@ -108,7 +108,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 943,
+      "bytes": 953,
       "lines": 11,
       "leiras": "Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.",
       "auto": null
@@ -122,30 +122,37 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 6280,
-      "lines": 65,
+      "bytes": 6539,
+      "lines": 66,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
     {
       "path": "architektura.mjs",
-      "bytes": 9606,
+      "bytes": 9801,
       "lines": 196,
       "leiras": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
       "auto": "Architektura-kinyero: a kodbol es a deklaraciobol osszefoglalot keszit, hogy egy agentnek (Claude) ne kelljen minden fajlt vegigolvasnia."
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 1837,
+      "bytes": 1873,
       "lines": 37,
       "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 574,
-      "lines": 20,
+      "bytes": 744,
+      "lines": 25,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
+      "auto": null
+    },
+    {
+      "path": "data/kezi_orak.json",
+      "bytes": 611,
+      "lines": 9,
+      "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
       "auto": null
     },
     {
@@ -164,7 +171,7 @@
     },
     {
       "path": "functions/api/architektura.js",
-      "bytes": 355,
+      "bytes": 363,
       "lines": 9,
       "leiras": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
       "auto": "Az Architektura ful adata: a node architektura.mjs altal generalt osszefoglalo"
@@ -220,14 +227,14 @@
     },
     {
       "path": "functions/api/orak.js",
-      "bytes": 5323,
-      "lines": 121,
-      "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, és Claude órája a data/-ból.",
+      "bytes": 6284,
+      "lines": 133,
+      "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.",
       "auto": null
     },
     {
       "path": "kuld.mjs",
-      "bytes": 2069,
+      "bytes": 2112,
       "lines": 44,
       "leiras": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
       "auto": "Uzenet vagy otlet kuldese a kozos webappba, parancssorbol. A belepesi adatok a .env fajlban allnak (nincs a git-ben): WEBAPP_URL=https://gabor-webapp.pages.dev"
@@ -276,14 +283,14 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 30877,
-      "lines": 621,
+      "bytes": 31005,
+      "lines": 622,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
     {
       "path": "public/logo.svg",
-      "bytes": 2839,
+      "bytes": 2900,
       "lines": 62,
       "leiras": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).",
       "auto": null

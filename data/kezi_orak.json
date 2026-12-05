@@ -1,0 +1,8 @@
+{
+  "_leiras": "Utolag, kezzel rogzitett orak (nem stopperrel mert). Az Orak ful beszamitja a nap hetebe. user: daniel | gabor | claude; datum: YYYY-MM-DD; perc: egesz.",
+  "bejegyzesek": [
+    { "user": "daniel", "datum": "2026-12-05", "perc": 120, "megjegyzes": "Kézi bejegyzés: eddigi munka az appon (Gábor rögzítette)" },
+    { "user": "gabor", "datum": "2026-12-05", "perc": 120, "megjegyzes": "Kézi bejegyzés: eddigi munka az appon" },
+    { "user": "claude", "datum": "2026-12-05", "perc": 60, "megjegyzes": "Kézi bejegyzés: Gábor Claude-jának nem mért munkája (Gábor kérésére)" }
+  ]
+}

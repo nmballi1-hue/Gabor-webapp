@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: c0131851b242ddd6
+> forrás-hash: 7356b22a1f02c036
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -19,7 +19,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
   - `CLAUDE.md` (11 sor) – Utasítások Claude-agenteknek ehhez a repóhoz: mit olvass először, mit futtass.
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `architektura.dekl.json` (65 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (66 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (37 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
@@ -34,7 +34,8 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.github/workflows/deploy.yml` (96 sor) – Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.
   - `.github/workflows/list-ideas.yml` (38 sor) – Kérésre kilistázza az adatbázisban tárolt ötleteket.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (20 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/claude_orak.json` (25 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/kezi_orak.json` (9 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
 - **functions/** – A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
   - `functions/_auth.js` (79 sor) – Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.
   - `functions/_db.js` (46 sor) – A táblák létrehozása az első kérésnél (ensureSchema).
@@ -43,7 +44,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/login.js` (10 sor) – POST: felhasználónév + jelszó → munkamenet-süti.
   - `functions/api/logout.js` (6 sor) – POST: a süti törlése.
   - `functions/api/me.js` (9 sor) – GET: ki van belépve (vagy null).
-  - `functions/api/orak.js` (121 sor) – Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, és Claude órája a data/-ból.
+  - `functions/api/orak.js` (133 sor) – Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.
 - **functions/api/ideas/** – Ötletek: lista, új, törlés.
   - `functions/api/ideas/[id].js` (12 sor) – DELETE: saját ötlet törlése.
   - `functions/api/ideas/index.js` (31 sor) – GET: az ötletek listája; POST: új ötlet (cím, részletek).
@@ -53,7 +54,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/messages/index.js` (32 sor) – GET: üzenetek (after=id után az újabbak); POST: új üzenet.
 - **public/** – Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).
   - `public/favicon.png` (? sor) – Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).
-  - `public/index.html` (621 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.
+  - `public/index.html` (622 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.
   - `public/logo.svg` (62 sor) – A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).
   - `public/manifest.webmanifest` (18 sor) – Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.
   - `public/sw.js` (32 sor) – Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.

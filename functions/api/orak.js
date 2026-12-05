@@ -2,6 +2,8 @@ import { getUser, json, parseUsers } from "../_auth.js";
 import { ensureSchema } from "../_db.js";
 // Claude fejlesztesi oraja: a repoban el (claude_ora.mjs irja), a deployjal frissul
 import claudeOrak from "../../data/claude_orak.json";
+// Utolag, kezzel rogzitett orak (barki nevere), szinten a repobol
+import keziOrak from "../../data/kezi_orak.json";
 
 // Heti oravallalas es munkamenet-mero.
 // A het hetfotol vasarnapig tart, budapesti ido szerint; kulcsa a hetfo datuma (YYYY-MM-DD).
@@ -46,9 +48,19 @@ export async function onRequestGet({ request, env }) {
     env.DB.prepare("SELECT id, user, kezdet, het FROM munkamenet WHERE veg IS NULL"),
   ]);
 
+  // Kezi bejegyzesek a repobol (data/kezi_orak.json): a nap hetebe szamitanak
+  const kWeek = (keziOrak.bejegyzesek || [])
+    .filter((b) => /^\d{4}-\d{2}-\d{2}$/.test(b.datum) && mondayOf(b.datum) === het && Number(b.perc) > 0)
+    .map((b) => {
+      const kezdet = new Date(b.datum + "T12:00:00Z").toISOString();
+      const veg = new Date(Date.parse(kezdet) + Number(b.perc) * 60000).toISOString();
+      return { id: null, user: String(b.user).toLowerCase(), kezdet, veg, megjegyzes: b.megjegyzes || "", kezi: true };
+    });
+  const keziPerc = (name) => kWeek.filter((s) => s.user === name).reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg), 0);
+
   const names = Object.keys(parseUsers(env)).sort();
   const users = names.map((name) => {
-    const perc = sess
+    const perc = keziPerc(name) + sess
       .filter((s) => s.user === name)
       .reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg || now), 0);
     const fut = open.find((s) => s.user === name) || null;
@@ -63,11 +75,11 @@ export async function onRequestGet({ request, env }) {
   const clOpen = cl.find((s) => !s.veg) || null;
   users.push({
     user: "claude", bot: true, vallalas: null,
-    perc: Math.round(clWeek.reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg || now), 0) * 10) / 10,
+    perc: Math.round((keziPerc("claude") + clWeek.reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg || now), 0)) * 10) / 10,
     fut: clOpen ? { id: null, user: "claude", kezdet: clOpen.kezdet, het: clOpen.het } : null,
   });
 
-  const all = [...sess, ...clWeek.map(({ het: _h, ...s }) => s)].sort((a, b) => (a.kezdet < b.kezdet ? 1 : -1));
+  const all = [...sess, ...clWeek.map(({ het: _h, ...s }) => s), ...kWeek].sort((a, b) => (a.kezdet < b.kezdet ? 1 : -1));
   return json({ het, aktualis_het: thisWeek, most: now, users, munkamenetek: all.slice(0, 100) });
 }
 
