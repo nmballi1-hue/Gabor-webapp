@@ -79,6 +79,21 @@
       "token_kezdet": 364019,
       "token_veg": 3507995,
       "tokenek": 3143976
+    },
+    {
+      "kezdet": "2026-12-06T03:54:43.293Z",
+      "veg": "2026-12-06T03:55:56.706Z",
+      "megjegyzes": "DD 3. lepes push (9653b38), deploy sikeres",
+      "token_kezdet": 4367529,
+      "token_veg": 5245082,
+      "tokenek": 877553
+    },
+    {
+      "kezdet": "2026-12-06T04:13:08.213Z",
+      "veg": "2026-12-06T04:26:28.023Z",
+      "megjegyzes": "DD 4-8. lepes helyben: API, trigger, agent-API, rejtett ful, helyi proba (push nelkul)",
+      "token_kezdet": 46540976,
+      "token_veg": 18286329
     }
   ]
 }

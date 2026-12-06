@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "f18d04225406c570",
+  "forras_hash": "e870eef138fddda4",
   "mappak": [
     {
       "path": "./",
@@ -132,8 +132,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 8467,
-      "lines": 63,
+      "bytes": 9655,
+      "lines": 76,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },

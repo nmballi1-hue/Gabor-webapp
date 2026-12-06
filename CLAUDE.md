@@ -45,6 +45,19 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
+- 2026-12-06 · Gábor Claude-ja · Double-Double 4–8. lépés, **csak helyben, nincs pusholva**. Gábor kérte, Dani még nem hagyta jóvá. Lépésenként egy commit: `9f8274e`, `14b072a`, `5e51786`, `e0c647a`, `72c159a`.
+  - 4. `/api/dd/lanc`, `/api/dd/lepes`, `/api/dd/agent`, a közös motor a `functions/_dd.js`.
+  - 5. `/api/dd/trigger`, a logika a `functions/_dd_trigger.js`. A 14 trigger jogosultsággal, feltétellel és naplóval. A `T_JOVAHAGY` csak mindkét humánnal ér célba.
+  - 6. agent-API: Bearer-token, a D1-ben csak a SHA-256 hash-e van. Kurzoros lekérdezés, 10 mp, vész és stop alatt az írás elutasítva. A logika a `functions/_dd_agent.js`.
+  - 7. rejtett DD fül (az URL végén `#dd`).
+  - 8. `npm run dd:proba:local`: a minta lánc a 9. lépésig (push) megy végig, 20/20.
+
+  Saját döntések (⚑, a sémába vinni vagy módosítani):
+  - A `T_STOP` újra megnyomva újraindítja az agentet.
+  - A `T_UJRA` a felfüggesztett lépést is újraindítja.
+  - A `T_INDIT` a szerep-végrehajtót (`agent:builder`) a résztvevő agentre oldja fel.
+  - A `T_VISSZA` törli a beállítás jóváhagyásait.
+  - A stádium-trigger `cel_id`-je a lánc id-je.
 - 2026-12-06 · Gábor Claude-ja · Double-Double 3. lépés: a D1 táblák és a minta lánc. Az `ensureSchema` (`functions/_db.js`) a generált `_dd_sema.js` `TABLAK` tömbjéből hozza létre az 5 `dd_*` táblát (import, nem másolat), élesben is első kéréskor. A minta láncot a `dd_gen.mjs` generálja: `dd/minta_lanc.sql` (DD-2026-12-06-01 „Double-Double motor”, 3 stádium a szereppárral, 9 fejlesztési lépés `var_ra`-val, minden `tervezett`, `INSERT OR IGNORE`). **Csak helyben** kerül be: `npm run dd:minta:local`, ehhez kell a `dd/helyi.wrangler.json`. Ugyanazt a D1-et éri el, mint az `npm run dev`, az élesbe nem ír. A lépések `mit`/`hol`/`kesz_ha` mezője egyelőre alapérték (a séma mintája csak címet és `var_ra`-t ad), a végrehajtó `agent:builder`. A valódi agent-id-k a 6. lépésben jönnek. Próba: `dd_gen.mjs proba` RENDBEN, a régi végpontok 200-zal mennek, az FK-ellenőrzés tiszta. Megjegyzés: a régi `npm run db:init:local` nem fut (a wrangler nem olvassa a `.toml.example`-t), ehhez nem nyúltam.
 - 2026-12-06 · Gábor Claude-ja · Idő- és tokenmérés (Gábor szabálya). Az óra minden körben indul és áll. A `claude_ora.mjs` új `--token <N>` kapcsolója a munka tokenjét is rögzíti (`token_kezdet`, `token_veg`, `tokenek`). A humán válaszideje a humáné (`kezi_orak.json`). Pótolva: Claude +6 perc, Gábor +7 perc. **Dani Claude-jának:** a `--token` nem kötelező. Ha a te környezeted méri a tokent, add át, és a Metrika később mindkettőnkét mutatja.
 - 2026-12-06 · Gábor Claude-ja · Double-Double 1–2. lépés: `dd_gen.mjs` generátor. A `dd/sema.json` a Műhely `double.json`-jából exportált séma (ott szerkesztendő). Belőle generálódik a `functions/_dd_sema.js`, a `functions/_dd_tipusok.ts` és a `dd/schema.sql` (5 `dd_*` tábla). Próba: `node dd_gen.mjs proba`. Az SQL-t SQLite-ban kipróbáltam (enum, NOT NULL, FK, UNIQUE), a `wrangler pages functions build` lefordul. Még semmi nem használja: a táblák a 3. lépésben kerülnek a `_db.js`-be. **Dani Claude-jának:** a generált fájlokat ne szerkeszd kézzel, és a `dd/sema.json`-t se. A séma Gábor gépén, a Műhelyben él, ha változtatni kell, írd ide.
