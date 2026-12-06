@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "25284dacedecb1cb",
+  "forras_hash": "c424dd295dd54b8f",
   "mappak": [
     {
       "path": "./",
@@ -29,7 +29,7 @@
     },
     {
       "path": "dd/",
-      "leiras": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből) és a belőle generált SQL."
+      "leiras": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció."
     },
     {
       "path": "functions/",
@@ -112,8 +112,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 7412,
-      "lines": 62,
+      "bytes": 8467,
+      "lines": 63,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -126,8 +126,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 7637,
-      "lines": 72,
+      "bytes": 8111,
+      "lines": 74,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -147,8 +147,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 2420,
-      "lines": 67,
+      "bytes": 3091,
+      "lines": 85,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -158,6 +158,20 @@
       "lines": 13,
       "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
       "auto": null
+    },
+    {
+      "path": "dd/helyi.wrangler.json",
+      "bytes": 320,
+      "lines": 7,
+      "leiras": "Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.",
+      "auto": null
+    },
+    {
+      "path": "dd/minta_lanc.sql",
+      "bytes": 4389,
+      "lines": 30,
+      "leiras": "GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.",
+      "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel. A minta lanc (semak/minta_lanc): DD-2026-12-06-01 \"Double-Double motor\". Csak helyi D1-be: npm run dd:minta:local"
     },
     {
       "path": "dd/schema.sql",
@@ -175,9 +189,9 @@
     },
     {
       "path": "dd_gen.mjs",
-      "bytes": 9236,
-      "lines": 211,
-      "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).",
+      "bytes": 12050,
+      "lines": 268,
+      "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
     {
@@ -189,9 +203,9 @@
     },
     {
       "path": "functions/_db.js",
-      "bytes": 1755,
-      "lines": 46,
-      "leiras": "A táblák létrehozása az első kérésnél (ensureSchema).",
+      "bytes": 1871,
+      "lines": 48,
+      "leiras": "A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi.",
       "auto": "Creates tables on first use, so no separate DB setup step is needed"
     },
     {
@@ -280,8 +294,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 419,
-      "lines": 14,
+      "bytes": 548,
+      "lines": 15,
       "leiras": "npm-parancsok (dev, db:init, deploy) és a wrangler függőség.",
       "auto": null
     },
@@ -519,6 +533,7 @@
   "npm": {
     "dev": "wrangler pages dev public --d1 DB=otletek",
     "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
+    "dd:minta:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql",
     "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
     "deploy": "wrangler pages deploy public"
   },
@@ -570,7 +585,7 @@
     },
     {
       "file": "dd_gen.mjs",
-      "summary": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).",
+      "summary": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
       "usage": [
         "node dd_gen.mjs export [forras]",
         "node dd_gen.mjs",

@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "wrangler pages dev public --d1 DB=otletek",
     "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
+    "dd:minta:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql",
     "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
     "deploy": "wrangler pages deploy public"
   },

@@ -1,0 +1,6 @@
+{
+  "//": "CSAK HELYI: a wrangler d1 execute --local ezzel eri el ugyanazt a D1-et, amit az npm run dev (pages dev --d1 DB=otletek) hasznal. Elesbe nem megy.",
+  "name": "gabor-webapp",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "otletek", "database_id": "otletek" }]
+}

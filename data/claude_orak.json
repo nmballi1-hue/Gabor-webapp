@@ -63,6 +63,22 @@
       "token_kezdet": 32960024,
       "token_veg": 34753886,
       "tokenek": 1793862
+    },
+    {
+      "kezdet": "2026-12-06T03:44:19.600Z",
+      "veg": "2026-12-06T03:44:40.691Z",
+      "megjegyzes": "Push: dd generator, CRLF-javitas, ido- es tokenmeres (133af9b)",
+      "token_kezdet": 35659221,
+      "token_veg": 36566504,
+      "tokenek": 907283
+    },
+    {
+      "kezdet": "2026-12-06T03:48:53.957Z",
+      "veg": "2026-12-06T03:53:08.244Z",
+      "megjegyzes": "DD 3. lepes: dd_* tablak az ensureSchema-ban, minta lanc helyben (dd/minta_lanc.sql)",
+      "token_kezdet": 364019,
+      "token_veg": 3507995,
+      "tokenek": 3143976
     }
   ]
 }

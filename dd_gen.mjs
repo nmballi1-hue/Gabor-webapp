@@ -1,7 +1,8 @@
 // Double-Double generator: a vezerlesi lanc semajabol general.
 //   node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol
 //                                      (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)
-//   node dd_gen.mjs                  -> dd/sema.json-bol: functions/_dd_sema.js, functions/_dd_tipusok.ts, dd/schema.sql
+//   node dd_gen.mjs                  -> dd/sema.json-bol: functions/_dd_sema.js, functions/_dd_tipusok.ts, dd/schema.sql,
+//                                      dd/minta_lanc.sql (a semak/minta_lanc beirasa; csak helyben: npm run dd:minta:local)
 //   node dd_gen.mjs proba            -> a sema ellenorzese + a generalt fajlok naprakeszek-e (1-es kilepokod, ha nem)
 // A generalt fajlokat ne szerkeszd kezzel: a semat modositsd, aztan futtasd ujra.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -13,6 +14,7 @@ const KIMENETEK = {
   js: here("functions/_dd_sema.js"),
   ts: here("functions/_dd_tipusok.ts"),
   sql: here("dd/schema.sql"),
+  minta: here("dd/minta_lanc.sql"),
 };
 const FEJ = "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel.";
 
@@ -109,6 +111,53 @@ function tsTipus(ents, m) {
 
 const Nagy = (s) => "Dd" + s.split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
 
+// ---- minta lanc: a semak/minta_lanc -> INSERT OR IGNORE (ujrafuttathato, a mar futo lancot nem irja felul)
+// A stadiumok alap szereppara a semak/stadium/mezok/szerepek szerint (a minta felulirhatja: stadiumok.<kod>.szerepek).
+const STADIUMOK = ["tervezes", "beallitas", "fejlesztes"];
+const BETU = { tervezes: "T", beallitas: "B", fejlesztes: "F" };
+const ALAP_SZEREPEK = {
+  tervezes: { ir: "orchestrator", reflektal: "builder" },
+  beallitas: { ir: "orchestrator", reflektal: "builder" },
+  fejlesztes: { ir: "builder", reflektal: "orchestrator" },
+};
+const KIMENET_FAJTA = { tervezes: "terv", beallitas: "terv_json", fejlesztes: "kod" };
+
+function mintaSql(s) {
+  const m = s.semak.minta_lanc;
+  if (!m) return "";
+  const v = (x) => (x === null || x === undefined ? "NULL" : typeof x === "number" ? String(x) : sqlStr(x));
+  const sor = (tabla, obj) =>
+    `INSERT OR IGNORE INTO ${tabla} (${Object.keys(obj).join(", ")})\n  VALUES (${Object.values(obj).map(v).join(", ")});`;
+  const ki = [`-- ${FEJ}`, `-- A minta lanc (semak/minta_lanc): ${m.id} "${m.cim}". Csak helyi D1-be: npm run dd:minta:local`, ""];
+  ki.push(sor("dd_lanc", { id: m.id, cim: m.cim, cel: m.cel, letrehozta: m.letrehozta, sema_verzio: s.valtozat }));
+  const szerepek = {};
+  for (const kod of STADIUMOK) {
+    szerepek[kod] = { ...ALAP_SZEREPEK[kod], ...(m.stadiumok?.[kod]?.szerepek || {}) };
+    ki.push(sor("dd_stadium", { lanc_id: m.id, kod, ir: szerepek[kod].ir, reflektal: szerepek[kod].reflektal, kimenet_fajta: KIMENET_FAJTA[kod] }));
+  }
+  for (const kod of STADIUMOK) {
+    const lepesek = m[`${kod}_lepesei`] || [];
+    const id = (n) => `${m.id}/${BETU[kod]}${n}`;
+    for (const l of lepesek) {
+      ki.push(sor("dd_lepes", {
+        id: id(l.sorszam),
+        lanc_id: m.id,
+        stadium: kod,
+        sorszam: l.sorszam,
+        cim: l.cim,
+        mit: l.mit ?? l.cim,
+        hol: l.hol ?? "C:/Metriarch/gabor_webapp",
+        osszefugges: l.osszefugges ?? null,
+        kesz_ha: l.kesz_ha ?? "a proba RENDBEN, a valtozas commitolva",
+        proba: l.proba ?? null,
+        vegrehajto: l.vegrehajto ?? `agent:${szerepek[kod].ir}`,
+        var_ra: JSON.stringify((l.var_ra || []).map(id)),
+      }));
+    }
+  }
+  return ki.join("\n") + "\n";
+}
+
 function general(s) {
   const ents = entitasok(s);
   const tablak = ddl(ents);
@@ -148,7 +197,7 @@ export const AGENT_LEKERDEZES_MP = ${mp};
   }
 
   const sql = `-- ${FEJ}\n-- Sema-valtozat: ${s.valtozat}\n\n` + tablak.map((t) => t + ";").join("\n\n") + "\n";
-  return { js, ts, sql, ents, triggerek };
+  return { js, ts, sql, minta: mintaSql(s), ents, triggerek };
 }
 
 function ellenoriz(s) {
@@ -164,6 +213,14 @@ function ellenoriz(s) {
     }
     for (const lista of [...e.egyedi, ...e.indexek, ...(e.pk ? [e.pk] : [])])
       for (const m of lista) if (!e.mezok.some((x) => x.nev === m)) gond.push(`${e.nev}: ismeretlen mezo a kulcsban/indexben: ${m}`);
+  }
+  const m = s.semak.minta_lanc;
+  if (m) {
+    for (const kod of STADIUMOK) {
+      const sz = new Set((m[`${kod}_lepesei`] || []).map((l) => l.sorszam));
+      for (const l of m[`${kod}_lepesei`] || [])
+        for (const r of l.var_ra || []) if (!sz.has(r) || r === l.sorszam) gond.push(`minta_lanc ${kod} ${l.sorszam}: var_ra ${r} nem letezo lepes`);
+    }
   }
   const naplo = ents.find((e) => e.nev === "trigger_naplo")?.mezok.find((m) => m.nev === "kod");
   const naploKodok = new Set(naplo ? naplo.arg.split("|") : []);
@@ -203,7 +260,7 @@ if (cmd === "export") {
   if (gond.length) { console.log(gond.join("\n")); process.exit(1); }
   const g = general(s);
   for (const [k, f] of Object.entries(KIMENETEK)) writeFileSync(f, g[k]);
-  console.log(`Generalva: functions/_dd_sema.js, functions/_dd_tipusok.ts, dd/schema.sql (${g.ents.length} tabla).`);
+  console.log(`Generalva: functions/_dd_sema.js, functions/_dd_tipusok.ts, dd/schema.sql, dd/minta_lanc.sql (${g.ents.length} tabla).`);
 } else {
   console.log("Hasznalat: node dd_gen.mjs [export [forras] | proba]");
   process.exit(1);

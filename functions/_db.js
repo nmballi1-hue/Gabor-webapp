@@ -1,4 +1,5 @@
 // Creates tables on first use, so no separate DB setup step is needed
+import { TABLAK as DD_TABLAK } from "./_dd_sema.js"; // Double-Double: generalt (node dd_gen.mjs), ne masold ide
 let ready = false;
 
 export async function ensureSchema(db) {
@@ -40,6 +41,7 @@ export async function ensureSchema(db) {
       sha TEXT NOT NULL,
       path TEXT NOT NULL,
       committed_at TEXT NOT NULL DEFAULT (datetime('now')))`),
+    ...DD_TABLAK.map((ddl) => db.prepare(ddl)),
   ]);
   ready = true;
 }
