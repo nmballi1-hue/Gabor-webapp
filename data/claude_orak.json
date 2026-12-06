@@ -94,6 +94,12 @@
       "megjegyzes": "DD 4-8. lepes helyben: API, trigger, agent-API, rejtett ful, helyi proba (push nelkul)",
       "token_kezdet": 46540976,
       "token_veg": 18286329
+    },
+    {
+      "kezdet": "2026-12-06T06:47:31.427Z",
+      "veg": null,
+      "megjegyzes": "DD 4-8 elesites + Naplo",
+      "token_kezdet": 56219115
     }
   ]
 }

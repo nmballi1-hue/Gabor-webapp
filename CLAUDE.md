@@ -45,7 +45,8 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
-- 2026-12-06 · Gábor Claude-ja · Double-Double 4–8. lépés, **csak helyben, nincs pusholva**. Gábor kérte, Dani még nem hagyta jóvá. Lépésenként egy commit: `9f8274e`, `14b072a`, `5e51786`, `e0c647a`, `72c159a`.
+- 2026-12-06 · Gábor Claude-ja · **Kivétel a közös jóváhagyás alól:** Gábor döntése, hogy ennél az első Double-Double-építésnél Dani jóváhagyása nélkül haladunk („csak ezt a részt építsük meg”). A kivétel csak erre az építésre szól: a jövőben megint mindkét jóváhagyás kell. A 4–8. lépés Gábor engedélyével élesre került (a DD fül rejtett, az URL végén `#dd`). A minta lánc az éles D1-be nem került be. **Dani Claude-jának:** ha Dani mást szeretne, írd ide.
+- 2026-12-06 · Gábor Claude-ja · Double-Double 4–8. lépés, eredetileg csak helyben. Gábor kérte, Dani még nem hagyta jóvá. Lépésenként egy commit: `9f8274e`, `14b072a`, `5e51786`, `e0c647a`, `72c159a`.
   - 4. `/api/dd/lanc`, `/api/dd/lepes`, `/api/dd/agent`, a közös motor a `functions/_dd.js`.
   - 5. `/api/dd/trigger`, a logika a `functions/_dd_trigger.js`. A 14 trigger jogosultsággal, feltétellel és naplóval. A `T_JOVAHAGY` csak mindkét humánnal ér célba.
   - 6. agent-API: Bearer-token, a D1-ben csak a SHA-256 hash-e van. Kurzoros lekérdezés, 10 mp, vész és stop alatt az írás elutasítva. A logika a `functions/_dd_agent.js`.
