@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 3e1eeba95cf84ed1
+> forrás-hash: f18d04225406c570
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -19,12 +19,12 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
   - `CLAUDE.md` (63 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `architektura.dekl.json` (91 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (92 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (53 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.
   - `dd_gen.mjs` (272 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
-  - `package.json` (15 sor) – npm-parancsok (dev, db:init, deploy) és a wrangler függőség.
+  - `package.json` (16 sor) – npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.
   - `schema.sql` (45 sor) – Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).
   - `wrangler.toml.example` (9 sor) – Minta a Cloudflare-beállításhoz; a deploy workflow a valódit magától írja meg.
 - **.github/** – GitHub-beállítások.
@@ -40,6 +40,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.
   - `dd/helyi.wrangler.json` (7 sor) – Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.
   - `dd/minta_lanc.sql` (30 sor) – GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.
+  - `dd/proba_minta.mjs` (111 sor) – A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.
   - `dd/schema.sql` (82 sor) – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
   - `dd/sema.json` (620 sor) – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
 - **functions/** – A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
@@ -124,6 +125,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `npm run dev` → `wrangler pages dev public --d1 DB=otletek`
 - `npm run db:init:local` → `wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql`
 - `npm run dd:minta:local` → `wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql`
+- `npm run dd:proba:local` → `wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command "DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;" && npm run dd:minta:local && node dd/proba_minta.mjs`
 - `npm run db:init` → `wrangler d1 execute otletek --remote --file=schema.sql`
 - `npm run deploy` → `wrangler pages deploy public`
 - workflow **Commit approved ideas** (schedule, workflow_dispatch, push) – `.github/workflows/commit-ideas.yml`

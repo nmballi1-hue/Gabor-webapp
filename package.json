@@ -5,6 +5,7 @@
     "dev": "wrangler pages dev public --d1 DB=otletek",
     "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
     "dd:minta:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql",
+    "dd:proba:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command \"DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;\" && npm run dd:minta:local && node dd/proba_minta.mjs",
     "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
     "deploy": "wrangler pages deploy public"
   },

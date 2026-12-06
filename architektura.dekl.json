@@ -44,7 +44,7 @@
     "functions/_dd_sema.js": "GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).",
     "functions/_dd_tipusok.ts": "GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).",
     "kuld.mjs": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
-    "package.json": "npm-parancsok (dev, db:init, deploy) és a wrangler függőség.",
+    "package.json": "npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.",
     "schema.sql": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).",
     "wrangler.toml.example": "Minta a Cloudflare-beállításhoz; a deploy workflow a valódit magától írja meg.",
     ".github/list-ideas-request": "Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.",
@@ -85,6 +85,7 @@
     "functions/_dd_agent.js": "Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.",
     "functions/api/dd/agent/allapot.js": "GET ?utan=<napló-id> (Bearer): a gép 10 mp-es lekérdezése – agent, lánc és szerep, saját lépések, új események, kurzor, vesz, stop.",
     "functions/api/dd/agent/jel.js": "POST (Bearer): szívverés, dd_agent.utolso_jel = most.",
-    "functions/api/dd/agent/lepes/[[id]].js": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva."
+    "functions/api/dd/agent/lepes/[[id]].js": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.",
+    "dd/proba_minta.mjs": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben."
   }
 }

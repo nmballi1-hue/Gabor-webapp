@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "3e1eeba95cf84ed1",
+  "forras_hash": "f18d04225406c570",
   "mappak": [
     {
       "path": "./",
@@ -146,8 +146,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 11048,
-      "lines": 91,
+      "bytes": 11368,
+      "lines": 92,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -192,6 +192,13 @@
       "lines": 30,
       "leiras": "GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.",
       "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel. A minta lanc (semak/minta_lanc): DD-2026-12-06-01 \"Double-Double motor\". Csak helyi D1-be: npm run dd:minta:local"
+    },
+    {
+      "path": "dd/proba_minta.mjs",
+      "bytes": 7280,
+      "lines": 111,
+      "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
+      "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
     {
       "path": "dd/schema.sql",
@@ -398,9 +405,9 @@
     },
     {
       "path": "package.json",
-      "bytes": 548,
-      "lines": 15,
-      "leiras": "npm-parancsok (dev, db:init, deploy) és a wrangler függőség.",
+      "bytes": 851,
+      "lines": 16,
+      "leiras": "npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.",
       "auto": null
     },
     {
@@ -707,6 +714,7 @@
     "dev": "wrangler pages dev public --d1 DB=otletek",
     "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
     "dd:minta:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql",
+    "dd:proba:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command \"DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;\" && npm run dd:minta:local && node dd/proba_minta.mjs",
     "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
     "deploy": "wrangler pages deploy public"
   },
