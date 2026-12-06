@@ -49,6 +49,20 @@
       "kezdet": "2026-12-06T02:51:07.017Z",
       "veg": "2026-12-06T02:53:11.711Z",
       "megjegyzes": "Double-Double 1-2. lepes: dd_gen.mjs generator (JSON + TS + SQL), proba, SQLite-teszt, build"
+    },
+    {
+      "kezdet": "2026-12-06T02:54:51.454Z",
+      "veg": "2026-12-06T02:55:42.227Z",
+      "megjegyzes": "Ido- es tokenmeres 1. resz: human ido potlasa, token a Claude-oraba",
+      "token_veg": 32960024
+    },
+    {
+      "kezdet": "2026-12-06T02:55:42.298Z",
+      "veg": "2026-12-06T02:57:17.354Z",
+      "megjegyzes": "Ido- es tokenmeres 2. resz: meresi szabaly (Muhely 8. pont, webapp CLAUDE.md), mag/meres_most.py",
+      "token_kezdet": 32960024,
+      "token_veg": 34753886,
+      "tokenek": 1793862
     }
   ]
 }

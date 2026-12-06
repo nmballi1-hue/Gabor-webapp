@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 49533c8641e71eb0
+> forrás-hash: 25284dacedecb1cb
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -17,12 +17,12 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **./** – A repó gyökere: beállítások, séma, agent-eszközök.
   - `.dev.vars.example` (5 sor) – Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
-  - `CLAUDE.md` (56 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
+  - `CLAUDE.md` (62 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
   - `architektura.dekl.json` (72 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
-  - `claude_ora.mjs` (37 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.
-  - `dd_gen.mjs` (210 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).
+  - `claude_ora.mjs` (53 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.
+  - `dd_gen.mjs` (211 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
   - `package.json` (14 sor) – npm-parancsok (dev, db:init, deploy) és a wrangler függőség.
   - `schema.sql` (45 sor) – Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).
@@ -35,8 +35,8 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.github/workflows/deploy.yml` (96 sor) – Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.
   - `.github/workflows/list-ideas.yml` (38 sor) – Kérésre kilistázza az adatbázisban tárolt ötleteket.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (55 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
-  - `data/kezi_orak.json` (11 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
+  - `data/claude_orak.json` (67 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből) és a belőle generált SQL.
   - `dd/schema.sql` (82 sor) – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
   - `dd/sema.json` (620 sor) – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
@@ -106,7 +106,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `node architektura.mjs`
   - `node architektura.mjs ellenoriz`
   - `node architektura.mjs keres <szo>`
-- `claude_ora.mjs` – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.
+- `claude_ora.mjs` – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.
   - `node claude_ora.mjs start "mit csinal"`
   - `node claude_ora.mjs stop  "mit csinalt (nem kotelezo)"`
   - `node claude_ora.mjs allapot`

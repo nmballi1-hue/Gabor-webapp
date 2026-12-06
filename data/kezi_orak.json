@@ -5,6 +5,8 @@
     { "user": "gabor", "datum": "2026-12-05", "perc": 120, "megjegyzes": "Kézi bejegyzés: eddigi munka az appon" },
     { "user": "claude", "datum": "2026-12-05", "perc": 60, "megjegyzes": "Kézi bejegyzés: Gábor Claude-jának nem mért munkája (Gábor kérésére)" },
     { "user": "claude", "datum": "2026-12-06", "perc": 12, "megjegyzes": "Utólag pótolva: a Double-Double tervezése (domain/double.json, 1–2. változat), 02:56–03:26 között, óra nélkül; a munkamenet naplójából mérve (Gábor jelezte)" },
-    { "user": "gabor", "datum": "2026-12-06", "perc": 18, "megjegyzes": "A Double-Double közös tervezése Claude-dal (02:56–03:30, 34 perc): a teljes időből Claude aktív munkája (16 perc: 12 pótolt + 4 mért) levonva, a maradék Gáboré (Gábor kérésére)" }
+    { "user": "gabor", "datum": "2026-12-06", "perc": 18, "megjegyzes": "A Double-Double közös tervezése Claude-dal (02:56–03:30, 34 perc): a teljes időből Claude aktív munkája (16 perc: 12 pótolt + 4 mért) levonva, a maradék Gáboré (Gábor kérésére)" },
+    { "user": "claude", "datum": "2026-12-06", "perc": 6, "megjegyzes": "Utólag pótolva: 03:30–03:54 között az óra nélküli körök (órák pótlása, kérdések), a munkamenet naplójából: 14,5 perc aktív munka, ebből 9 perc mért" },
+    { "user": "gabor", "datum": "2026-12-06", "perc": 7, "megjegyzes": "Gábor válaszideje 03:30–03:54 között (Claude válasza és Gábor következő üzenete közt, 6,5 perc), Gábor kérésére" }
   ]
 }

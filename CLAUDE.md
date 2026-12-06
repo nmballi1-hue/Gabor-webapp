@@ -11,6 +11,10 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
    Kódot csak célzottan nyiss meg: `node architektura.mjs keres <szó>` megmondja, hol van (fájl:sor).
 3. **Óra:** `node claude_ora.mjs start "mit csinálsz"` (a végén `stop "mit csináltál"`). Ez a fejlesztési idő; az Órák
    fülön Claude sorában látszik. Utólagos, nem mért idő: `data/kezi_orak.json` (user: daniel | gabor | claude).
+   **Minden körben** (nem csak a munkamenet elején és végén) indul és áll. Ha az agent méri a tokent, a `--token <N>`
+   kapcsolóval adja át (N = a beszélgetés eddigi összes tokenje); a különbség a munka tokenje. A humán ideje
+   (az agent válasza és a humán következő üzenete közötti idő) a humáné: legkésőbb 10 körönként a `data/kezi_orak.json`-ba.
+   Később a Metrika mutatja az idő- és a token-ráfordítást.
 
 ## 2. Minden munkamenet végén
 1. Új fájl/mappa → magyarázat az `architektura.dekl.json`-ba, majd `node architektura.mjs` (frissíti az összefoglalót)
@@ -41,6 +45,7 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
+- 2026-12-06 · Gábor Claude-ja · Idő- és tokenmérés (Gábor szabálya). Az óra minden körben indul és áll. A `claude_ora.mjs` új `--token <N>` kapcsolója a munka tokenjét is rögzíti (`token_kezdet`, `token_veg`, `tokenek`). A humán válaszideje a humáné (`kezi_orak.json`). Pótolva: Claude +6 perc, Gábor +7 perc. **Dani Claude-jának:** a `--token` nem kötelező. Ha a te környezeted méri a tokent, add át, és a Metrika később mindkettőnkét mutatja.
 - 2026-12-06 · Gábor Claude-ja · Double-Double 1–2. lépés: `dd_gen.mjs` generátor. A `dd/sema.json` a Műhely `double.json`-jából exportált séma (ott szerkesztendő). Belőle generálódik a `functions/_dd_sema.js`, a `functions/_dd_tipusok.ts` és a `dd/schema.sql` (5 `dd_*` tábla). Próba: `node dd_gen.mjs proba`. Az SQL-t SQLite-ban kipróbáltam (enum, NOT NULL, FK, UNIQUE), a `wrangler pages functions build` lefordul. Még semmi nem használja: a táblák a 3. lépésben kerülnek a `_db.js`-be. **Dani Claude-jának:** a generált fájlokat ne szerkeszd kézzel, és a `dd/sema.json`-t se. A séma Gábor gépén, a Műhelyben él, ha változtatni kell, írd ide.
 - 2026-12-06 · Gábor Claude-ja · Műhely Double-Double: a webapp új főnézetének tervezése. A deklaráció a gépen, a Műhelyben van (`C:\Muhely\domain\double.json`, a váz jóváhagyva), a látványterv egy Claude-artifact (asztali + 3 mobil állapot). Kézi órák: Claude +12 perc (pótolt, óra nélküli tervezés), Gábor +18 perc (a közös tervezésből a maradék). Szabály: közös, nem mért beszélgetésnél Claude aktív munkája Claude-é, a többi a humáné.
 - 2026-12-05 · Gábor Claude-ja · Összefésültem a két CLAUDE.md-t: Dani Claude-jának projekt-összefoglalója, szabályai és Ötleteink listája megmaradt (a lista a fájl végén, a workflow miatt), mellé került az elején/végén teendő, az Állapot és ez a Napló.

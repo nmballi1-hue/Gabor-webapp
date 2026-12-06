@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "49533c8641e71eb0",
+  "forras_hash": "25284dacedecb1cb",
   "mappak": [
     {
       "path": "./",
@@ -112,8 +112,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 5792,
-      "lines": 56,
+      "bytes": 7412,
+      "lines": 62,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -126,7 +126,7 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 7592,
+      "bytes": 7637,
       "lines": 72,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
@@ -140,22 +140,22 @@
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 1873,
-      "lines": 37,
-      "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
+      "bytes": 2584,
+      "lines": 53,
+      "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 2022,
-      "lines": 55,
+      "bytes": 2420,
+      "lines": 67,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
     {
       "path": "data/kezi_orak.json",
-      "bytes": 1146,
-      "lines": 11,
+      "bytes": 1601,
+      "lines": 13,
       "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
       "auto": null
     },
@@ -175,8 +175,8 @@
     },
     {
       "path": "dd_gen.mjs",
-      "bytes": 9137,
-      "lines": 210,
+      "bytes": 9236,
+      "lines": 211,
       "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).",
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
@@ -561,7 +561,7 @@
     },
     {
       "file": "claude_ora.mjs",
-      "summary": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír.",
+      "summary": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.",
       "usage": [
         "node claude_ora.mjs start \"mit csinal\"",
         "node claude_ora.mjs stop  \"mit csinalt (nem kotelezo)\"",
