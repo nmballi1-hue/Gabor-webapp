@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "6feb3f9c37f696e4",
+  "forras_hash": "2bfc0b38d2cb1468",
   "mappak": [
     {
       "path": "./",
@@ -46,6 +46,10 @@
     {
       "path": "functions/api/dd/agent/",
       "leiras": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés)."
+    },
+    {
+      "path": "functions/api/dd/agent/lepes/",
+      "leiras": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles)."
     },
     {
       "path": "functions/api/dd/lanc/",
@@ -142,8 +146,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 10027,
-      "lines": 86,
+      "bytes": 10923,
+      "lines": 91,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -232,6 +236,13 @@
       "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
     },
     {
+      "path": "functions/_dd_agent.js",
+      "bytes": 5737,
+      "lines": 102,
+      "leiras": "Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.",
+      "auto": "Double-Double agent-API: a gepen futo agent csak KIFELE kapcsolodik (lekerdez, visszair) a sajat Bearer-tokenjevel. Az agent csak a sajat lepeseit irhatja: tervezett -> fut (ha minden var_ra kesz vagy jovahagyva), fut -> kesz, fut -> elbukott. Jovahagyva-t agent soha nem ir (az a T_OK_COMMIT); vesz vagy stop alatt minden iras elutasitva."
+    },
+    {
       "path": "functions/_dd_sema.js",
       "bytes": 10100,
       "lines": 340,
@@ -260,11 +271,32 @@
       "auto": "Az Architektura ful adata: a node architektura.mjs altal generalt osszefoglalo"
     },
     {
+      "path": "functions/api/dd/agent/allapot.js",
+      "bytes": 630,
+      "lines": 12,
+      "leiras": "GET ?utan=<napló-id> (Bearer): a gép 10 mp-es lekérdezése – agent, lánc és szerep, saját lépések, új események, kurzor, vesz, stop.",
+      "auto": "Double-Double agent-API: GET ?utan=<naplo_id> - a gep lekerdezese (Bearer-token). Kurzoros: az agent megjegyzi a valaszban kapott kurzort (az utolso latott naplo-id), nincs kulon nyugtazas. 10 mp-enkent."
+    },
+    {
       "path": "functions/api/dd/agent/index.js",
       "bytes": 675,
       "lines": 16,
       "leiras": "GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.",
       "auto": "Double-Double: agentek (human oldal). GET: lista token nelkul; POST {fo_feladatkor}: uj agent, a token EGYSZER latszik."
+    },
+    {
+      "path": "functions/api/dd/agent/jel.js",
+      "bytes": 387,
+      "lines": 11,
+      "leiras": "POST (Bearer): szívverés, dd_agent.utolso_jel = most.",
+      "auto": "Double-Double agent-API: POST - szivveres (dd_agent.utolso_jel = most)."
+    },
+    {
+      "path": "functions/api/dd/agent/lepes/[[id]].js",
+      "bytes": 746,
+      "lines": 15,
+      "leiras": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.",
+      "auto": "Double-Double agent-API: POST /api/dd/agent/lepes/<lepes-id> {allapot: fut | kesz | elbukott, kimenet?, megjegyzes?} A sajat lepes allapotanak irasa (Bearer-token). A lepes-id perjeles, ezert gyujto utvonal."
     },
     {
       "path": "functions/api/dd/lanc/[id].js",
@@ -458,12 +490,33 @@
       "file": "functions/api/architektura.js"
     },
     {
+      "route": "/api/dd/agent/allapot",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/dd/agent/allapot.js"
+    },
+    {
       "route": "/api/dd/agent",
       "methods": [
         "GET",
         "POST"
       ],
       "file": "functions/api/dd/agent/index.js"
+    },
+    {
+      "route": "/api/dd/agent/jel",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/agent/jel.js"
+    },
+    {
+      "route": "/api/dd/agent/lepes/[:id]",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/agent/lepes/[[id]].js"
     },
     {
       "route": "/api/dd/lanc/:id",

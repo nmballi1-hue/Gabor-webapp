@@ -25,7 +25,8 @@
     "functions/api/dd/": "Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel).",
     "functions/api/dd/lanc/": "Láncok: lista, új lánc, egy lánc teljesen.",
     "functions/api/dd/lepes/": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).",
-    "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés)."
+    "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).",
+    "functions/api/dd/agent/lepes/": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles)."
   },
   "fajlok": {
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
@@ -80,6 +81,10 @@
     "functions/api/dd/lepes/[[id]].js": "PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).",
     "functions/api/dd/agent/index.js": "GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.",
     "functions/_dd_trigger.js": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
-    "functions/api/dd/trigger.js": "POST {kod, cel_id, indoklas?, …}: bármely humán trigger; a logika a functions/_dd_trigger.js-ben."
+    "functions/api/dd/trigger.js": "POST {kod, cel_id, indoklas?, …}: bármely humán trigger; a logika a functions/_dd_trigger.js-ben.",
+    "functions/_dd_agent.js": "Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.",
+    "functions/api/dd/agent/allapot.js": "GET ?utan=<napló-id> (Bearer): a gép 10 mp-es lekérdezése – agent, lánc és szerep, saját lépések, új események, kurzor, vesz, stop.",
+    "functions/api/dd/agent/jel.js": "POST (Bearer): szívverés, dd_agent.utolso_jel = most.",
+    "functions/api/dd/agent/lepes/[[id]].js": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva."
   }
 }
