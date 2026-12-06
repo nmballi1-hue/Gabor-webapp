@@ -1,0 +1,619 @@
+{
+  "_mi": "A vezerlesi lanc semaja (Double-Double). EXPORT a Muhely deklaraciojabol - ott szerkeszd, itt ne. Utana: node dd_gen.mjs",
+  "forras": "C:/Muhely/domain/double.json -> vezerlesi_lanc/semak",
+  "valtozat": 4,
+  "semak": {
+    "_mi": [
+      "1. KOROS KIBONTAS (2026-12-06): a sema_hierarchia 4 szintje mezo-szinten. A P1 szerint: Gabor korvonalaz (javit, kihuz, hozzatesz, valaszol a ⚑-ekre), utana 2. kor.",
+      "Minden szint egy peldanya egy rekord (sor); a felso szint rekordja hivatkozik az alsokra. A ⚑ = nyitott kerdes."
+    ],
+    "lanc": {
+      "szint": 1,
+      "mi": "egy teljes vezerlesi lanc: egy fejlesztesi cel a tervezestol a fejlesztes vegeig",
+      "mezok": {
+        "id": "egyedi, pl. DD-2026-12-06-01",
+        "cim": "rovid nev",
+        "cel": "mit allit elo a lanc (egy mondat)",
+        "letrehozta": "dani | gabor",
+        "resztvevok": "{dani: agent_id, gabor: agent_id} - a lanc indulasakor rogzitve",
+        "stadiumok": "a harom stadium rekordja sorrendben (tervezes, beallitas, fejlesztes)",
+        "aktualis_stadium": "tervezes | beallitas | fejlesztes",
+        "allapot": "-> allapotgepek/lanc",
+        "leallitotta": "ures, vagy aki a veszleallitot megnyomta (csak o inditja ujra)",
+        "verzio": "egesz; a lanc sema-valtozasa noveli",
+        "letrehozva": "idobelyeg"
+      }
+    },
+    "stadium": {
+      "szint": 2,
+      "mi": "a lanc egy stadiuma; a lepeseit es a szerepeket koti",
+      "mezok": {
+        "lanc_id": "-> lanc",
+        "kod": "tervezes | beallitas | fejlesztes",
+        "szerepek": "{ir, reflektal} - MINDHAROM stadiumban kotelezo (Gabor, 2026-12-06: Claude-ra bizta, hasznosnak tartja). Alap: tervezes ir=orchestrator, reflektal=builder; beallitas ir=orchestrator (a terv JSON-ja), reflektal=builder (megvalosithato-e, worktree); fejlesztes ir=builder (kod), reflektal=orchestrator (a deklaracioval egyezik-e) - a reflexio az OK/Commit ELOTT jon",
+        "max_lepcso": "csak a tervezesben: 2 vagy 3",
+        "lepesek": "a lepes rekordok sorrendben",
+        "belepes_ha": "az elozo stadium kilepesi triggere megjott (a tervezesnel: a lanc inditasa)",
+        "kilepes_trigger": "tervezes: eleg | beallitas: jovahagyas | fejlesztes: az utolso lepes OK/Commit-ja",
+        "kimenet": "{fajta: terv | terv_json | kod, hely: fajl vagy deklaracio-ut}",
+        "allapot": "nem indult | fut | kesz | felfuggesztve"
+      }
+    },
+    "lepes": {
+      "szint": 3,
+      "mi": "egy lepes vagy lepcso; a mezoi a P1 2. koros minosegi kovetelmenyei (mit · hol · osszefugges · kesz, ha · proba), hogy egy friss agent tovabbi kerdes nelkul vegre tudja hajtani",
+      "mezok": {
+        "id": "lanc_id + sorszam, pl. DD-...-01/T2",
+        "stadium": "tervezes | beallitas | fejlesztes",
+        "sorszam": "egesz",
+        "cim": "rovid nev",
+        "mit": "mit kell csinalni",
+        "hol": "fajl, fuggveny, deklaracio-ut",
+        "osszefugges": "mivel fugg ossze, mire hat",
+        "kesz_ha": "mikor kesz (ellenorizheto feltetel)",
+        "proba": "a parancs, ami bizonyitja (pl. python -m ... proba, ugynok kapu allapot)",
+        "vegrehajto": "agent:<id> | human:dani | human:gabor | script:<nev>",
+        "var_ra": "lepes id-k listaja - a hierarchia: csak ezek kesz allapota utan indulhat",
+        "bemenet": "az elozo lepes(ek) kimenetere hivatkozas, nem masolat",
+        "kimenet": "mit hagy maga utan (fajl, commit, deklaracio-ut)",
+        "worktree": "a beallitas tolti ki: az agent worktree-je es aga",
+        "allapot": "-> allapotgepek/lepes",
+        "reflexio": "csak a tervezesben: a masik agent reflexiojanak hivatkozasa (-> informacio bejegyzes)"
+      }
+    },
+    "trigger": {
+      "szint": 4,
+      "mi": "egy human (vagy az orszem) altal kivalthato esemeny; a webapp CSAK ezeket kuldheti a gepre",
+      "mezok": {
+        "kod": "egyedi, pl. T_ELEG",
+        "cim": "a gomb vagy parancs neve a feluleten",
+        "stadium": "melyik stadiumban ervenyes (lista, vagy 'mind')",
+        "ki": "dani | gabor | barki | aki_leallitotta | sajat_agent_gazdaja",
+        "felulet": "csomopont | vezerlopult | agent_hely | informacio",
+        "cel": "lanc | stadium | lepes | agent",
+        "hatas": "allapotatmenet: {honnan, hova} az allapotgepekben",
+        "feltetel": "mikor adhato (pl. a lepes allapota 'kesz')",
+        "indoklas": "kotelezo | nem kell",
+        "naplozas": "mindig: ki, mikor, mit, (indoklas)"
+      },
+      "katalogus": [
+        {
+          "kod": "T_INDIT",
+          "cim": "Lanc inditasa",
+          "stadium": [
+            "tervezes"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "lanc",
+          "hatas": "tervezett -> fut"
+        },
+        {
+          "kod": "T_BELESZOL",
+          "cim": "Beleszolas",
+          "stadium": [
+            "tervezes"
+          ],
+          "ki": "barki",
+          "felulet": "informacio",
+          "cel": "lepes",
+          "hatas": "nincs allapotvaltas; bejegyzes az informacioba"
+        },
+        {
+          "kod": "T_VALASZ",
+          "cim": "Valasz egy ⚑-re",
+          "stadium": [
+            "tervezes"
+          ],
+          "ki": "barki",
+          "felulet": "informacio",
+          "cel": "lepes",
+          "hatas": "a ⚑ lezarul"
+        },
+        {
+          "kod": "T_KOV_LEPCSO",
+          "cim": "Kovetkezo lepcso",
+          "stadium": [
+            "tervezes"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "stadium",
+          "hatas": "uj lepcso indul (max_lepcso-ig)"
+        },
+        {
+          "kod": "T_ELEG",
+          "cim": "Eleg, johet a beallitas",
+          "stadium": [
+            "tervezes"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "stadium",
+          "hatas": "tervezes kesz -> beallitas fut"
+        },
+        {
+          "kod": "T_SORREND",
+          "cim": "Sorrend / hierarchia modositasa",
+          "stadium": [
+            "beallitas"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "lepes",
+          "hatas": "var_ra es sorszam valtozik"
+        },
+        {
+          "kod": "T_ATAD",
+          "cim": "Lepes atadasa a masik agentnek",
+          "stadium": [
+            "beallitas"
+          ],
+          "ki": "sajat_agent_gazdaja",
+          "felulet": "csomopont",
+          "cel": "lepes",
+          "hatas": "vegrehajto valtozik"
+        },
+        {
+          "kod": "T_JOVAHAGY",
+          "cim": "Terv es beallitas jovahagyasa",
+          "stadium": [
+            "beallitas"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "stadium",
+          "hatas": "beallitas kesz -> fejlesztes fut",
+          "feltetel": "MINDKET human jovahagyasa (commitja) kell (Gabor, 2026-12-06); az elso utan a stadium 'egy jovahagyas' jelzest kap, a masodik utan indul a fejlesztes"
+        },
+        {
+          "kod": "T_OK_COMMIT",
+          "cim": "OK / Commit",
+          "stadium": [
+            "fejlesztes"
+          ],
+          "ki": "sajat_agent_gazdaja",
+          "felulet": "vezerlopult",
+          "cel": "lepes",
+          "hatas": "kesz -> jovahagyva",
+          "feltetel": "a proba zold"
+        },
+        {
+          "kod": "T_UJRA",
+          "cim": "Lepes ujra",
+          "stadium": [
+            "fejlesztes"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "lepes",
+          "hatas": "elbukott | kesz -> fut"
+        },
+        {
+          "kod": "T_VISSZA",
+          "cim": "Vissza egy stadiummal",
+          "stadium": [
+            "beallitas",
+            "fejlesztes"
+          ],
+          "ki": "barki",
+          "felulet": "csomopont",
+          "cel": "stadium",
+          "hatas": "az aktualis stadium felfuggesztve -> az elozo fut",
+          "indoklas": "kotelezo"
+        },
+        {
+          "kod": "T_STOP",
+          "cim": "Stop (sajat agent)",
+          "stadium": "mind",
+          "ki": "sajat_agent_gazdaja",
+          "felulet": "vezerlopult",
+          "cel": "agent",
+          "hatas": "az agent fut -> all; a lepese felfuggesztve"
+        },
+        {
+          "kod": "T_VESZ",
+          "cim": "Veszleallito",
+          "stadium": "mind",
+          "ki": "barki",
+          "felulet": "vezerlopult",
+          "cel": "lanc",
+          "hatas": "fut -> leallitva_vesz; minden agent es script all",
+          "indoklas": "nem kell (a gyorsasag fontosabb)"
+        },
+        {
+          "kod": "T_VESZ_VEGE",
+          "cim": "Ujrainditas a veszleallitas utan",
+          "stadium": "mind",
+          "ki": "aki_leallitotta",
+          "felulet": "vezerlopult",
+          "cel": "lanc",
+          "hatas": "leallitva_vesz -> az elozo allapot",
+          "indoklas": "kotelezo"
+        }
+      ]
+    },
+    "allapotgepek": {
+      "lanc": {
+        "allapotok": [
+          "tervezett",
+          "fut",
+          "leallitva_vesz",
+          "kesz",
+          "elvetve"
+        ],
+        "atmenetek": [
+          "tervezett -> fut (T_INDIT)",
+          "fut -> leallitva_vesz (T_VESZ)",
+          "leallitva_vesz -> fut (T_VESZ_VEGE)",
+          "fut -> kesz (a fejlesztes kilepese)",
+          "barmely -> elvetve ⚑ (ki dontheti?)"
+        ]
+      },
+      "lepes": {
+        "allapotok": [
+          "tervezett",
+          "fut",
+          "kesz",
+          "elbukott",
+          "felfuggesztve",
+          "jovahagyva"
+        ],
+        "atmenetek": [
+          "tervezett -> fut (minden var_ra lepes kesz vagy jovahagyva)",
+          "fut -> kesz (a kesz_ha teljesul)",
+          "fut -> elbukott (a proba piros)",
+          "elbukott -> fut (T_UJRA)",
+          "fut -> felfuggesztve (T_STOP, T_VESZ, T_VISSZA)",
+          "felfuggesztve -> fut (ujrainditas)",
+          "kesz -> jovahagyva (T_OK_COMMIT)"
+        ]
+      }
+    },
+    "tipusok": {
+      "_mi": [
+        "P1 2. KOR (2026-12-06): a mezok tipusa - EGY forras, ebbol general a generator D1 tablat (schema.sql, _db.js), TS-tipust es ellenorzest.",
+        "Jeloles: <tipus>[!][ =alap]. ! = kotelezo (NOT NULL); nelkule nullable. Tipusok: text, int, bool, ts (ISO idobelyeg szovegkent),",
+        "json (JSON szovegkent; a TS-tipus utana zarojelben), enum(a|b|c), ref(<entitas>) (idegen kulcs). pk = elsodleges kulcs."
+      ],
+      "lekepezes": {
+        "d1": {
+          "text": "TEXT",
+          "int": "INTEGER",
+          "bool": "INTEGER (0/1)",
+          "ts": "TEXT, alap datetime('now')",
+          "json": "TEXT",
+          "enum": "TEXT + CHECK (x IN (...))",
+          "ref": "a hivatkozott pk tipusa + REFERENCES"
+        },
+        "ts_tipus": {
+          "text": "string",
+          "int": "number",
+          "bool": "boolean",
+          "ts": "string",
+          "json": "a megadott TS-tipus",
+          "enum": "literal unio",
+          "ref": "string | number",
+          "nullable": "| null"
+        }
+      },
+      "entitasok": {
+        "lanc": {
+          "tabla": "dd_lanc",
+          "mezok": {
+            "id": "text! pk",
+            "cim": "text!",
+            "cel": "text!",
+            "letrehozta": "enum(dani|gabor)!",
+            "agent_dani": "ref(agent)",
+            "agent_gabor": "ref(agent)",
+            "aktualis_stadium": "enum(tervezes|beallitas|fejlesztes)! =tervezes",
+            "allapot": "enum(tervezett|fut|leallitva_vesz|kesz|elvetve)! =tervezett",
+            "elozo_allapot": "enum(tervezett|fut|leallitva_vesz|kesz|elvetve)",
+            "leallitotta": "enum(dani|gabor)",
+            "verzio": "int! =1",
+            "sema_verzio": "int!",
+            "letrehozva": "ts!",
+            "modositva": "ts!"
+          }
+        },
+        "stadium": {
+          "tabla": "dd_stadium",
+          "pk": [
+            "lanc_id",
+            "kod"
+          ],
+          "mezok": {
+            "lanc_id": "ref(lanc)!",
+            "kod": "enum(tervezes|beallitas|fejlesztes)!",
+            "ir": "enum(orchestrator|builder)!",
+            "reflektal": "enum(orchestrator|builder)!",
+            "max_lepcso": "int",
+            "allapot": "enum(nem_indult|fut|kesz|felfuggesztve)! =nem_indult",
+            "jovahagyta_dani": "ts",
+            "jovahagyta_gabor": "ts",
+            "kimenet_fajta": "enum(terv|terv_json|kod)",
+            "kimenet_hely": "text"
+          },
+          "megkotes": [
+            "max_lepcso csak a tervezesben, 2 vagy 3",
+            "ir != reflektal",
+            "a fejlesztes csak akkor indul, ha a beallitasban jovahagyta_dani ES jovahagyta_gabor ki van toltve"
+          ]
+        },
+        "lepes": {
+          "tabla": "dd_lepes",
+          "mezok": {
+            "id": "text! pk",
+            "lanc_id": "ref(lanc)!",
+            "stadium": "enum(tervezes|beallitas|fejlesztes)!",
+            "sorszam": "int!",
+            "cim": "text!",
+            "mit": "text!",
+            "hol": "text!",
+            "osszefugges": "text",
+            "kesz_ha": "text!",
+            "proba": "text",
+            "vegrehajto": "text!",
+            "var_ra": "json(string[])! =[]",
+            "bemenet": "text",
+            "kimenet": "text",
+            "worktree": "text",
+            "ag": "text",
+            "allapot": "enum(tervezett|fut|kesz|elbukott|felfuggesztve|jovahagyva)! =tervezett",
+            "elozo_allapot": "enum(tervezett|fut|kesz|elbukott|felfuggesztve|jovahagyva)",
+            "reflexio": "text",
+            "modositva": "ts!"
+          },
+          "egyedi": [
+            [
+              "lanc_id",
+              "stadium",
+              "sorszam"
+            ]
+          ],
+          "indexek": [
+            [
+              "lanc_id",
+              "allapot"
+            ]
+          ],
+          "megkotes": [
+            "vegrehajto alakja: agent:<id> | human:dani | human:gabor | script:<nev>",
+            "var_ra minden eleme ugyanannak a lancnak egy lepes-id-je; kor nem lehet benne",
+            "(lanc_id, stadium, sorszam) egyedi"
+          ]
+        },
+        "agent": {
+          "tabla": "dd_agent",
+          "mezok": {
+            "id": "text! pk",
+            "gazda": "enum(dani|gabor)!",
+            "fo_feladatkor": "enum(orchestrator|builder)!",
+            "allapot": "enum(all|fut|leallitva)! =all",
+            "token_hash": "text!",
+            "utolso_jel": "ts",
+            "letrehozva": "ts!"
+          },
+          "megkotes": [
+            "gazdankent legfeljebb 1 aktiv agent (darab_humanonkent: 1)",
+            "a token maga SOHA nincs tarolva, csak a SHA-256 hash-e"
+          ]
+        },
+        "trigger_naplo": {
+          "tabla": "dd_trigger_naplo",
+          "mezok": {
+            "id": "int! pk autoincrement",
+            "lanc_id": "ref(lanc)!",
+            "kod": "enum(T_INDIT|T_BELESZOL|T_VALASZ|T_KOV_LEPCSO|T_ELEG|T_SORREND|T_ATAD|T_JOVAHAGY|T_OK_COMMIT|T_UJRA|T_VISSZA|T_STOP|T_VESZ|T_VESZ_VEGE|AGENT_ALLAPOT)!",
+            "ki": "text!",
+            "cel_fajta": "enum(lanc|stadium|lepes|agent)!",
+            "cel_id": "text!",
+            "honnan": "text",
+            "hova": "text",
+            "indoklas": "text",
+            "eredmeny": "enum(alkalmazva|elutasitva)!",
+            "ok": "text",
+            "ido": "ts!"
+          },
+          "indexek": [
+            [
+              "lanc_id",
+              "id"
+            ]
+          ],
+          "megkotes": [
+            "csak hozzaadni lehet, modositani es torolni nem",
+            "az elutasitott trigger is bekerul (eredmeny=elutasitva, ok=miert)",
+            "AGENT_ALLAPOT: az agent sajat lepes-allapot irasa is ide naplozodik"
+          ]
+        }
+      }
+    },
+    "jogosultsag": {
+      "_mi": "P1 2. KOR. A trigger-katalogus 'ki' mezojenek kotese a webapp felhasznaloihoz.",
+      "felhasznalok": {
+        "_mi": "a belepesi nev (USERS, kisbetus) -> resztvevo; Gabor megerositette, 2026-12-06",
+        "gabor": "gabor",
+        "daniel": "dani"
+      },
+      "ki_ertekek": {
+        "dani": "csak Dani",
+        "gabor": "csak Gabor",
+        "barki": "barmelyik lekepezett human",
+        "sajat_agent_gazdaja": "az a human, akie a cel lepes vegrehajto agentje (vagy a cel agent)",
+        "aki_leallitotta": "a lanc 'leallitotta' mezojeben allo human"
+      },
+      "szabalyok": [
+        "lekepezes nelkuli belepett felhasznalo a dd reszt nem latja",
+        "human trigger csak munkamenet-sutivel (a meglevo _auth.js getUser), agent soha",
+        "agent csak az agent-API-n at, a sajat tokenjevel, es csak a sajat lepeseit irhatja",
+        "minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul"
+      ]
+    },
+    "agent_api": {
+      "_mi": [
+        "P1 2. KOR. A gep csak KIFELE kapcsolodik: lekerdez es visszair; a webapp nem nyul be a gepre.",
+        "Azonositas: 'Authorization: Bearer <agent token>'; a szerver a token SHA-256 hash-et keresi a dd_agent-ben."
+      ],
+      "vegpontok": [
+        {
+          "mod": "GET",
+          "ut": "/api/dd/agent/allapot?utan=<naplo_id>",
+          "mi": "a gep lekerdezese",
+          "valasz": "{agent, lanc (az aktiv, ahol resztvevo), sajat_lepesek (vegrehajto = agent:<id>, allapot tervezett | fut), esemenyek (dd_trigger_naplo, id > utan), vesz (bool), stop (bool)}",
+          "megjegyzes": "kurzoros: az agent megjegyzi az utolso latott naplo-id-t, nincs kulon nyugtazas"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/agent/lepes/<id>",
+          "mi": "sajat lepes allapotanak irasa",
+          "torzs": "{allapot: fut | kesz | elbukott, kimenet?, megjegyzes?}",
+          "szabaly": "csak: tervezett -> fut (ha minden var_ra kesz vagy jovahagyva), fut -> kesz, fut -> elbukott; jovahagyva-t agent soha nem ir (az a T_OK_COMMIT); vesz vagy stop alatt minden iras elutasitva"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/agent/jel",
+          "mi": "szivveres",
+          "torzs": "{}",
+          "hatas": "dd_agent.utolso_jel = most"
+        }
+      ],
+      "lekerdezes_gyakorisag": "10 mp (Gabor, 2026-12-06) - ennyi a veszleallito legnagyobb kesese; futo lepes kozben is ellenorizni kell",
+      "token_kiadas": "a human az A gombbal hoz letre agentet (POST /api/dd/agent, munkamenet-sutivel); a token EGYSZER latszik, a gepen kornyezeti valtozoba kerul (DD_AGENT_TOKEN), soha nem a repoba",
+      "kesobb": [
+        "POST /api/dd/agent/info - iras a negyes chatbe (kommunikacio kibontasakor)",
+        "agent-agent chat"
+      ]
+    },
+    "human_api": {
+      "_mi": "P1 2. KOR. Munkamenet-sutivel (a meglevo belepes), a jogosultsag szerint.",
+      "vegpontok": [
+        {
+          "mod": "GET",
+          "ut": "/api/dd/lanc",
+          "mi": "a lancok listaja"
+        },
+        {
+          "mod": "GET",
+          "ut": "/api/dd/lanc/<id>",
+          "mi": "egy lanc teljesen: stadiumok, lepesek, az utolso esemenyek"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/lanc",
+          "mi": "uj lanc (allapot: tervezett); a T_INDIT inditja"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/lepes",
+          "mi": "uj lepes - csak tervezes es beallitas alatt"
+        },
+        {
+          "mod": "PATCH",
+          "ut": "/api/dd/lepes/<id>",
+          "mi": "lepes mezoinek modositasa - csak tervezes es beallitas alatt, allapotot nem"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/trigger",
+          "mi": "barmely human trigger: {kod, cel_id, indoklas?} -> jogosultsag, feltetel, allapotatmenet, naplo - EGY kozponti hely"
+        },
+        {
+          "mod": "POST",
+          "ut": "/api/dd/agent",
+          "mi": "agent hozzaadasa {fo_feladatkor} -> a token egyszer"
+        }
+      ]
+    },
+    "tarolas": {
+      "_mi": "JAVASLAT (Claude, 2026-12-06), Gabor iranya: a vezerlesi lanc a webapphoz, a D1-be; a deklaracio mashova (pl. a Metriarchba) is athelyezheto, meta kornyezetkent.",
+      "sema": "kornyezetfuggetlen deklaracio (a 4 szint, a trigger-katalogus, az allapotgepek) - egy forras, verziozva git-ben; ⚑ kulon fajlba emeljuk-e a double.json-bol",
+      "peldanyok": "a webappnal a D1-ben (dd_lanc, dd_stadium, dd_lepes, dd_trigger_naplo) - mindket human tavolrol latja es irja",
+      "agentek": "a gepen futo agent a webapp API-jan at olvas es ir (sajat agent-tokennel); a gep csak KIFELE kapcsolodik (lekerdezi a triggereket, visszairja az allapotot), a webapp nem nyul be a gepre",
+      "mas_kornyezet": "ugyanaz a sema mas tarolassal is peldanyosithato (pl. Metriarch: metriarch_sql.db); a sema dont, a tarolas cserelheto"
+    },
+    "minta_lanc": {
+      "_mi": "P1 2. KOR. Proba-adat: az elso lanc maga a Double-Double fejlesztese. A 3. lepes (D1) ezt irja be, a 8. lepes (helyi proba) ezen jatssza vegig a motort.",
+      "id": "DD-2026-12-06-01",
+      "cim": "Double-Double motor",
+      "cel": "a vezerlesi lanc sema, tarolas, API es felulet a webappban",
+      "letrehozta": "gabor",
+      "fejlesztes_lepesei": [
+        {
+          "sorszam": 1,
+          "cim": "tipusok a semaban",
+          "var_ra": []
+        },
+        {
+          "sorszam": 2,
+          "cim": "generator: JSON + TS + schema.sql",
+          "var_ra": [
+            1
+          ]
+        },
+        {
+          "sorszam": 3,
+          "cim": "D1 tablak + a minta lanc",
+          "var_ra": [
+            2
+          ]
+        },
+        {
+          "sorszam": 4,
+          "cim": "lanc- es lepes-API",
+          "var_ra": [
+            3
+          ]
+        },
+        {
+          "sorszam": 5,
+          "cim": "trigger-vegpont: jogosultsag, allapotgep, naplo",
+          "var_ra": [
+            4
+          ]
+        },
+        {
+          "sorszam": 6,
+          "cim": "agent-API",
+          "var_ra": [
+            5
+          ]
+        },
+        {
+          "sorszam": 7,
+          "cim": "csomopont mezo es vezerlopult a feluleten (rejtett ful)",
+          "var_ra": [
+            4
+          ]
+        },
+        {
+          "sorszam": 8,
+          "cim": "helyi proba a minta lancon",
+          "var_ra": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "sorszam": 9,
+          "cim": "push a main-re, elesites",
+          "var_ra": [
+            8
+          ]
+        }
+      ]
+    },
+    "nyitott": [
+      "⚑ egy lancot ki vethet el (elvetve allapot) - kesobb",
+      "⚑ tobb lanc futhat-e egyszerre - kesobb",
+      "⚑ a sema kulon, kornyezetfuggetlen fajlba kerul-e"
+    ],
+    "eldontve": [
+      "a peldanyok a D1-ben, a webappnal (Gabor, 2026-12-06)",
+      "T_JOVAHAGY: mindket human jovahagyasa kell (Gabor, 2026-12-06)",
+      "ir / reflektal szereppar mindharom stadiumban (Gabor Claude-ra bizta, 2026-12-06)"
+    ]
+  }
+}

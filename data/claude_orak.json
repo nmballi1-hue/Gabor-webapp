@@ -27,8 +27,28 @@
     },
     {
       "kezdet": "2026-12-06T02:36:35.170Z",
-      "veg": null,
-      "megjegyzes": "Orafajlok push + Double-Double semadeklaracio (vezerlesi lanc kibontasa)"
+      "veg": "2026-12-06T02:38:18.545Z",
+      "megjegyzes": "Orafajlok push + Double-Double semadeklaracio: vezerlesi lanc 1. koros kibontasa (4 szint, 14 trigger, allapotgepek)"
+    },
+    {
+      "kezdet": "2026-12-06T02:38:46.242Z",
+      "veg": "2026-12-06T02:41:20.055Z",
+      "megjegyzes": "Double-Double: a vezerlesi lanc 4 szintjenek strukturalis abraja (Design canvas, Struktura artboard)"
+    },
+    {
+      "kezdet": "2026-12-06T02:41:55.519Z",
+      "veg": "2026-12-06T02:42:41.794Z",
+      "megjegyzes": "Double-Double: dontesek a semaba (D1 tarolas, kettos jovahagyas, szereppar)"
+    },
+    {
+      "kezdet": "2026-12-06T02:47:53.473Z",
+      "veg": "2026-12-06T02:49:47.878Z",
+      "megjegyzes": "Double-Double P1 2. kor: tipusok (5 entitas), jogosultsag, agent-API, human-API, minta lanc"
+    },
+    {
+      "kezdet": "2026-12-06T02:51:07.017Z",
+      "veg": "2026-12-06T02:53:11.711Z",
+      "megjegyzes": "Double-Double 1-2. lepes: dd_gen.mjs generator (JSON + TS + SQL), proba, SQLite-teszt, build"
     }
   ]
 }

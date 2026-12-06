@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "2b8abc0c5d14d8af",
+  "forras_hash": "49533c8641e71eb0",
   "mappak": [
     {
       "path": "./",
@@ -26,6 +26,10 @@
     {
       "path": "data/",
       "leiras": "A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló)."
+    },
+    {
+      "path": "dd/",
+      "leiras": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből) és a belőle generált SQL."
     },
     {
       "path": "functions/",
@@ -108,8 +112,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 5307,
-      "lines": 55,
+      "bytes": 5792,
+      "lines": 56,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -122,8 +126,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 6720,
-      "lines": 66,
+      "bytes": 7592,
+      "lines": 72,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -143,17 +147,38 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 744,
-      "lines": 25,
+      "bytes": 2022,
+      "lines": 55,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
     {
       "path": "data/kezi_orak.json",
-      "bytes": 611,
-      "lines": 9,
+      "bytes": 1146,
+      "lines": 11,
       "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
       "auto": null
+    },
+    {
+      "path": "dd/schema.sql",
+      "bytes": 3648,
+      "lines": 82,
+      "leiras": "GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.",
+      "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel. Sema-valtozat: 4"
+    },
+    {
+      "path": "dd/sema.json",
+      "bytes": 22669,
+      "lines": 620,
+      "leiras": "A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.",
+      "auto": null
+    },
+    {
+      "path": "dd_gen.mjs",
+      "bytes": 9137,
+      "lines": 210,
+      "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).",
+      "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
     {
       "path": "functions/_auth.js",
@@ -168,6 +193,20 @@
       "lines": 46,
       "leiras": "A táblák létrehozása az első kérésnél (ensureSchema).",
       "auto": "Creates tables on first use, so no separate DB setup step is needed"
+    },
+    {
+      "path": "functions/_dd_sema.js",
+      "bytes": 9606,
+      "lines": 323,
+      "leiras": "GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).",
+      "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel."
+    },
+    {
+      "path": "functions/_dd_tipusok.ts",
+      "bytes": 2669,
+      "lines": null,
+      "leiras": "GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).",
+      "auto": null
     },
     {
       "path": "functions/api/architektura.js",
@@ -527,6 +566,15 @@
         "node claude_ora.mjs start \"mit csinal\"",
         "node claude_ora.mjs stop  \"mit csinalt (nem kotelezo)\"",
         "node claude_ora.mjs allapot"
+      ]
+    },
+    {
+      "file": "dd_gen.mjs",
+      "summary": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL) és próba (séma-ellenőrzés, naprakész-e).",
+      "usage": [
+        "node dd_gen.mjs export [forras]",
+        "node dd_gen.mjs",
+        "node dd_gen.mjs proba"
       ]
     },
     {
