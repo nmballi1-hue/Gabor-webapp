@@ -191,7 +191,8 @@ if (cmd === "export") {
   const gond = ellenoriz(s);
   const g = general(s);
   for (const [k, f] of Object.entries(KIMENETEK)) {
-    const most = existsSync(f) ? readFileSync(f, "utf8") : null;
+    // a git Windowson CRLF-fel irhatja ki: a sorveg-kulonbseg nem elavulas
+    const most = existsSync(f) ? readFileSync(f, "utf8").replace(/\r\n/g, "\n") : null;
     if (most !== g[k]) gond.push(`elavult vagy hianyzik: ${f.replace(here("./"), "")} -> futtasd: node dd_gen.mjs`);
   }
   if (gond.length) { console.log(gond.join("\n")); process.exit(1); }
