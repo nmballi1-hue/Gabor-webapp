@@ -21,7 +21,11 @@
     "functions/api/ideas/[id]/": "Egy adott ötlethez tartozó műveletek (jóváhagyás).",
     "public/icons/": "A telepített app ikonjai (az új logóból).",
     "functions/api/messages/": "Üzenetek: lekérés (újabbak egy id után) és küldés.",
-    "public/": "Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest)."
+    "public/": "Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).",
+    "functions/api/dd/": "Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel).",
+    "functions/api/dd/lanc/": "Láncok: lista, új lánc, egy lánc teljesen.",
+    "functions/api/dd/lepes/": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).",
+    "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés)."
   },
   "fajlok": {
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
@@ -68,6 +72,12 @@
     "public/icons/apple-touch-icon.png": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
     "functions/api/ideas/[id]/approve.js": "POST: ötlet jóváhagyása GitHubra küldéshez; DELETE: visszavonás (amíg nincs fent). Ha mindenki jóváhagyta, a commit-ideas workflow feltölti.",
     ".github/commit-ideas-request": "Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.",
-    ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja."
+    ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja.",
+    "functions/_dd.js": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.",
+    "functions/api/dd/lanc/index.js": "GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).",
+    "functions/api/dd/lanc/[id].js": "GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.",
+    "functions/api/dd/lepes/index.js": "POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.",
+    "functions/api/dd/lepes/[[id]].js": "PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).",
+    "functions/api/dd/agent/index.js": "GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül."
   }
 }

@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "c424dd295dd54b8f",
+  "forras_hash": "c2241f6d2c58e817",
   "mappak": [
     {
       "path": "./",
@@ -38,6 +38,22 @@
     {
       "path": "functions/api/",
       "leiras": "Az /api/... végpontok, fájlonként egy útvonal."
+    },
+    {
+      "path": "functions/api/dd/",
+      "leiras": "Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel)."
+    },
+    {
+      "path": "functions/api/dd/agent/",
+      "leiras": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés)."
+    },
+    {
+      "path": "functions/api/dd/lanc/",
+      "leiras": "Láncok: lista, új lánc, egy lánc teljesen."
+    },
+    {
+      "path": "functions/api/dd/lepes/",
+      "leiras": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt)."
     },
     {
       "path": "functions/api/ideas/",
@@ -126,8 +142,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 8111,
-      "lines": 74,
+      "bytes": 9618,
+      "lines": 84,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -147,8 +163,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 3091,
-      "lines": 85,
+      "bytes": 3529,
+      "lines": 99,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -189,8 +205,8 @@
     },
     {
       "path": "dd_gen.mjs",
-      "bytes": 12050,
-      "lines": 268,
+      "bytes": 12293,
+      "lines": 272,
       "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
@@ -209,9 +225,16 @@
       "auto": "Creates tables on first use, so no separate DB setup step is needed"
     },
     {
+      "path": "functions/_dd.js",
+      "bytes": 10977,
+      "lines": 219,
+      "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.",
+      "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
+    },
+    {
       "path": "functions/_dd_sema.js",
-      "bytes": 9606,
-      "lines": 323,
+      "bytes": 10100,
+      "lines": 340,
       "leiras": "GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).",
       "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel."
     },
@@ -228,6 +251,41 @@
       "lines": 9,
       "leiras": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
       "auto": "Az Architektura ful adata: a node architektura.mjs altal generalt osszefoglalo"
+    },
+    {
+      "path": "functions/api/dd/agent/index.js",
+      "bytes": 675,
+      "lines": 16,
+      "leiras": "GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.",
+      "auto": "Double-Double: agentek (human oldal). GET: lista token nelkul; POST {fo_feladatkor}: uj agent, a token EGYSZER latszik."
+    },
+    {
+      "path": "functions/api/dd/lanc/[id].js",
+      "bytes": 467,
+      "lines": 11,
+      "leiras": "GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.",
+      "auto": "Double-Double: egy lanc teljesen - stadiumok, lepesek, az utolso esemenyek, az agentek."
+    },
+    {
+      "path": "functions/api/dd/lanc/index.js",
+      "bytes": 1013,
+      "lines": 23,
+      "leiras": "GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).",
+      "auto": "Double-Double: a lancok listaja (GET) es uj lanc (POST). Munkamenet-sutivel, lekepezett humannak."
+    },
+    {
+      "path": "functions/api/dd/lepes/[[id]].js",
+      "bytes": 705,
+      "lines": 14,
+      "leiras": "PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).",
+      "auto": "Double-Double: lepes mezoinek modositasa (PATCH) - csak tervezes es beallitas alatt, allapotot nem. A lepes-id perjelet tartalmaz (pl. DD-2026-12-06-01/F3), ezert gyujto utvonal: /api/dd/lepes/DD-2026-12-06-01/F3"
+    },
+    {
+      "path": "functions/api/dd/lepes/index.js",
+      "bytes": 458,
+      "lines": 12,
+      "leiras": "POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.",
+      "auto": "Double-Double: uj lepes (POST) - csak tervezes es beallitas alatt."
     },
     {
       "path": "functions/api/ideas/[id]/approve.js",
@@ -384,6 +442,43 @@
         "GET"
       ],
       "file": "functions/api/architektura.js"
+    },
+    {
+      "route": "/api/dd/agent",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/dd/agent/index.js"
+    },
+    {
+      "route": "/api/dd/lanc/:id",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/dd/lanc/[id].js"
+    },
+    {
+      "route": "/api/dd/lanc",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/dd/lanc/index.js"
+    },
+    {
+      "route": "/api/dd/lepes/[:id]",
+      "methods": [
+        "PATCH"
+      ],
+      "file": "functions/api/dd/lepes/[[id]].js"
+    },
+    {
+      "route": "/api/dd/lepes",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/lepes/index.js"
     },
     {
       "route": "/api/ideas/:id/approve",

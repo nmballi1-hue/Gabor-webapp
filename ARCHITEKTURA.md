@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: c424dd295dd54b8f
+> forrás-hash: c2241f6d2c58e817
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -19,10 +19,10 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
   - `CLAUDE.md` (63 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `architektura.dekl.json` (74 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (84 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (53 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.
-  - `dd_gen.mjs` (268 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
+  - `dd_gen.mjs` (272 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
   - `package.json` (15 sor) – npm-parancsok (dev, db:init, deploy) és a wrangler függőség.
   - `schema.sql` (45 sor) – Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).
@@ -35,7 +35,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.github/workflows/deploy.yml` (96 sor) – Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.
   - `.github/workflows/list-ideas.yml` (38 sor) – Kérésre kilistázza az adatbázisban tárolt ötleteket.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (85 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/claude_orak.json` (99 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
   - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.
   - `dd/helyi.wrangler.json` (7 sor) – Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.
@@ -45,7 +45,8 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **functions/** – A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
   - `functions/_auth.js` (79 sor) – Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.
   - `functions/_db.js` (48 sor) – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi.
-  - `functions/_dd_sema.js` (323 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
+  - `functions/_dd.js` (219 sor) – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.
+  - `functions/_dd_sema.js` (340 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
   - `functions/_dd_tipusok.ts` (? sor) – GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).
 - **functions/api/** – Az /api/... végpontok, fájlonként egy útvonal.
   - `functions/api/architektura.js` (9 sor) – GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).
@@ -53,6 +54,15 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/logout.js` (6 sor) – POST: a süti törlése.
   - `functions/api/me.js` (9 sor) – GET: ki van belépve (vagy null).
   - `functions/api/orak.js` (133 sor) – Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.
+- **functions/api/dd/** – Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel).
+- **functions/api/dd/agent/** – Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).
+  - `functions/api/dd/agent/index.js` (16 sor) – GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.
+- **functions/api/dd/lanc/** – Láncok: lista, új lánc, egy lánc teljesen.
+  - `functions/api/dd/lanc/[id].js` (11 sor) – GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.
+  - `functions/api/dd/lanc/index.js` (23 sor) – GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).
+- **functions/api/dd/lepes/** – Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).
+  - `functions/api/dd/lepes/[[id]].js` (14 sor) – PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).
+  - `functions/api/dd/lepes/index.js` (12 sor) – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.
 - **functions/api/ideas/** – Ötletek: lista, új, törlés.
   - `functions/api/ideas/[id].js` (12 sor) – DELETE: saját ötlet törlése.
   - `functions/api/ideas/index.js` (31 sor) – GET: az ötletek listája; POST: új ötlet (cím, részletek).
@@ -74,6 +84,11 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 
 ## API-végpontok
 - `GET /api/architektura` → `functions/api/architektura.js`
+- `GET,POST /api/dd/agent` → `functions/api/dd/agent/index.js`
+- `GET /api/dd/lanc/:id` → `functions/api/dd/lanc/[id].js`
+- `GET,POST /api/dd/lanc` → `functions/api/dd/lanc/index.js`
+- `PATCH /api/dd/lepes/[:id]` → `functions/api/dd/lepes/[[id]].js`
+- `POST /api/dd/lepes` → `functions/api/dd/lepes/index.js`
 - `POST,DELETE /api/ideas/:id/approve` → `functions/api/ideas/[id]/approve.js`
 - `DELETE /api/ideas/:id` → `functions/api/ideas/[id].js`
 - `GET,POST /api/ideas` → `functions/api/ideas/index.js`

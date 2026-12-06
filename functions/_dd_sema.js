@@ -320,3 +320,20 @@ export const FELHASZNALOK = {
   "daniel": "dani"
 };
 export const AGENT_LEKERDEZES_MP = 10;
+export const STADIUMOK = ["tervezes","beallitas","fejlesztes"];
+export const STADIUM_BETU = {"tervezes":"T","beallitas":"B","fejlesztes":"F"};
+export const ALAP_SZEREPEK = {
+  "tervezes": {
+    "ir": "orchestrator",
+    "reflektal": "builder"
+  },
+  "beallitas": {
+    "ir": "orchestrator",
+    "reflektal": "builder"
+  },
+  "fejlesztes": {
+    "ir": "builder",
+    "reflektal": "orchestrator"
+  }
+};
+export const KIMENET_FAJTA = {"tervezes":"terv","beallitas":"terv_json","fejlesztes":"kod"};

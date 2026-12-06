@@ -185,6 +185,10 @@ export const KOTELEZO = ${JSON.stringify(kotelezo, null, 2)};
 export const TRIGGEREK = ${JSON.stringify(triggerek, null, 2)};
 export const FELHASZNALOK = ${JSON.stringify(felhasznalok, null, 2)};
 export const AGENT_LEKERDEZES_MP = ${mp};
+export const STADIUMOK = ${JSON.stringify(STADIUMOK)};
+export const STADIUM_BETU = ${JSON.stringify(BETU)};
+export const ALAP_SZEREPEK = ${JSON.stringify(ALAP_SZEREPEK, null, 2)};
+export const KIMENET_FAJTA = ${JSON.stringify(KIMENET_FAJTA)};
 `;
 
   let ts = `// ${FEJ}\n// Csak tipusok: futaskor nem csinal semmit.\n\n`;
