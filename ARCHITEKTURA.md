@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: c2241f6d2c58e817
+> forrás-hash: 6feb3f9c37f696e4
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -19,7 +19,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `.gitignore` (5 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.
   - `CLAUDE.md` (63 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `architektura.dekl.json` (84 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (86 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (53 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.
   - `dd_gen.mjs` (272 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
@@ -48,6 +48,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/_dd.js` (219 sor) – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.
   - `functions/_dd_sema.js` (340 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
   - `functions/_dd_tipusok.ts` (? sor) – GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).
+  - `functions/_dd_trigger.js` (244 sor) – Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.
 - **functions/api/** – Az /api/... végpontok, fájlonként egy útvonal.
   - `functions/api/architektura.js` (9 sor) – GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).
   - `functions/api/login.js` (10 sor) – POST: felhasználónév + jelszó → munkamenet-süti.
@@ -55,6 +56,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/me.js` (9 sor) – GET: ki van belépve (vagy null).
   - `functions/api/orak.js` (133 sor) – Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.
 - **functions/api/dd/** – Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel).
+  - `functions/api/dd/trigger.js` (14 sor) – POST {kod, cel_id, indoklas?, …}: bármely humán trigger; a logika a functions/_dd_trigger.js-ben.
 - **functions/api/dd/agent/** – Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).
   - `functions/api/dd/agent/index.js` (16 sor) – GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.
 - **functions/api/dd/lanc/** – Láncok: lista, új lánc, egy lánc teljesen.
@@ -89,6 +91,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `GET,POST /api/dd/lanc` → `functions/api/dd/lanc/index.js`
 - `PATCH /api/dd/lepes/[:id]` → `functions/api/dd/lepes/[[id]].js`
 - `POST /api/dd/lepes` → `functions/api/dd/lepes/index.js`
+- `POST /api/dd/trigger` → `functions/api/dd/trigger.js`
 - `POST,DELETE /api/ideas/:id/approve` → `functions/api/ideas/[id]/approve.js`
 - `DELETE /api/ideas/:id` → `functions/api/ideas/[id].js`
 - `GET,POST /api/ideas` → `functions/api/ideas/index.js`

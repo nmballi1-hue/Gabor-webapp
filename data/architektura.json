@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "c2241f6d2c58e817",
+  "forras_hash": "6feb3f9c37f696e4",
   "mappak": [
     {
       "path": "./",
@@ -142,8 +142,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 9618,
-      "lines": 84,
+      "bytes": 10027,
+      "lines": 86,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -246,6 +246,13 @@
       "auto": null
     },
     {
+      "path": "functions/_dd_trigger.js",
+      "bytes": 13699,
+      "lines": 244,
+      "leiras": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
+      "auto": "Double-Double: a human triggerek EGY kozponti helye (POST /api/dd/trigger). Sorrend: cel feloldasa -> indoklas -> lanc-allapot -> stadium -> jogosultsag (ki) -> feltetel -> atmenet + naplo. Minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul."
+    },
+    {
       "path": "functions/api/architektura.js",
       "bytes": 363,
       "lines": 9,
@@ -286,6 +293,13 @@
       "lines": 12,
       "leiras": "POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.",
       "auto": "Double-Double: uj lepes (POST) - csak tervezes es beallitas alatt."
+    },
+    {
+      "path": "functions/api/dd/trigger.js",
+      "bytes": 607,
+      "lines": 14,
+      "leiras": "POST {kod, cel_id, indoklas?, …}: bármely humán trigger; a logika a functions/_dd_trigger.js-ben.",
+      "auto": "Double-Double: barmely human trigger {kod, cel_id, indoklas?, ...} -> jogosultsag, feltetel, allapotatmenet, naplo. A logika egy helyen: functions/_dd_trigger.js."
     },
     {
       "path": "functions/api/ideas/[id]/approve.js",
@@ -479,6 +493,13 @@
         "POST"
       ],
       "file": "functions/api/dd/lepes/index.js"
+    },
+    {
+      "route": "/api/dd/trigger",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/trigger.js"
     },
     {
       "route": "/api/ideas/:id/approve",
