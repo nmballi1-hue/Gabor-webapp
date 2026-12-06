@@ -3,6 +3,8 @@
   "bejegyzesek": [
     { "user": "daniel", "datum": "2026-12-05", "perc": 120, "megjegyzes": "Kézi bejegyzés: eddigi munka az appon (Gábor rögzítette)" },
     { "user": "gabor", "datum": "2026-12-05", "perc": 120, "megjegyzes": "Kézi bejegyzés: eddigi munka az appon" },
-    { "user": "claude", "datum": "2026-12-05", "perc": 60, "megjegyzes": "Kézi bejegyzés: Gábor Claude-jának nem mért munkája (Gábor kérésére)" }
+    { "user": "claude", "datum": "2026-12-05", "perc": 60, "megjegyzes": "Kézi bejegyzés: Gábor Claude-jának nem mért munkája (Gábor kérésére)" },
+    { "user": "claude", "datum": "2026-12-06", "perc": 12, "megjegyzes": "Utólag pótolva: a Double-Double tervezése (domain/double.json, 1–2. változat), 02:56–03:26 között, óra nélkül; a munkamenet naplójából mérve (Gábor jelezte)" },
+    { "user": "gabor", "datum": "2026-12-06", "perc": 18, "megjegyzes": "A Double-Double közös tervezése Claude-dal (02:56–03:30, 34 perc): a teljes időből Claude aktív munkája (16 perc: 12 pótolt + 4 mért) levonva, a maradék Gáboré (Gábor kérésére)" }
   ]
 }

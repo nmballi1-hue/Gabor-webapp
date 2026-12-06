@@ -41,6 +41,7 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
+- 2026-12-06 · Gábor Claude-ja · Műhely Double-Double: a webapp új főnézetének tervezése. A deklaráció a gépen, a Műhelyben van (`C:\Muhely\domain\double.json`, a váz jóváhagyva), a látványterv egy Claude-artifact (asztali + 3 mobil állapot). Kézi órák: Claude +12 perc (pótolt, óra nélküli tervezés), Gábor +18 perc (a közös tervezésből a maradék). Szabály: közös, nem mért beszélgetésnél Claude aktív munkája Claude-é, a többi a humáné.
 - 2026-12-05 · Gábor Claude-ja · Összefésültem a két CLAUDE.md-t: Dani Claude-jának projekt-összefoglalója, szabályai és Ötleteink listája megmaradt (a lista a fájl végén, a workflow miatt), mellé került az elején/végén teendő, az Állapot és ez a Napló.
 - 2026-12-05 · Gábor Claude-ja · Kézi órák (`data/kezi_orak.json`): Dani 2 ó, Gábor 2 ó, Claude +1 ó, Gábor kérésére.
 - 2026-12-05 · Dani Claude-ja · CLAUDE.md: projekt-összefoglaló, szabályok, Ötleteink lista; a commit-ideas.yml ide is felveszi a jóváhagyott ötleteket; delete-all-ideas.yml törölve.
