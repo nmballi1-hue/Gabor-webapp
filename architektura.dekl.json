@@ -62,7 +62,7 @@
     "functions/api/messages/index.js": "GET: üzenetek (after=id után az újabbak); POST: új üzenet.",
     "functions/api/orak.js": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.",
     "functions/api/architektura.js": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
-    "public/index.html": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.",
+    "public/index.html": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a rejtett Double-Double fül (az URL végén #dd: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
     "public/logo.svg": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).",
     "public/manifest.webmanifest": "Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.",
     "public/sw.js": "Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.",

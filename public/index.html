@@ -97,6 +97,47 @@
   .sess:first-child { border-top:0; }
   .sess .note { color:var(--muted); flex:1; overflow-wrap:anywhere; }
   .sublabel { color:var(--muted); font-size:.85rem; margin:0 0 8px; }
+  /* ---- Double-Double (rejtett fül: /#dd) ---- */
+  body.wide main { max-width: 1240px; }
+  .dd-grid { display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; }
+  .dd-side { flex:1 1 220px; max-width:270px; display:flex; flex-direction:column; gap:12px; }
+  .dd-main { flex:999 1 520px; min-width:0; display:flex; flex-direction:column; gap:12px; }
+  .dd-strip { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .dd-strip .ava { width:36px; height:36px; border-radius:50%; background:#e7e5de; display:flex; align-items:center; justify-content:center; font-weight:600; flex:none; }
+  .dd-strip .expl { flex:1 1 280px; font-size:.88rem; background:var(--bg); border-radius:8px; padding:8px 12px; }
+  .dd-cap { font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .dd-agent { display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
+  .dd-agent.mine { border:2px solid var(--accent); }
+  .dd-agent .nm { font-weight:600; font-size:1.1rem; }
+  .pill { display:inline-block; align-self:flex-start; font-size:.75rem; font-weight:600; border-radius:999px; padding:2px 10px; background:#edece6; color:#3e4250; white-space:nowrap; }
+  .pill.fut { background:#fdf0dc; color:#8a4b08; }
+  .pill.kesz, .pill.jovahagyva { background:#e3f1ef; color:#0a524c; }
+  .pill.elbukott, .pill.leallitva, .pill.leallitva_vesz { background:#fde8e6; color:#b42318; }
+  .pill.felfuggesztve { background:#ece7f6; color:#5b3d99; }
+  .dd-stages { list-style:none; margin:0; padding:0; display:flex; gap:8px; flex-wrap:wrap; }
+  .dd-stages li { flex:1 1 150px; border-radius:8px; padding:8px 12px; background:var(--bg); font-size:.88rem; font-weight:600; }
+  .dd-stages li.on { background:#0e6e66; color:#fff; }
+  .dd-stages li span { font-weight:400; }
+  .dd-step { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-top:6px; flex-wrap:wrap; }
+  .dd-step.fut { border:2px solid #b45309; background:#fffbf4; }
+  .dd-step.tervezett { border-style:dashed; }
+  .dd-step .t { flex:1 1 200px; font-size:.92rem; }
+  .dd-step .w { font-size:.8rem; color:var(--muted); }
+  .dd-acts { display:flex; gap:6px; flex-wrap:wrap; }
+  .dd-acts button { padding:6px 12px; font-size:.85rem; }
+  .dd-ev { font-size:.84rem; padding:5px 0; border-top:1px solid var(--line); display:flex; gap:8px; }
+  .dd-ev:first-child { border-top:0; }
+  .dd-ev .k { font-family:ui-monospace, Consolas, monospace; font-size:.78rem; white-space:nowrap; }
+  .dd-ev.elutasitva { color:#b42318; }
+  .dd-panel { background:#17191f; color:#fff; border-radius:12px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:sticky; bottom:8px; }
+  .dd-panel b { margin-right:6px; }
+  .dd-panel button { min-height:44px; min-width:44px; background:#23262e; border:1px solid #3a3e4a; color:#fff; }
+  .dd-panel button:disabled { opacity:.45; cursor:default; }
+  .dd-panel .vesz { background:#b42318; border:0; font-weight:600; margin-left:auto; }
+  .dd-token { font-family:ui-monospace, Consolas, monospace; font-size:.8rem; word-break:break-all; background:#fffbe6; border:1px solid #f0d58a; border-radius:8px; padding:8px; }
+  .dd-form input, .dd-form textarea { margin-bottom:6px; }
+  #ddLancSel { flex:1 1 220px; min-width:0; max-width:100%; }
+  @media (max-width: 640px) { .dd-side { max-width:none; } .dd-main { order:-1; } .dd-panel .vesz { margin-left:0; flex:1 1 100%; } .dd-panel b { display:none; } .dd-panel button:not(.vesz) { flex:1; } }
 </style>
 </head>
 <body>
@@ -123,6 +164,7 @@
       <button id="tabChat">Üzenetek<span id="unread" class="badge hidden"></span></button>
       <button id="tabHours">Órák ⏱</button>
       <button id="tabArch">Architektúra</button>
+      <button id="tabDd" class="hidden" title="Double-Double (rejtett fül)">DD</button>
     </nav>
 
     <div id="archView" class="hidden">
@@ -191,6 +233,62 @@
       <p class="error" id="chatError"></p>
     </div>
 
+    <div id="ddView" class="hidden">
+      <div class="card dd-strip">
+        <div class="ava" id="ddOtherAva">?</div>
+        <div><b id="ddOtherName"></b><div class="sublabel" style="margin:0">a másik humán · csak olvasható sáv</div></div>
+        <div class="expl" id="ddExpl"></div>
+        <select id="ddLancSel" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px"></select>
+      </div>
+      <div class="dd-grid">
+        <aside class="dd-side">
+          <div class="card dd-agent" id="ddOtherAgent"></div>
+          <div class="card dd-agent mine" id="ddMyAgent"></div>
+          <div class="card hidden" id="ddTokenBox"></div>
+        </aside>
+        <div class="dd-main">
+          <div class="card">
+            <div class="row" style="flex-wrap:wrap;margin-bottom:10px">
+              <b style="font-size:1.1rem">Csomópont mező</b>
+              <span class="sublabel" style="margin:0" id="ddLancCim"></span>
+              <span class="pill" id="ddLancAll" style="margin-left:auto"></span>
+            </div>
+            <ol class="dd-stages" id="ddStages"></ol>
+            <div class="dd-acts" id="ddStageActs" style="margin-top:10px"></div>
+            <div style="margin-top:12px"><span class="dd-cap">Lépések (lánc)</span><div id="ddSteps"></div></div>
+            <details id="ddNewStep" style="margin-top:12px"><summary class="sublabel">+ új lépés (tervezés és beállítás alatt)</summary>
+              <form id="ddStepForm" class="dd-form" style="margin-top:8px">
+                <input id="ddsCim" placeholder="cím" required><input id="ddsMit" placeholder="mit kell csinálni" required>
+                <input id="ddsHol" placeholder="hol (fájl, függvény)" required><input id="ddsKesz" placeholder="kész, ha…" required>
+                <input id="ddsVeg" placeholder="végrehajtó (agent:&lt;id&gt; | human:dani | human:gabor)" required>
+                <input id="ddsVar" placeholder="vár rá (lépés-id-k vesszővel, nem kötelező)">
+                <button type="submit">Lépés felvétele</button>
+              </form>
+            </details>
+            <p class="error" id="ddError"></p>
+          </div>
+          <div class="card">
+            <span class="dd-cap">Napló (az utolsó események)</span>
+            <div id="ddEvents"></div>
+          </div>
+          <details class="card"><summary class="sublabel" style="margin:0">+ új lánc</summary>
+            <form id="ddLancForm" class="dd-form" style="margin-top:8px">
+              <input id="ddlCim" placeholder="a lánc címe" required><input id="ddlCel" placeholder="mit állít elő (egy mondat)" required>
+              <button type="submit">Lánc létrehozása</button>
+            </form>
+          </details>
+        </div>
+      </div>
+      <div class="dd-panel" id="ddPanel">
+        <b id="ddPanelName"></b>
+        <button id="ddBtnA" title="Agent hozzáadása">A</button>
+        <button id="ddBtnS" title="Saját agent stop / újraindítás">S</button>
+        <button id="ddBtnC" title="Humán chat (Üzenetek)">C</button>
+        <button id="ddBtnI" title="Beleszólás (információ)">i</button>
+        <button id="ddBtnVesz" class="vesz">Vészleállító · minden leáll</button>
+      </div>
+    </div>
+
     <div id="ideasView">
     <form id="ideaForm" class="card">
       <input id="title" placeholder="Az ötlet címe" maxlength="200" required>
@@ -222,12 +320,13 @@ async function api(path, opts = {}) {
   return data;
 }
 
-function showLogin() { me = null; clearInterval(pollTimer); clearInterval(tickTimer); clearInterval(ideasTimer); hours = null; viewWeek = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+function showLogin() { me = null; if (typeof dd !== "undefined") clearInterval(dd.timer); clearInterval(pollTimer); clearInterval(tickTimer); clearInterval(ideasTimer); hours = null; viewWeek = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
 function showApp() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
   $("who").textContent = me; loadIdeas(); startChat(); startHoursTick();
   clearInterval(ideasTimer); ideasTimer = setInterval(() => { if (!document.hidden) loadIdeas(); }, 20000);
   if (tab === "hours") loadHours(viewWeek);
+  ddMutat();
 }
 
 function fmtDate(s) {
@@ -342,7 +441,11 @@ function setTab(t) {
   $("hoursView").classList.toggle("hidden", t !== "hours");
   $("tabArch").classList.toggle("on", t === "arch");
   $("archView").classList.toggle("hidden", t !== "arch");
+  $("tabDd").classList.toggle("on", t === "dd");
+  $("ddView").classList.toggle("hidden", t !== "dd");
+  document.body.classList.toggle("wide", t === "dd");
   if (t === "arch") loadArch();
+  ddFul(t === "dd");
   if (t === "chat") { unread = 0; showUnread(); scrollDown(); $("msgInput").focus(); }
   if (t === "hours") loadHours(viewWeek);
 }
@@ -350,6 +453,7 @@ $("tabIdeas").onclick = () => setTab("ideas");
 $("tabChat").onclick = () => setTab("chat");
 $("tabHours").onclick = () => setTab("hours");
 $("tabArch").onclick = () => setTab("arch");
+$("tabDd").onclick = () => setTab("dd");
 
 function showUnread() {
   $("unread").textContent = unread;
@@ -613,6 +717,191 @@ function renderArch(a) {
   }
   $("archFoot").textContent = `${a.fajlok.length} fájl · ${a.api.length} végpont · ${a.tablak.length} tábla · forrás-hash ${a.forras_hash}`;
 }
+
+// ---- Double-Double (rejtett fül: az URL végén #dd) ----
+// A motor a szerveren van (/api/dd/...): itt csak megjelenítés és trigger-küldés. 10 mp-enként frissül.
+const DD_NEV = { dani: "Dani", gabor: "Gábor" };
+const DD_STAD = { tervezes: "Tervezés", beallitas: "Beállítás", fejlesztes: "Fejlesztés" };
+const DD_ST_ALL = { nem_indult: "vár", fut: "folyamatban", kesz: "kész", felfuggesztve: "felfüggesztve" };
+const DD_SZEREP = { orchestrator: "Orchestrator", builder: "Builder" };
+let dd = { lancId: null, t: null, en: null, timer: null };
+
+function ddMutat() { if (location.hash === "#dd") { $("tabDd").classList.remove("hidden"); if (me) setTab("dd"); } }
+window.addEventListener("hashchange", ddMutat);
+
+function ddFul(aktiv) {
+  clearInterval(dd.timer); dd.timer = null;
+  if (!aktiv) return;
+  ddBetolt();
+  dd.timer = setInterval(() => { if (!document.hidden && tab === "dd") ddBetolt(); }, 10000);
+}
+
+async function ddBetolt() {
+  try {
+    const lista = await api("/api/dd/lanc");
+    dd.en = lista.en;
+    const sel = $("ddLancSel"); const volt = dd.lancId;
+    sel.innerHTML = "";
+    for (const l of lista.lancok) { const o = h("option", null, `${l.id} · ${l.cim} (${l.keszek}/${l.lepesek})`); o.value = l.id; sel.appendChild(o); }
+    dd.lancId = lista.lancok.some(l => l.id === volt) ? volt : (lista.lancok[0] || {}).id || null;
+    sel.value = dd.lancId || "";
+    dd.t = dd.lancId ? await api(`/api/dd/lanc/${encodeURIComponent(dd.lancId)}`) : { agentek: lista.agentek, lanc: null, stadiumok: [], lepesek: [], esemenyek: [] };
+    ddRajzol(); $("ddError").textContent = "";
+  } catch (e) { $("ddError").textContent = e.message; }
+}
+$("ddLancSel").onchange = (e) => { dd.lancId = e.target.value; ddBetolt(); };
+
+async function ddTrigger(kod, cel_id, extra = {}, kerdes) {
+  if (kerdes) { const v = prompt(kerdes); if (v === null) return; extra.indoklas = v; }
+  try { await api("/api/dd/trigger", { method: "POST", body: { kod, cel_id, ...extra } }); await ddBetolt(); }
+  catch (e) { $("ddError").textContent = `${kod}: ${e.message}`; await ddBetolt(); }
+}
+
+function ddGomb(szoveg, fn, cls = "ghost") { const b = h("button", cls, szoveg); b.type = "button"; b.onclick = fn; return b; }
+
+function ddAgentKartya(el, a, sajat, L, st) {
+  el.innerHTML = "";
+  const gazda = sajat ? dd.en : (dd.en === "dani" ? "gabor" : "dani");
+  el.append(h("span", "dd-cap", sajat ? "A te agented" : `${DD_NEV[gazda]} agentje`));
+  if (!a) { el.append(h("span", "sublabel", sajat ? "Még nincs agented – az A gombbal hozod létre." : "Még nincs agentje.")); return; }
+  el.append(h("span", "nm", DD_SZEREP[a.fo_feladatkor] || a.fo_feladatkor), h("code", null, a.id));
+  const s = L && st[L.aktualis_stadium];
+  if (s) el.append(h("span", "sublabel", s.ir === a.fo_feladatkor ? "ír ebben a stádiumban" : s.reflektal === a.fo_feladatkor ? "reflektál ebben a stádiumban" : ""));
+  el.append(h("span", "pill " + a.allapot, a.allapot === "all" ? "áll (vár)" : a.allapot));
+  el.append(h("span", "sublabel", a.utolso_jel ? `utolsó jel: ${fmtDate(a.utolso_jel)}` : "még nem jelentkezett"));
+}
+
+function ddRajzol() {
+  const t = dd.t, L = t.lanc, en = dd.en, masik = en === "dani" ? "gabor" : "dani";
+  const st = Object.fromEntries(t.stadiumok.map(s => [s.kod, s]));
+  $("ddPanelName").textContent = `${DD_NEV[en]} · vezérlőpult`;
+  $("ddOtherAva").textContent = DD_NEV[masik][0]; $("ddOtherName").textContent = DD_NEV[masik];
+  const resztvevo = (hu) => (L && L[`agent_${hu}`] && t.agentek.find(a => a.id === L[`agent_${hu}`])) || t.agentek.find(a => a.gazda === hu);
+  const myA = resztvevo(en), otherA = resztvevo(masik);
+  ddAgentKartya($("ddOtherAgent"), otherA, false, L, st);
+  ddAgentKartya($("ddMyAgent"), myA, true, L, st);
+  $("ddBtnS").textContent = myA && myA.allapot === "leallitva" ? "S ▶" : "S";
+
+  const utolsoMasik = t.esemenyek.find(e => e.ki === masik);
+  $("ddExpl").innerHTML = "";
+  if (!L) { $("ddExpl").textContent = "Nincs még lánc. Lent hozhatsz létre egyet."; }
+  else {
+    const s = st[L.aktualis_stadium];
+    $("ddExpl").append(h("b", null, `${DD_STAD[L.aktualis_stadium]}: `), `ír: ${DD_SZEREP[s.ir]}, reflektál: ${DD_SZEREP[s.reflektal]}.`);
+    if (utolsoMasik) $("ddExpl").append(h("div", "sublabel", `${DD_NEV[masik]} utoljára: ${utolsoMasik.kod}${utolsoMasik.indoklas ? " – " + utolsoMasik.indoklas : ""} (${fmtDate(utolsoMasik.ido)})`));
+  }
+  $("ddLancCim").textContent = L ? `${L.cim} – ${L.cel}` : "";
+  $("ddLancAll").textContent = L ? (L.allapot === "leallitva_vesz" ? `vészleállítva (${DD_NEV[L.leallitotta] || ""})` : L.allapot) : "";
+  $("ddLancAll").className = "pill " + (L ? L.allapot : "");
+
+  // stádiumok
+  const ol = $("ddStages"); ol.innerHTML = "";
+  t.stadiumok.forEach((s, i) => {
+    const li = h("li", s.kod === (L && L.aktualis_stadium) && L.allapot !== "tervezett" ? "on" : "", `${i + 1} · ${DD_STAD[s.kod]} `);
+    let extra = DD_ST_ALL[s.allapot] || s.allapot;
+    if (s.kod === "beallitas" && (s.jovahagyta_dani || s.jovahagyta_gabor) && s.allapot === "fut")
+      extra += " · jóváhagyta: " + ["dani", "gabor"].filter(u => s[`jovahagyta_${u}`]).map(u => DD_NEV[u]).join(", ");
+    li.append(h("span", null, "– " + extra)); ol.appendChild(li);
+  });
+
+  // a stádium gombjai (a szerver dönt; a gomb csak akkor látszik, ha értelmes)
+  const acts = $("ddStageActs"); acts.innerHTML = "";
+  if (L) {
+    const fut = L.allapot === "fut", a = L.aktualis_stadium;
+    if (L.allapot === "tervezett") acts.append(ddGomb("Lánc indítása", () => ddTrigger("T_INDIT", L.id), ""));
+    if (fut && a === "tervezes") acts.append(
+      ddGomb("Beleszólás", () => ddTrigger("T_BELESZOL", L.id, {}, "Mit üzensz a láncnak?")),
+      ddGomb("Következő lépcső", () => ddTrigger("T_KOV_LEPCSO", L.id)),
+      ddGomb("Elég, jöhet a beállítás", () => ddTrigger("T_ELEG", L.id), ""));
+    if (fut && a === "beallitas" && !st.beallitas[`jovahagyta_${en}`])
+      acts.append(ddGomb("Terv és beállítás jóváhagyása", () => ddTrigger("T_JOVAHAGY", L.id), ""));
+    if (fut && a === "beallitas" && st.beallitas[`jovahagyta_${en}`]) acts.append(h("span", "sublabel", `Jóváhagytad – ${DD_NEV[masik]} jóváhagyására vár.`));
+    if (fut && a !== "tervezes") acts.append(ddGomb("Vissza egy stádiummal", () => ddTrigger("T_VISSZA", L.id, {}, "Miért mentek vissza? (kötelező)")));
+  }
+
+  // lépések
+  const steps = $("ddSteps"); steps.innerHTML = "";
+  if (!t.lepesek.length) steps.append(h("p", "sublabel", "Még nincs lépés."));
+  for (const l of t.lepesek) {
+    const row = h("div", "dd-step " + l.allapot);
+    row.append(h("span", "pill " + l.allapot, l.allapot));
+    const tx = h("span", "t", `${DD_STAD[l.stadium][0]}${l.sorszam}. ${l.cim}`);
+    if (l.var_ra.length) tx.append(h("div", "w", "vár: " + l.var_ra.map(v => v.split("/").pop()).join(", ")));
+    if (l.kimenet) tx.append(h("div", "w", "kimenet: " + l.kimenet));
+    row.append(tx, h("span", "w", l.vegrehajto));
+    const ra = h("div", "dd-acts");
+    if (L && L.allapot === "fut") {
+      if (l.allapot === "kesz" && l.stadium === "fejlesztes") ra.append(ddGomb("OK / Commit", () => ddTrigger("T_OK_COMMIT", l.id), "small"));
+      if (["elbukott", "kesz", "felfuggesztve"].includes(l.allapot) && l.stadium === L.aktualis_stadium) ra.append(ddGomb("Újra", () => ddTrigger("T_UJRA", l.id)));
+      if (L.aktualis_stadium === "beallitas" && l.allapot === "tervezett") ra.append(ddGomb("Átad", () => {
+        const v = prompt("Kinek add át? (agent:<id>)", "agent:" + ((otherA || {}).id || "")); if (v) ddTrigger("T_ATAD", l.id, { vegrehajto: v });
+      }), ddGomb("Vár rá…", () => {
+        const v = prompt("Mire vár? (lépés-id-k vesszővel; üres = semmire)", l.var_ra.join(", ")); if (v === null) return;
+        ddTrigger("T_SORREND", l.id, { var_ra: v.split(",").map(x => x.trim()).filter(Boolean) });
+      }));
+    }
+    row.append(ra); steps.appendChild(row);
+  }
+  $("ddNewStep").classList.toggle("hidden", !L || !["tervezes", "beallitas"].includes(L.aktualis_stadium) || ["kesz", "elvetve"].includes(L.allapot));
+
+  // napló
+  const ev = $("ddEvents"); ev.innerHTML = "";
+  if (!t.esemenyek.length) ev.append(h("p", "sublabel", "Még nincs esemény."));
+  for (const e of t.esemenyek.slice(0, 30)) {
+    const r = h("div", "dd-ev " + e.eredmeny);
+    r.append(h("span", "k", e.kod), h("span", null, `${DD_NEV[e.ki] || e.ki} · ${e.cel_id.split("/").pop()}` +
+      (e.hova ? ` → ${e.hova}` : "") + (e.indoklas ? ` · „${e.indoklas}”` : "") + (e.ok ? ` · elutasítva: ${e.ok}` : "")),
+      h("span", "w", fmtDate(e.ido)));
+    ev.appendChild(r);
+  }
+
+  // vészleállító: leállítja, vagy (aki leállította) újraindítja
+  const v = $("ddBtnVesz");
+  if (L && L.allapot === "leallitva_vesz") {
+    v.textContent = L.leallitotta === en ? "Újraindítás a vészleállítás után" : `Vészleállítva – ${DD_NEV[L.leallitotta]} indíthatja újra`;
+    v.disabled = L.leallitotta !== en;
+    v.onclick = () => ddTrigger("T_VESZ_VEGE", L.id, {}, "Miért indítod újra? (kötelező)");
+  } else {
+    v.textContent = "Vészleállító · minden leáll"; v.disabled = !L || L.allapot !== "fut";
+    v.onclick = () => { if (confirm("Vészleállítás: minden agent és script leáll. Biztos?")) ddTrigger("T_VESZ", L.id); };
+  }
+  $("ddBtnS").onclick = () => {
+    if (!myA) return alert("Még nincs agented (A).");
+    if (!L) return alert("Nincs lánc.");
+    ddTrigger("T_STOP", myA.id, { lanc_id: L.id });
+  };
+  $("ddBtnI").onclick = () => L && ddTrigger("T_BELESZOL", L.id, {}, "Beleszólás (információ):");
+}
+
+$("ddBtnC").onclick = () => setTab("chat");
+$("ddBtnA").onclick = async () => {
+  const fk = prompt("Az új agent fő feladatköre: orchestrator vagy builder?", "builder");
+  if (!fk) return;
+  try {
+    const r = await api("/api/dd/agent", { method: "POST", body: { fo_feladatkor: fk.trim() } });
+    const box = $("ddTokenBox"); box.innerHTML = ""; box.classList.remove("hidden");
+    box.append(h("span", "dd-cap", `Új agent: ${r.agent.id}`), h("p", "sublabel", r.figyelem), h("div", "dd-token", r.token),
+      ddGomb("Elmentettem, elrejtés", () => { box.innerHTML = ""; box.classList.add("hidden"); }));
+    ddBetolt();
+  } catch (e) { $("ddError").textContent = e.message; }
+};
+$("ddLancForm").onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const r = await api("/api/dd/lanc", { method: "POST", body: { cim: $("ddlCim").value, cel: $("ddlCel").value } });
+    dd.lancId = r.lanc.id; $("ddlCim").value = ""; $("ddlCel").value = ""; ddBetolt();
+  } catch (err) { $("ddError").textContent = err.message; }
+};
+$("ddStepForm").onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await api("/api/dd/lepes", { method: "POST", body: {
+      lanc_id: dd.lancId, cim: $("ddsCim").value, mit: $("ddsMit").value, hol: $("ddsHol").value, kesz_ha: $("ddsKesz").value,
+      vegrehajto: $("ddsVeg").value.trim(), var_ra: $("ddsVar").value.split(",").map(x => x.trim()).filter(Boolean) } });
+    for (const id of ["ddsCim", "ddsMit", "ddsHol", "ddsKesz", "ddsVar"]) $(id).value = "";
+    ddBetolt();
+  } catch (err) { $("ddError").textContent = err.message; }
+};
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 api("/api/me").then(d => { me = d.user; me ? showApp() : showLogin(); }).catch(showLogin);

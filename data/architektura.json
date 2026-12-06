@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "2bfc0b38d2cb1468",
+  "forras_hash": "3e1eeba95cf84ed1",
   "mappak": [
     {
       "path": "./",
@@ -146,7 +146,7 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 10923,
+      "bytes": 11048,
       "lines": 91,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
@@ -440,9 +440,9 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 31005,
-      "lines": 622,
-      "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.",
+      "bytes": 48792,
+      "lines": 911,
+      "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a rejtett Double-Double fül (az URL végén #dd: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
     {
@@ -697,6 +697,10 @@
     {
       "id": "tabArch",
       "label": "Architektúra"
+    },
+    {
+      "id": "tabDd",
+      "label": "DD"
     }
   ],
   "npm": {

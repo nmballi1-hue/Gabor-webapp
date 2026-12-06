@@ -1,7 +1,7 @@
 # Ötletek – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 2bfc0b38d2cb1468
+> forrás-hash: 3e1eeba95cf84ed1
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -79,7 +79,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/messages/index.js` (32 sor) – GET: üzenetek (after=id után az újabbak); POST: új üzenet.
 - **public/** – Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).
   - `public/favicon.png` (? sor) – Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).
-  - `public/index.html` (622 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül – HTML, CSS és JS egy fájlban.
+  - `public/index.html` (911 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a rejtett Double-Double fül (az URL végén #dd: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
   - `public/logo.svg` (62 sor) – A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).
   - `public/manifest.webmanifest` (18 sor) – Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.
   - `public/sw.js` (32 sor) – Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.
@@ -118,7 +118,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **idea_commits**(idea_id, sha, path, committed_at)
 
 ## Felület fülei
-Ötletek (#tabIdeas) · Üzenetek (#tabChat) · Órák ⏱ (#tabHours) · Architektúra (#tabArch)
+Ötletek (#tabIdeas) · Üzenetek (#tabChat) · Órák ⏱ (#tabHours) · Architektúra (#tabArch) · DD (#tabDd)
 
 ## Parancsok
 - `npm run dev` → `wrangler pages dev public --d1 DB=otletek`
