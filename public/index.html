@@ -265,6 +265,7 @@
           <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
           <div class="card dd-agent" id="ddOtherAgent"></div>
           <div class="card dd-agent mine" id="ddMyAgent"></div>
+          <div class="card dd-agent hidden" id="ddTokenek"></div>
           <div class="card hidden" id="ddTokenBox"></div>
         </aside>
         <div class="dd-main">
@@ -775,7 +776,8 @@ async function ddBetolt() {
     dd.lancId = lista.lancok.some(l => l.id === volt) ? volt : (lista.lancok[0] || {}).id || null;
     sel.value = dd.lancId || "";
     dd.t = dd.lancId ? await api(`/api/dd/lanc/${encodeURIComponent(dd.lancId)}`) : { agentek: lista.agentek, lanc: null, stadiumok: [], lepesek: [], esemenyek: [] };
-    ddRajzol(); $("ddError").textContent = "";
+    dd.tok = await api("/api/dd/tokenek").catch(() => null);
+    ddRajzol(); ddTokenRajzol(); $("ddError").textContent = "";
   } catch (e) { $("ddError").textContent = e.message; }
 }
 $("ddLancSel").onchange = (e) => { dd.lancId = e.target.value; ddBetolt(); };
@@ -787,6 +789,18 @@ async function ddTrigger(kod, cel_id, extra = {}, kerdes) {
 }
 
 function ddGomb(szoveg, fn, cls = "ghost") { const b = h("button", cls, szoveg); b.type = "button"; b.onclick = fn; return b; }
+
+// Gábor Claude-jának tokenjei (a Claude-órából, a legutóbbi deploy állapota szerint): az agent-kártyák alatt.
+function ddTokenRajzol() {
+  const el = $("ddTokenek"), t = dd.tok;
+  el.classList.toggle("hidden", !t); if (!t) return;
+  const n = (x) => Number(x || 0).toLocaleString("hu-HU");
+  el.innerHTML = "";
+  el.append(h("span", "dd-cap", "Tokenek · Gábor Claude-ja"),
+    h("div", null, `ma: ${n(t.ma)}`), h("div", null, `a héten: ${n(t.het)}`));
+  if (t.utolso) el.append(h("span", "sublabel", `utolsó kör: ${n(t.utolso.tokenek)} – ${t.utolso.megjegyzes}`));
+  el.append(h("span", "sublabel", t.frissitve ? `frissítve: ${new Date(t.frissitve).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} (pushkor frissül)` : "még nincs mért kör"));
+}
 
 function ddAgentKartya(el, a, sajat, L, st) {
   el.innerHTML = "";

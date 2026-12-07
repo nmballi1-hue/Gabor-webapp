@@ -130,6 +130,14 @@
       "kezdet": "2026-12-07T20:11:04.037Z",
       "veg": "2026-12-07T20:13:47.509Z",
       "megjegyzes": "Muhely ME/E panelek, agent-bekotes attekintese"
+    },
+    {
+      "kezdet": "2026-12-07T20:17:16.578Z",
+      "veg": "2026-12-07T20:18:07.031Z",
+      "megjegyzes": "Muhely: tokenek az agent alatt",
+      "token_kezdet": 12522635,
+      "token_veg": 13764757,
+      "tokenek": 1242122
     }
   ]
 }
