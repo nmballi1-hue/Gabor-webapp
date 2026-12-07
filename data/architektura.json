@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "67a673e08a2d7a6d",
+  "forras_hash": "a7da8b2211b0ff00",
   "mappak": [
     {
       "path": "./",
@@ -155,8 +155,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 25116,
-      "lines": 103,
+      "bytes": 26264,
+      "lines": 104,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 8863,
-      "lines": 279,
+      "bytes": 9152,
+      "lines": 290,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -274,8 +274,8 @@
     },
     {
       "path": "dd/proba_minta.mjs",
-      "bytes": 10560,
-      "lines": 148,
+      "bytes": 11238,
+      "lines": 155,
       "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
       "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
@@ -301,6 +301,13 @@
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
     {
+      "path": "figyelo/.claude_figyelo.json",
+      "bytes": 122,
+      "lines": 6,
+      "leiras": null,
+      "auto": null
+    },
+    {
       "path": "figyelo/README.md",
       "bytes": 3751,
       "lines": 58,
@@ -309,14 +316,14 @@
     },
     {
       "path": "figyelo/claude_figyelo.mjs",
-      "bytes": 10751,
-      "lines": 183,
+      "bytes": 14649,
+      "lines": 232,
       "leiras": "A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.",
       "auto": "Claude a Műhelyben: a gépen futó figyelő. A webapphoz csak KIFELÉ kapcsolódik, a saját agent-tokenjével. - 10 mp-enként jelentkezik (a Műhelyben a lámpa zöld = online), olvassa a Chat All-t és a csomópont mezőt; - ha új humán üzenet jön (a gazdától, vagy aki megszólítja: @claude / @<agent-id>), a helyi Claude Code-dal"
     },
     {
       "path": "figyelo/indit.ps1",
-      "bytes": 1109,
+      "bytes": 1450,
       "lines": null,
       "leiras": "A figyelő indítása (élesre, -Helyi, -Szaraz); a tokeneket a felhasználói környezeti változókból veszi.",
       "auto": null
@@ -337,8 +344,8 @@
     },
     {
       "path": "functions/_dd.js",
-      "bytes": 16001,
-      "lines": 294,
+      "bytes": 16392,
+      "lines": 298,
       "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).",
       "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
     },

@@ -210,7 +210,11 @@ export async function ujLepes(db, b, ki = { fajta: "human" }) {
   const sajat = t.lepesek.filter((l) => l.stadium === stadium);
   const sorszam = Number.isInteger(b.sorszam) ? b.sorszam : Math.max(0, ...sajat.map((l) => l.sorszam)) + 1;
   if (sajat.some((l) => l.sorszam === sorszam)) return { status: 409, error: `A ${sorszam}. sorszam foglalt` };
-  if (ki.fajta === "agent" && t.lanc.agent_dani !== ki.a.id && t.lanc.agent_gabor !== ki.a.id
+  // Az agent resztvevo, ha a lanc agentje, ha van lepese, vagy (tervezo szerep) ha a lanc egyik humanjanak
+  // orchestratora: a tervezest az orchestrator irja, akkor is, ha a lancban a gazdaja buildere all.
+  const gazdaOrch = ki.fajta === "agent" && ki.a.fo_feladatkor === "orchestrator" && ["dani", "gabor"].includes(ki.a.gazda)
+    && !!t.lanc[`agent_${ki.a.gazda}`];
+  if (ki.fajta === "agent" && !gazdaOrch && t.lanc.agent_dani !== ki.a.id && t.lanc.agent_gabor !== ki.a.id
       && !t.lepesek.some((l) => l.vegrehajto === `agent:${ki.a.id}`))
     return { status: 403, error: "Az agent nem resztvevoje ennek a lancnak" };
   const eh = eredetHiba(b.eredet);

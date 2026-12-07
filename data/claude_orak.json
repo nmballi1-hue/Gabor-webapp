@@ -273,6 +273,25 @@
         "ido": "2026-12-07T23:16:58.306Z"
       },
       "usage_heti_valtozas": 2
+    },
+    {
+      "kezdet": "2026-12-07T23:48:29.041Z",
+      "veg": "2026-12-07T23:50:15.807Z",
+      "megjegyzes": "Figyelo tervez: @claude tervezd, orchestrator irhat a tervezesben",
+      "token_kezdet": 109000,
+      "usage_kezdet": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-07T23:48:29.039Z"
+      },
+      "token_veg": 135000,
+      "tokenek": 26000,
+      "usage_veg": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-07T23:50:15.806Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }

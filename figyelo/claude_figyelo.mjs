@@ -3,6 +3,7 @@
 //   - ha új humán üzenet jön (a gazdától, vagy aki megszólítja: @claude / @<agent-id>), a helyi Claude Code-dal
 //     (claude -p) válaszol, és a választ a Chat All-ba írja. A beszélgetés folytatódik: mindig ugyanazt a
 //     Claude-munkamenetet viszi tovább (az elsőt a megadott munkamenetből ágaztatja le: --fork-session).
+//   - "@claude tervezd <mit>": a Claude lépéseket javasol, a figyelő felveszi őket (⚙, tervezett); indítani a humán indít.
 //   - Stop (S) vagy vészleállító alatt nem válaszol. Fájlt nem ír: a Claude itt csak olvas (Read, Grep, Glob).
 //
 // Indítás:  node figyelo/claude_figyelo.mjs            (folyamatosan)
@@ -159,6 +160,8 @@ async function kor() {
     "A chat előzménye:", ...elozmeny.map((u) => `${u.ki}: ${u.szoveg}`), "",
     "Új üzenet(ek), erre válaszolj:", ...ujak.map((u) => `${u.ki}: ${u.szoveg}`),
   ].join("\n");
+  const terv = ujak.find((u) => TERVEZD.test(u.szoveg));
+  if (terv) return tervezd(terv, mezo, prompt, agent, lancId);
   naplo(`válaszolok ${ujak.length} üzenetre (${ujak.map((u) => u.ki).join(", ")}), lánc: ${lancId || "-"}`);
   if (SZARAZ) { console.log("---- (szaraz) prompt:\n" + prompt); await chatIr(`(száraz próba) megkaptam: ${ujak.map((u) => u.szoveg).join(" | ")}`, lancId); return; }
   const v = await claude(prompt, agent);
@@ -170,6 +173,51 @@ async function kor() {
   all.utolso_hiba = null; ment();
   await chatIr(v.szoveg || "(üres válasz)", lancId);
   naplo("válasz elküldve.");
+}
+
+// ---- "@claude tervezd ...": a Claude lépéseket javasol (JSON), a figyelő felveszi őket ⚙ jellel, tervezett állapotban.
+// Nem indít semmit: a lépést a humán indítja (T_INDIT), és ő hagyja jóvá. A szerver csak tervezés/beállítás alatt enged.
+const TERVEZD = /@claude\s+tervezd\b/i;
+const TERV_UTASITAS = [
+  "FELADAT: a fenti lánc következő lépéseinek megtervezése. A humán kérése az új üzenetben van (a „@claude tervezd” után).",
+  "Válaszod KIZÁRÓLAG egy JSON-objektum legyen, más szöveg nélkül:",
+  '{"osszegzes":"1-2 mondat a chatbe","lepesek":[{"stadium":"tervezes|beallitas|fejlesztes","cim":"...","mit":"...","hol":"fájl vagy mappa",',
+  '"kesz_ha":"mérhető feltétel","proba":"hogyan ellenőrizzük","vegrehajto":"human:gabor|human:dani|agent:<id>","var_ra":["T1"]}]}',
+  "Legfeljebb 6 lépés, a meglévőket ne ismételd; a var_ra a rövid jel (T1, B2, F3), meglévő vagy ebben a listában korábbi lépésre.",
+].join("\n");
+
+function jsonKi(s) {
+  const t = String(s || "").replace(/^```(?:json)?\s*|\s*```$/g, "");
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  return JSON.parse(t.slice(a, b + 1));
+}
+
+async function tervezd(u, mezo, prompt, agent, lancId) {
+  if (!mezo?.lanc) { await chatIr("⚠ Tervezéshez lánc kell: írd a láncot nyitva tartva a Műhelyben.", lancId); return; }
+  const L = mezo.lanc;
+  if (!["tervezes", "beallitas"].includes(L.aktualis_stadium)) {
+    await chatIr(`⚠ A ${L.id} lánc ${L.aktualis_stadium} stádiumban van: lépést csak tervezés és beállítás alatt veszek fel.`, L.id); return;
+  }
+  naplo(`tervezés: ${u.ki} kérésére, lánc ${L.id}`);
+  const v = SZARAZ ? { szoveg: JSON.stringify({ osszegzes: "(száraz próba)", lepesek: [
+      { stadium: "tervezes", cim: "próba lépés", mit: "próba", hol: "figyelo/", kesz_ha: "a próba lefut", vegrehajto: "human:gabor" }] }) }
+    : await claude(prompt + "\n\n" + TERV_UTASITAS, agent);
+  if (v.hiba) { await chatIr(`⚠ Nem tudtam tervezni: ${v.hiba}`, L.id); return; }
+  let terv;
+  try { terv = jsonKi(v.szoveg); if (!Array.isArray(terv.lepesek)) throw new Error("nincs lepesek tömb"); }
+  catch (e) { await chatIr(`⚠ A terv nem volt értelmezhető JSON (${e.message}). Válaszom:\n${String(v.szoveg).slice(0, 1500)}`, L.id); return; }
+  const felvett = [], hibak = [];
+  for (const l of terv.lepesek.slice(0, 6)) {
+    const body = { ...l, lanc_id: L.id, stadium: l.stadium || "tervezes", eredet: "auto",
+      var_ra: (l.var_ra || []).map((x) => (String(x).includes("/") ? x : `${L.id}/${x}`)) };
+    if (SZARAZ && !/localhost|127\.0\.0\.1/.test(BASE)) { console.log("---- (szaraz) lepes:", JSON.stringify(body)); felvett.push(`(száraz) ${l.cim}`); continue; }
+    try { const r = await api("/api/dd/lepes", { method: "POST", body }); felvett.push(`${r.lepes.id.split("/").pop()} ${r.lepes.cim}`); }
+    catch (e) { hibak.push(`${l.cim}: ${e.message}`); }
+  }
+  await chatIr([`⚙ ${terv.osszegzes || "Lépések felvéve."}`,
+    felvett.length ? `Felvettem (tervezett, ⚙): ${felvett.join(" · ")}. Indítás és jóváhagyás a tiétek.` : "Nem vettem fel lépést.",
+    ...(hibak.length ? [`⚠ Nem ment: ${hibak.join(" | ")}`] : [])].join("\n"), L.id);
+  naplo(`tervezés kész: ${felvett.length} felvéve, ${hibak.length} hiba`);
 }
 
 // Életjel a hosszú Claude-futás alatt is (a lámpa ne szürküljön el, amíg gondolkodik)

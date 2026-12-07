@@ -143,5 +143,12 @@ var_("folytatas inditas utan: a kovetkezo indithato lepes", r.j.folytatas?.lepes
 r = await a(tok.gabor, "POST", `/api/dd/agent/lepes/${encodeURIComponent(OL + "/T2")}`, { allapot: "fut" });
 r = await h("gabor", "GET", `/api/dd/lanc/${OL}`);
 var_("folytatas: a futo lepes", r.j.folytatas?.lepes_id === `${OL}/T2` && r.j.folytatas.ok === "fut", r.j.folytatas);
+// A figyelo tervez (@claude tervezd): a gazda orchestratora a lancba irhat, ha a lancban a gazda buildere all
+r = await h("gabor", "POST", "/api/dd/agent", { fo_feladatkor: "orchestrator" });
+var_("Gabor orchestrator agentje (a figyelo)", r.s === 201 && r.j.agent.id === "gabor-orchestrator", r);
+const orch = r.j.token;
+r = await a(orch, "POST", "/api/dd/lepes", { lanc_id: OL, stadium: "tervezes", cim: "figyelo terve", mit: "terv", hol: "figyelo/",
+  kesz_ha: "kesz", vegrehajto: "human:gabor", var_ra: [`${OL}/T1`] });
+var_("a gazda orchestratora lepest vesz fel: tervezett, ⚙", r.s === 201 && r.j.lepes.allapot === "tervezett" && r.j.lepes.eredet === "auto", r);
 await h("gabor", "DELETE", `/api/ideas/${otlet}`);
 vege();
