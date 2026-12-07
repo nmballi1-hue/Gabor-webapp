@@ -42,6 +42,14 @@ export async function ensureSchema(db) {
       path TEXT NOT NULL,
       committed_at TEXT NOT NULL DEFAULT (datetime('now')))`),
     ...DD_TABLAK.map((ddl) => db.prepare(ddl)),
+    // Double-Double "Chat All": a kozos beszelgetes (2 human + az agentek). Meg nem a generalt semabol:
+    // a Muhely double.json "kommunikacio" kibontasakor kerul at a dd/sema.json-ba.
+    db.prepare(`CREATE TABLE IF NOT EXISTS dd_chat (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      lanc_id TEXT,
+      ki TEXT NOT NULL,
+      szoveg TEXT NOT NULL,
+      ido TEXT NOT NULL DEFAULT (datetime('now')))`),
   ]);
   ready = true;
 }

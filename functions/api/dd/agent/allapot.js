@@ -6,6 +6,8 @@ import { agentAllapot } from "../../../_dd_agent.js";
 export async function onRequestGet({ request, env }) {
   const g = await agent(request, env);
   if (g.hiba) return g.hiba;
+  // a lekerdezes maga is eletjel: ebbol latja a felulet, hogy az agent online-e
+  await env.DB.prepare("UPDATE dd_agent SET utolso_jel = datetime('now') WHERE id = ?").bind(g.a.id).run();
   const utan = Math.max(0, parseInt(new URL(request.url).searchParams.get("utan") || "0", 10) || 0);
   return json(await agentAllapot(env.DB, g.a, utan), 200, { "Cache-Control": "no-store" });
 }

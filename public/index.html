@@ -133,7 +133,25 @@
   .dd-cap { font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   html:not([data-skin="snow"]) .dd-cap { color:var(--head); }
   .dd-agent { display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
-  .dd-agent.mine { border:2px solid var(--accent); }
+  .dd-agent.mine { border-width:2px; }
+  /* agent-allapot: a keret szine es a lampa (on = 30 mp-en belul jelentkezett, off = nem fut a gepen, stop = leallitva) */
+  .dd-agent.st-on { border-color:#1e9e5a; }
+  .dd-agent.st-off { border-color:var(--line); }
+  .dd-agent.st-stop { border-color:#b42318; }
+  .lampa { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:1px; background:#8a8f98; }
+  .lampa.on { background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:ddLampa 2s infinite; }
+  .lampa.stop { background:#ef4444; }
+  @keyframes ddLampa { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow:0 0 0 7px rgba(34,197,94,0); } 100% { box-shadow:0 0 0 0 rgba(34,197,94,0); } }
+  .dd-agent .stx { font-size:.85rem; font-weight:600; }
+  /* Chat All: a kozos beszelgetes (2 human + agentek) */
+  #ddChat { display:flex; flex-direction:column; gap:8px; }
+  #ddChatList { display:flex; flex-direction:column; gap:6px; max-height:340px; overflow-y:auto; padding-right:2px; }
+  .dd-cm { font-size:.86rem; background:var(--soft); border-radius:10px; padding:6px 9px; white-space:pre-wrap; word-wrap:break-word; line-height:1.35; }
+  .dd-cm.en { background:var(--accent); color:var(--on-accent); align-self:flex-end; max-width:92%; }
+  .dd-cm.ag { border-left:3px solid var(--claude); }
+  .dd-cm small { display:block; font-size:.7rem; opacity:.75; margin-bottom:1px; }
+  #ddChatForm { display:flex; gap:6px; }
+  #ddChatForm textarea { min-height:40px; height:40px; margin:0; flex:1; font-size:.88rem; }
   .dd-agent .nm { font-weight:600; font-size:1.1rem; }
   .pill { display:inline-block; align-self:flex-start; font-size:.75rem; font-weight:600; border-radius:999px; padding:2px 10px; background:#edece6; color:#3e4250; white-space:nowrap; }
   .pill.fut { background:#fdf0dc; color:#8a4b08; }
@@ -163,7 +181,7 @@
   .dd-token { font-family:ui-monospace, Consolas, monospace; font-size:.8rem; word-break:break-all; background:#fffbe6; border:1px solid #f0d58a; border-radius:8px; padding:8px; }
   .dd-form input, .dd-form textarea { margin-bottom:6px; }
   #ddLancSel { flex:1 1 220px; min-width:0; max-width:100%; }
-  .dd-tools { flex:1 1 220px; max-width:270px; display:flex; flex-direction:column; gap:12px; }
+  .dd-tools { flex:1 1 240px; max-width:310px; display:flex; flex-direction:column; gap:12px; }
   .dd-tool { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); font-size:.86rem; }
   .dd-tool:first-of-type { border-top:0; }
   .dd-tool b { flex:none; font-weight:600; }
@@ -330,18 +348,23 @@
         </div>
         <aside class="dd-tools" id="ddTools">
           <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+          <div class="card" id="ddChat"><span class="dd-cap">Chat All · közös beszélgetés (humánok és agentek)</span>
+            <div id="ddChatList"><p class="sublabel" style="margin:0">Még nincs üzenet.</p></div>
+            <form id="ddChatForm"><textarea id="ddChatInput" placeholder="Írj mindenkinek… (Enter: küldés)" maxlength="2000"></textarea><button type="submit">Küld</button></form>
+          </div>
           <div class="card" id="ddME"><span class="dd-cap">ME · Metaeszközök</span><div id="ddMEList"></div></div>
           <div class="card" id="ddE"><span class="dd-cap">E · Eszközök</span><div id="ddEList"></div></div>
         </aside>
       </div>
       <div class="dd-shade" data-ddpop=""></div>
       <div class="dd-rail bal"><button type="button" data-ddpop="agentek" title="Agentek">A</button></div>
-      <div class="dd-rail jobb"><button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button></div>
+      <div class="dd-rail jobb"><button type="button" data-ddpop="eszkozok" data-ddcel="ddChat" title="Chat All">All</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button></div>
       <div class="dd-panel" id="ddPanel">
         <b id="ddPanelName"></b>
         <button id="ddBtnA" title="Agent hozzáadása">A</button>
         <button id="ddBtnS" title="Saját agent stop / újraindítás">S</button>
         <button id="ddBtnC" title="Humán chat (Üzenetek)">C</button>
+        <button type="button" data-ddpop="eszkozok" data-ddcel="ddChat" title="Chat All: közös beszélgetés">All</button>
         <button id="ddBtnI" title="Beleszólás (információ)">i</button>
         <button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button>
         <button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button>
@@ -837,6 +860,7 @@ async function ddBetolt() {
     sel.value = dd.lancId || "";
     dd.t = dd.lancId ? await api(`/api/dd/lanc/${encodeURIComponent(dd.lancId)}`) : { agentek: lista.agentek, lanc: null, stadiumok: [], lepesek: [], esemenyek: [] };
     dd.tok = await api("/api/dd/tokenek").catch(() => null);
+    ddChatBetolt();
     ddRajzol(); ddTokenRajzol(); $("ddError").textContent = "";
   } catch (e) { $("ddError").textContent = e.message; }
 }
@@ -870,8 +894,15 @@ function ddAgentKartya(el, a, sajat, L, st) {
   el.append(h("span", "nm", DD_SZEREP[a.fo_feladatkor] || a.fo_feladatkor), h("code", null, a.id));
   const s = L && st[L.aktualis_stadium];
   if (s) el.append(h("span", "sublabel", s.ir === a.fo_feladatkor ? "ír ebben a stádiumban" : s.reflektal === a.fo_feladatkor ? "reflektál ebben a stádiumban" : ""));
-  el.append(h("span", "pill " + a.allapot, a.allapot === "all" ? "áll (vár)" : a.allapot));
-  el.append(h("span", "sublabel", a.utolso_jel ? `utolsó jel: ${fmtDate(a.utolso_jel)}` : "még nem jelentkezett"));
+  // allapot: on = 30 mp-en belul jelentkezett a gepen futo figyelo; off = nem fut; stop = leallitva
+  const jelMp = a.utolso_jel ? (Date.now() - Date.parse(a.utolso_jel.replace(" ", "T") + "Z")) / 1000 : Infinity;
+  const st_ = a.allapot === "leallitva" ? "stop" : jelMp <= 30 ? "on" : "off";
+  el.classList.remove("st-on", "st-off", "st-stop"); el.classList.add("st-" + st_);
+  const sor = h("span", "stx"); sor.append(h("span", "lampa " + st_),
+    st_ === "on" ? (a.allapot === "fut" ? "online · dolgozik" : "online · vár feladatra") : st_ === "stop" ? "leállítva" : "offline");
+  el.append(sor);
+  el.append(h("span", "sublabel", a.utolso_jel ? `utolsó jel: ${fmtDate(a.utolso_jel)}`
+    : "még nem jelentkezett: a gépen nem fut a figyelője (az agent-tokennel kérdez le 10 mp-enként)"));
 }
 
 function ddRajzol() {
@@ -977,6 +1008,36 @@ function ddRajzol() {
 }
 
 $("ddBtnC").onclick = () => setTab("chat");
+
+// Chat All: a közös beszélgetés (/api/dd/chat); az agentek a /api/dd/agent/chat-en írnak és olvasnak
+dd.chatUtan = 0;
+async function ddChatBetolt() {
+  try {
+    const r = await api(`/api/dd/chat?utan=${dd.chatUtan}`);
+    if (!r.uzenetek.length) return;
+    const box = $("ddChatList");
+    if (!dd.chatUtan) box.innerHTML = "";
+    const lent = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+    for (const u of r.uzenetek) {
+      const ag = u.ki.startsWith("agent:"), en = u.ki === dd.en;
+      const el = h("div", "dd-cm" + (en ? " en" : "") + (ag ? " ag" : ""));
+      const d = new Date(u.ido.replace(" ", "T") + "Z"), ma = d.toDateString() === new Date().toDateString();
+      el.append(h("small", null, `${ag ? "🤖 " + u.ki.slice(6) : DD_NEV[u.ki] || u.ki} · ${ma ? d.toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" }) : fmtDate(u.ido)}`), u.szoveg);
+      box.append(el);
+      dd.chatUtan = Math.max(dd.chatUtan, u.id);
+    }
+    if (lent || r.uzenetek.some(u => u.ki === dd.en)) box.scrollTop = box.scrollHeight;
+  } catch { /* a chat hibaja ne allitsa meg a mezot */ }
+}
+$("ddChatForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const t = $("ddChatInput").value.trim(); if (!t) return;
+  try {
+    await api("/api/dd/chat", { method: "POST", body: { szoveg: t, lanc_id: dd.lancId } });
+    $("ddChatInput").value = ""; ddChatBetolt();
+  } catch (err) { $("ddError").textContent = err.message; }
+};
+$("ddChatInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ddChatForm").requestSubmit(); } });
 
 // ME / E: a Műhely double.json "metaeszkozok" és "eszkozok" listája (ott szerkesztendő; itt csak megjelenítés).
 // A legtöbb a Gábor gépén lévő Műhelyben él: a webapp megmutatja, mi az és hol van, de nem nyitja meg.

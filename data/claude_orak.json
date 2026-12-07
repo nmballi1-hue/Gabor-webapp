@@ -154,6 +154,14 @@
       "token_kezdet": 23379484,
       "token_veg": 28185318,
       "tokenek": 4805834
+    },
+    {
+      "kezdet": "2026-12-07T20:54:51.222Z",
+      "veg": "2026-12-07T20:57:06.784Z",
+      "megjegyzes": "Agent-statusz lampa, Chat All",
+      "token_kezdet": 29304571,
+      "token_veg": 32822365,
+      "tokenek": 3517794
     }
   ]
 }
