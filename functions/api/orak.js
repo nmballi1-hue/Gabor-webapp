@@ -4,6 +4,8 @@ import { ensureSchema } from "../_db.js";
 import claudeOrak from "../../data/claude_orak.json";
 // Utolag, kezzel rogzitett orak (barki nevere), szinten a repobol
 import keziOrak from "../../data/kezi_orak.json";
+// Claude tokenjei es lepesei (terv / fejlesztes, az elejetol): a token_elszamolas.mjs generalja
+import tokenElsz from "../../data/token_elszamolas.json";
 
 // Heti oravallalas es munkamenet-mero.
 // A het hetfotol vasarnapig tart, budapesti ido szerint; kulcsa a hetfo datuma (YYYY-MM-DD).
@@ -77,10 +79,13 @@ export async function onRequestGet({ request, env }) {
     user: "claude", bot: true, vallalas: null,
     perc: Math.round((keziPerc("claude") + clWeek.reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg || now), 0)) * 10) / 10,
     fut: clOpen ? { id: null, user: "claude", kezdet: clOpen.kezdet, het: clOpen.het } : null,
+    tokenek: (tokenElsz.hetek || {})[het] || null,
   });
 
   const all = [...sess, ...clWeek.map(({ het: _h, ...s }) => s), ...kWeek].sort((a, b) => (a.kezdet < b.kezdet ? 1 : -1));
-  return json({ het, aktualis_het: thisWeek, most: now, users, munkamenetek: all.slice(0, 100) });
+  const token_elszamolas = { frissitve: tokenElsz.frissitve, osszesen: tokenElsz.osszesen,
+    fazisok: (tokenElsz.fazisok || []).map(({ kod, cim, tipus, lepesek, tokenek }) => ({ kod, cim, tipus, lepesek, tokenek })) };
+  return json({ het, aktualis_het: thisWeek, most: now, users, munkamenetek: all.slice(0, 100), token_elszamolas });
 }
 
 export async function onRequestPost({ request, env }) {

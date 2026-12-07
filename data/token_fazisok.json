@@ -1,0 +1,14 @@
+{
+  "_mi": [
+    "Gabor Claude-janak munkaszakaszai ezen a webappon: melyik Claude-munkamenet (azonosito eleje), milyen idoablakban (UTC), terv vagy fejlesztes.",
+    "Ebbol szamol a token_elszamolas.mjs (a gep munkamenet-naplojabol) -> data/token_elszamolas.json -> Orak ful.",
+    "Uj munkamenet a webappon: egy uj sor ide (a veg nelkuli sor a munkamenet vegeig szamol).",
+    "Kimaradt: 469d6f40 (2026-12-04/05, Dio_OS felho) es f3c8c627 2026-12-05 (nem a webapp)."
+  ],
+  "fazisok": [
+    { "kod": "alap", "cim": "Alap webapp: Orak, Claude-ora, Architektura, CLAUDE.md", "tipus": "fejlesztes", "munkamenet": "3d6bb49d", "kezdet": "2026-12-05T00:00:00Z", "veg": null },
+    { "kod": "dd_terv", "cim": "Double-Double terv: double.json, latvanyterv, vezerlesi lanc", "tipus": "terv", "munkamenet": "f3c8c627", "kezdet": "2026-12-06T01:50:00Z", "veg": "2026-12-06T02:47:00Z" },
+    { "kod": "dd_1_2", "cim": "Double-Double 1-2. lepes: dd_gen generator, sema, elesites", "tipus": "fejlesztes", "munkamenet": "f3c8c627", "kezdet": "2026-12-06T02:47:00Z", "veg": null },
+    { "kod": "dd_3_tovabb", "cim": "Double-Double 3-8. lepes, Muhely ful, ME/E panelek, tokenek", "tipus": "fejlesztes", "munkamenet": "ffd3de60", "kezdet": "2026-12-06T00:00:00Z", "veg": null }
+  ]
+}

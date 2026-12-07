@@ -1,0 +1,113 @@
+{
+  "_mi": "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)",
+  "frissitve": "2026-12-07T20:41:44.556Z",
+  "osszesen": {
+    "terv": {
+      "lepesek": 80,
+      "tokenek": 24048278,
+      "kimenet": 113321
+    },
+    "fejlesztes": {
+      "lepesek": 518,
+      "tokenek": 119074675,
+      "kimenet": 370012
+    }
+  },
+  "fazisok": [
+    {
+      "kod": "alap",
+      "cim": "Alap webapp: Orak, Claude-ora, Architektura, CLAUDE.md",
+      "tipus": "fejlesztes",
+      "munkamenet": "3d6bb49d",
+      "kezdet": "2026-12-05T00:00:00Z",
+      "veg": null,
+      "lepesek": 214,
+      "tokenek": 45308052,
+      "kimenet": 130766,
+      "elso": "2026-12-05T00:08:33.864Z",
+      "utolso": "2026-12-05T07:40:49.101Z"
+    },
+    {
+      "kod": "dd_terv",
+      "cim": "Double-Double terv: double.json, latvanyterv, vezerlesi lanc",
+      "tipus": "terv",
+      "munkamenet": "f3c8c627",
+      "kezdet": "2026-12-06T01:50:00Z",
+      "veg": "2026-12-06T02:47:00Z",
+      "lepesek": 80,
+      "tokenek": 24048278,
+      "kimenet": 113321,
+      "elso": "2026-12-06T01:57:07.974Z",
+      "utolso": "2026-12-06T02:46:03.369Z"
+    },
+    {
+      "kod": "dd_1_2",
+      "cim": "Double-Double 1-2. lepes: dd_gen generator, sema, elesites",
+      "tipus": "fejlesztes",
+      "munkamenet": "f3c8c627",
+      "kezdet": "2026-12-06T02:47:00Z",
+      "veg": null,
+      "lepesek": 75,
+      "tokenek": 32682459,
+      "kimenet": 74172,
+      "elso": "2026-12-06T02:47:49.554Z",
+      "utolso": "2026-12-06T06:50:49.765Z"
+    },
+    {
+      "kod": "dd_3_tovabb",
+      "cim": "Double-Double 3-8. lepes, Muhely ful, ME/E panelek, tokenek",
+      "tipus": "fejlesztes",
+      "munkamenet": "ffd3de60",
+      "kezdet": "2026-12-06T00:00:00Z",
+      "veg": null,
+      "lepesek": 229,
+      "tokenek": 41084164,
+      "kimenet": 165074,
+      "elso": "2026-12-06T03:48:28.080Z",
+      "utolso": "2026-12-07T20:41:35.857Z"
+    }
+  ],
+  "hetek": {
+    "2026-11-30": {
+      "terv": {
+        "lepesek": 80,
+        "tokenek": 24048278,
+        "kimenet": 113321
+      },
+      "fejlesztes": {
+        "lepesek": 397,
+        "tokenek": 97688147,
+        "kimenet": 308959
+      }
+    },
+    "2026-12-07": {
+      "terv": {
+        "lepesek": 0,
+        "tokenek": 0,
+        "kimenet": 0
+      },
+      "fejlesztes": {
+        "lepesek": 121,
+        "tokenek": 21386528,
+        "kimenet": 61053
+      }
+    }
+  },
+  "napok": {
+    "2026-12-05": {
+      "lepesek": 214,
+      "tokenek": 45308052,
+      "kimenet": 130766
+    },
+    "2026-12-06": {
+      "lepesek": 263,
+      "tokenek": 76428373,
+      "kimenet": 291514
+    },
+    "2026-12-07": {
+      "lepesek": 121,
+      "tokenek": 21386528,
+      "kimenet": 61053
+    }
+  }
+}

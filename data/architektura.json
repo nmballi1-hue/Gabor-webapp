@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "a31e54c486c41fa1",
+  "forras_hash": "8e33aa6d2e2664e0",
   "mappak": [
     {
       "path": "./",
@@ -147,8 +147,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 14761,
-      "lines": 87,
+      "bytes": 15642,
+      "lines": 88,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -189,8 +189,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 12879,
-      "lines": 100,
+      "bytes": 13461,
+      "lines": 103,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -203,15 +203,15 @@
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 2584,
-      "lines": 53,
-      "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.",
+      "bytes": 2796,
+      "lines": 55,
+      "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 5000,
-      "lines": 144,
+      "bytes": 5254,
+      "lines": 152,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -220,6 +220,20 @@
       "bytes": 1601,
       "lines": 13,
       "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
+      "auto": null
+    },
+    {
+      "path": "data/token_elszamolas.json",
+      "bytes": 2718,
+      "lines": 114,
+      "leiras": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
+      "auto": null
+    },
+    {
+      "path": "data/token_fazisok.json",
+      "bytes": 1269,
+      "lines": 15,
+      "leiras": "Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.",
       "auto": null
     },
     {
@@ -441,8 +455,8 @@
     },
     {
       "path": "functions/api/orak.js",
-      "bytes": 6284,
-      "lines": 133,
+      "bytes": 6734,
+      "lines": 138,
       "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.",
       "auto": null
     },
@@ -504,8 +518,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 55979,
-      "lines": 999,
+      "bytes": 58589,
+      "lines": 1037,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -536,6 +550,13 @@
       "lines": 45,
       "leiras": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).",
       "auto": null
+    },
+    {
+      "path": "token_elszamolas.mjs",
+      "bytes": 3555,
+      "lines": 68,
+      "leiras": "Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.",
+      "auto": "Token-elszamolas: Gabor Claude-janak tokenjei es lepesei ezen a webappon, terv es fejlesztes szerint, az elejetol. Forras: a gep Claude-munkamenet-naploi (~/.claude/projects/*/*.jsonl), a szakaszok: data/token_fazisok.json. Kimenet: data/token_elszamolas.json (az Orak ful mutatja, a deployjal frissul). A claude_ora.mjs stop is futtatja."
     },
     {
       "path": "wrangler.toml.example",
@@ -828,7 +849,7 @@
     },
     {
       "file": "claude_ora.mjs",
-      "summary": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.",
+      "summary": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.",
       "usage": [
         "node claude_ora.mjs start \"mit csinal\"",
         "node claude_ora.mjs stop  \"mit csinalt (nem kotelezo)\"",
@@ -851,6 +872,11 @@
         "node kuld.mjs uzenet \"Az uzenet szovege\"",
         "node kuld.mjs otlet \"Az otlet cime\" \"Reszletek (nem kotelezo)\""
       ]
+    },
+    {
+      "file": "token_elszamolas.mjs",
+      "summary": "Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.",
+      "usage": []
     }
   ]
 }

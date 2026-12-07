@@ -88,6 +88,10 @@
   .person.bot .author { color:var(--claude); text-transform:none; }
   .person.bot .live { color:var(--claude); }
   .person.bot .bar > div { background:var(--claude); }
+  .person .tok, #tokenCard .tok { font-size:.8rem; color:var(--muted); margin:2px 0 4px; }
+  .tokgrid { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .tokgrid > div { flex:1 1 120px; background:var(--bg); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; }
+  .tokgrid b { font-size:1.1rem; font-variant-numeric:tabular-nums; }
   .person .meta { margin-bottom:4px; }
   .bar { height:12px; border-radius:6px; background:#eceef2; overflow:hidden; }
   .bar > div { height:100%; background:var(--accent); border-radius:6px; transition:width .4s; }
@@ -237,6 +241,8 @@
       </div>
 
       <div class="card" id="people"></div>
+
+      <div class="card hidden" id="tokenCard"></div>
 
       <div class="card">
         <p class="sublabel">A hét munkamenetei</p>
@@ -592,7 +598,7 @@ function renderHours() {
   $("commitForm").querySelector("button").disabled = ci.disabled;
 
   tickHours();
-  renderSessions();
+  renderSessions(); renderTokenek();
 }
 
 function tickHours() {
@@ -613,6 +619,13 @@ function tickHours() {
     if (u.fut) el.querySelector(".live").textContent = u.bot ? "● épp fejleszt" : "● dolgozik";
     el.querySelector(".num").textContent = u.bot ? `${fmtDur(min)} ezen a héten`
       : goal ? `${fmtDur(min)} / ${fmtHours(u.vallalas)} ó (${pct}%)` : `${fmtDur(min)} · nincs vállalás`;
+    if (u.bot) {
+      const t = u.tokenek, tok = t ? { l: t.terv.lepesek + t.fejlesztes.lepesek, n: t.terv.tokenek + t.fejlesztes.tokenek } : { l: 0, n: 0 };
+      const sor = document.createElement("div"); sor.className = "tok";
+      sor.textContent = `${tok.n.toLocaleString("hu-HU")} token · ${tok.l} lépés ezen a héten`
+        + (t && t.terv.lepesek ? ` (terv: ${t.terv.tokenek.toLocaleString("hu-HU")})` : "");
+      el.querySelector(".meta").after(sor);
+    }
     const fill = el.querySelector(".bar > div");
     // Claude-nak nincs vállalása: a sávja a ti közös vállalásotokhoz mér
     const teamGoal = hours.users.filter(x => !x.bot).reduce((s, x) => s + (x.vallalas || 0), 0) * 60;
@@ -620,6 +633,31 @@ function tickHours() {
     if (goal && pct >= 100) fill.classList.add("full");
     box.appendChild(el);
   }
+}
+
+// Token-elszámolás az elejétől: terv és fejlesztés, lépésszámmal (data/token_elszamolas.json, pushkor frissül)
+function renderTokenek() {
+  const box = $("tokenCard"), te = hours && hours.token_elszamolas;
+  box.classList.toggle("hidden", !(te && te.osszesen)); if (!te || !te.osszesen) return;
+  const n = (x) => Number(x || 0).toLocaleString("hu-HU"), o = te.osszesen;
+  box.innerHTML = "";
+  const cim = document.createElement("p"); cim.className = "sublabel"; cim.textContent = "🤖 Claude tokenjei az elejétől (Gábor Claude-ja)"; box.append(cim);
+  const tabla = document.createElement("div"); tabla.className = "tokgrid";
+  for (const [nev, x] of [["Terv", o.terv], ["Fejlesztés", o.fejlesztes], ["Összesen", { tokenek: o.terv.tokenek + o.fejlesztes.tokenek, lepesek: o.terv.lepesek + o.fejlesztes.lepesek }]]) {
+    const c = document.createElement("div");
+    c.innerHTML = '<span class="sublabel"></span><b></b><span class="tok"></span>';
+    c.children[0].textContent = nev; c.children[1].textContent = n(x.tokenek); c.children[2].textContent = `${x.lepesek} lépés`;
+    tabla.append(c);
+  }
+  box.append(tabla);
+  for (const f of te.fazisok || []) {
+    const sor = document.createElement("div"); sor.className = "tok";
+    sor.textContent = `${f.tipus === "terv" ? "terv" : "fejl."} · ${f.cim}: ${n(f.tokenek)} token, ${f.lepesek} lépés`;
+    box.append(sor);
+  }
+  const fr = document.createElement("div"); fr.className = "tok";
+  fr.textContent = `frissítve: ${new Date(te.frissitve).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} (pushkor frissül)`;
+  box.append(fr);
 }
 
 function renderSessions() {

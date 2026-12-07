@@ -138,6 +138,14 @@
       "token_kezdet": 12522635,
       "token_veg": 13764757,
       "tokenek": 1242122
+    },
+    {
+      "kezdet": "2026-12-07T20:37:56.841Z",
+      "veg": "2026-12-07T20:41:44.339Z",
+      "megjegyzes": "Token-elszamolas: terv vs fejlesztes, Orak ful",
+      "token_kezdet": 16736683,
+      "token_veg": 21386528,
+      "tokenek": 4649845
     }
   ]
 }
