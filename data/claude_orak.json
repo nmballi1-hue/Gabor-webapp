@@ -235,6 +235,25 @@
         "ido": "2026-12-07T23:03:28.393Z"
       },
       "usage_heti_valtozas": 1
+    },
+    {
+      "kezdet": "2026-12-07T23:05:57.576Z",
+      "veg": "2026-12-07T23:05:57.768Z",
+      "megjegyzes": "Push: Otlet -> Muhely (rebase, architektura frissitese)",
+      "token_kezdet": 17927176,
+      "usage_kezdet": {
+        "ot_ora": 73,
+        "heti": 34,
+        "ido": "2026-12-07T23:05:57.575Z"
+      },
+      "token_veg": 17927176,
+      "tokenek": 0,
+      "usage_veg": {
+        "ot_ora": 73,
+        "heti": 34,
+        "ido": "2026-12-07T23:05:57.766Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }
