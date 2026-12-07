@@ -178,6 +178,25 @@
       "token_kezdet": 43746244,
       "token_veg": 48302425,
       "tokenek": 4556181
+    },
+    {
+      "kezdet": "2026-12-07T21:22:56.381Z",
+      "veg": "2026-12-07T21:24:31.860Z",
+      "megjegyzes": "Usage-arany rogzitese",
+      "token_kezdet": 51914437,
+      "usage_kezdet": {
+        "ot_ora": 38,
+        "heti": 30,
+        "ido": "2026-12-07T21:23:12.096Z"
+      },
+      "token_veg": 54511070,
+      "tokenek": 2596633,
+      "usage_veg": {
+        "ot_ora": 39,
+        "heti": 30,
+        "ido": "2026-12-07T21:24:31.859Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }

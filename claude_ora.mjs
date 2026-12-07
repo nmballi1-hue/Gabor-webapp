@@ -6,6 +6,8 @@
 //   node claude_ora.mjs allapot
 // Tokenek (nem kotelezo): start ... --token <N> es stop ... --token <N>, ahol N a beszelgetes eddigi
 // osszes tokenje (Gabor gepen: python C:/Muhely/muhely.py ugynok munkamenet ma). A kulonbseg a munka tokenje.
+// Usage (nem kotelezo): --usage <5 oras %>/<heti %>, pl. --usage 38/30 - a Claude-app Usage kartyajanak szazaleka
+// (a Pro-elofizetes 5 oras es heti limitje); startkor es stopkor is, igy latszik, mennyit vitt el a kor.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +19,10 @@ const args = process.argv.slice(2);
 const ti = args.indexOf("--token");
 const token = ti >= 0 ? Number(String(args[ti + 1] || "").replace(/\D/g, "")) || null : null;
 if (ti >= 0) args.splice(ti, 2);
+const ui = args.indexOf("--usage");
+const um = ui >= 0 ? /^(\d{1,3})\/(\d{1,3})$/.exec(String(args[ui + 1] || "").trim()) : null;
+const usage = um ? { ot_ora: Number(um[1]), heti: Number(um[2]), ido: new Date().toISOString() } : null;
+if (ui >= 0) args.splice(ui, 2);
 const [cmd, note = ""] = args;
 const now = new Date().toISOString();
 
@@ -27,9 +33,14 @@ function save() {
 function mins(a, b) { return Math.round((new Date(b) - new Date(a)) / 60000); }
 
 if (cmd === "start") {
-  if (open) { console.log(`Mar fut (${open.kezdet} ota): ${open.megjegyzes}`); process.exit(0); }
+  if (open) {
+    if (usage && !open.usage_kezdet) { open.usage_kezdet = usage; save(); console.log("A futo korhoz rogzitve a kezdo usage."); }
+    else console.log(`Mar fut (${open.kezdet} ota): ${open.megjegyzes}`);
+    process.exit(0);
+  }
   const uj = { kezdet: now, veg: null, megjegyzes: note.trim().slice(0, 500) };
   if (token) uj.token_kezdet = token;
+  if (usage) uj.usage_kezdet = usage;
   data.munkamenetek.push(uj);
   save(); console.log("Claude oraja elindult.");
 } else if (cmd === "stop") {
@@ -43,6 +54,11 @@ if (cmd === "start") {
       open.tokenek = token - open.token_kezdet;
       tok = `, ${open.tokenek.toLocaleString("hu-HU")} token`;
     }
+  }
+  if (usage) {
+    open.usage_veg = usage;
+    if (open.usage_kezdet) open.usage_heti_valtozas = usage.heti - open.usage_kezdet.heti;
+    tok += `, usage: 5 oras ${usage.ot_ora}%, heti ${usage.heti}%` + (open.usage_kezdet ? ` (heti +${usage.heti - open.usage_kezdet.heti} pont)` : "");
   }
   save(); console.log(`Claude oraja leallt: ${mins(open.kezdet, now)} perc${tok}.`);
   // a token-elszamolas (terv / fejlesztes, az elejetol) frissitese a munkamenet-naplokbol

@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "03674988b488d714",
+  "forras_hash": "f6a881f6302f7b73",
   "mappak": [
     {
       "path": "./",
@@ -147,8 +147,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 18306,
-      "lines": 92,
+      "bytes": 18873,
+      "lines": 93,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -203,15 +203,15 @@
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 2796,
-      "lines": 55,
+      "bytes": 3774,
+      "lines": 71,
       "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 6234,
-      "lines": 184,
+      "bytes": 6726,
+      "lines": 203,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -413,8 +413,8 @@
     },
     {
       "path": "functions/api/dd/tokenek.js",
-      "bytes": 1378,
-      "lines": 27,
+      "bytes": 1782,
+      "lines": 33,
       "leiras": "GET: Gábor Claude-jának tokenjei a Claude-órából (ma, a héten, utolsó kör); a Műhely az agent-kártyák alatt mutatja.",
       "auto": null
     },
@@ -476,8 +476,8 @@
     },
     {
       "path": "functions/api/orak.js",
-      "bytes": 6734,
-      "lines": 138,
+      "bytes": 7354,
+      "lines": 148,
       "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.",
       "auto": null
     },
@@ -539,8 +539,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 74491,
-      "lines": 1231,
+      "bytes": 75012,
+      "lines": 1239,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },

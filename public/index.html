@@ -726,6 +726,12 @@ function tickHours() {
       sor.textContent = `${tok.n.toLocaleString("hu-HU")} token · ${tok.l} lépés ezen a héten`
         + (t && t.terv.lepesek ? ` (terv: ${t.terv.tokenek.toLocaleString("hu-HU")})` : "");
       el.querySelector(".meta").after(sor);
+      if (u.usage) {
+        const us = document.createElement("div"); us.className = "tok";
+        us.textContent = `Pro limit: 5 órás ${u.usage.ot_ora}% · heti ${u.usage.heti}%`
+          + (u.usage.heti_valtozas ? ` (a héten mért körökben +${u.usage.heti_valtozas} pont)` : "");
+        sor.after(us);
+      }
     }
     const fill = el.querySelector(".bar > div");
     // Claude-nak nincs vállalása: a sávja a ti közös vállalásotokhoz mér
@@ -939,6 +945,8 @@ function ddTokenRajzol() {
   el.append(h("span", "dd-cap", "Tokenek · Gábor Claude-ja"),
     h("div", null, `ma: ${n(t.ma)}`), h("div", null, `a héten: ${n(t.het)}`));
   if (t.utolso) el.append(h("span", "sublabel", `utolsó kör: ${n(t.utolso.tokenek)} – ${t.utolso.megjegyzes}`));
+  if (t.usage) el.append(h("div", null, `Pro limit: 5 órás ${t.usage.ot_ora}% · heti ${t.usage.heti}%`),
+    h("span", "sublabel", `ma a mért körökben: heti +${t.usage.ma_heti} pont`));
   el.append(h("span", "sublabel", t.frissitve ? `frissítve: ${new Date(t.frissitve).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} (pushkor frissül)` : "még nincs mért kör"));
 }
 

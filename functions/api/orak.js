@@ -29,6 +29,15 @@ function validWeek(s) {
   return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && mondayOf(s) === s ? s : null;
 }
 
+// A Claude-app Usage-szazaleka (Pro: 5 oras es heti limit) a Claude-orabol: a legutobbi meres es a het heti valtozasa
+function usageOsszeg(korok) {
+  const mert = korok.filter((s) => s.usage_veg || s.usage_kezdet);
+  if (!mert.length) return null;
+  const u = mert[mert.length - 1], utolso = u.usage_veg || u.usage_kezdet;
+  return { ot_ora: utolso.ot_ora, heti: utolso.heti, ido: utolso.ido,
+    heti_valtozas: korok.reduce((s, k) => s + (Number(k.usage_heti_valtozas) || 0), 0) };
+}
+
 function minutesBetween(a, b) {
   return Math.max(0, (new Date(b) - new Date(a)) / 60000);
 }
@@ -80,6 +89,7 @@ export async function onRequestGet({ request, env }) {
     perc: Math.round((keziPerc("claude") + clWeek.reduce((sum, s) => sum + minutesBetween(s.kezdet, s.veg || now), 0)) * 10) / 10,
     fut: clOpen ? { id: null, user: "claude", kezdet: clOpen.kezdet, het: clOpen.het } : null,
     tokenek: (tokenElsz.hetek || {})[het] || null,
+    usage: usageOsszeg((claudeOrak.munkamenetek || []).filter((s) => mondayOf(budapestDate(new Date(s.kezdet))) === het)),
   });
 
   const all = [...sess, ...clWeek.map(({ het: _h, ...s }) => s), ...kWeek].sort((a, b) => (a.kezdet < b.kezdet ? 1 : -1));

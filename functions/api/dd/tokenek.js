@@ -21,6 +21,12 @@ export async function onRequestGet({ request, env }) {
     ma: osszeg(merve.filter((m) => nap(m.kezdet) === ma)),
     het: osszeg(merve.filter((m) => hetfo(nap(m.kezdet)) === het)),
     utolso: utolso && { tokenek: Number(utolso.tokenek), megjegyzes: utolso.megjegyzes || "", veg: utolso.veg },
+    usage: (() => {
+      const m = (claudeOrak.munkamenetek || []).filter((x) => x.usage_veg || x.usage_kezdet).pop();
+      const u = m && (m.usage_veg || m.usage_kezdet);
+      return u ? { ot_ora: u.ot_ora, heti: u.heti, ido: u.ido,
+        ma_heti: (claudeOrak.munkamenetek || []).filter((x) => nap(x.kezdet) === ma).reduce((s, x) => s + (Number(x.usage_heti_valtozas) || 0), 0) } : null;
+    })(),
     frissitve: (claudeOrak.munkamenetek || []).reduce((a, m) => (m.veg && m.veg > a ? m.veg : a), ""),
   });
 }
