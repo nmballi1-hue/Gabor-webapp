@@ -170,6 +170,14 @@
       "token_kezdet": 36485589,
       "token_veg": 41372876,
       "tokenek": 4887287
+    },
+    {
+      "kezdet": "2026-12-07T21:17:12.489Z",
+      "veg": "2026-12-07T21:18:53.179Z",
+      "megjegyzes": "Modul-gombok ikonnal, vekony alap-panel",
+      "token_kezdet": 43746244,
+      "token_veg": 48302425,
+      "tokenek": 4556181
     }
   ]
 }

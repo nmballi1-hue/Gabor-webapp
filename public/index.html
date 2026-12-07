@@ -205,8 +205,33 @@
   /* fejlec: bal felul a modul-ikonok, jobb felul a fomenu (egyelore: Frissites) */
   .fejbal { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .modikonok { display:flex; gap:6px; }
-  .modikonok button { width:38px; height:38px; padding:0; border-radius:10px; font-size:.8rem; font-weight:700; color:#fff; background:var(--modc); border:0; }
-  .modikonok button:hover { filter:brightness(1.1); }
+  :root { --gomb-szurke:#e6e7ea; --arany-keret:#b08d57; }
+  html:not([data-skin="snow"]) { --gomb-szurke:#2b2f35; }
+  .modikonok button { width:40px; height:40px; padding:0; border-radius:11px; display:grid; place-items:center; color:var(--muted);
+    background:var(--gomb-szurke); border:1.5px solid var(--arany-keret); transition:border-color .15s, color .15s, box-shadow .15s; }
+  .modikonok button:hover, .modikonok button.aktiv { border-color:var(--modc); color:var(--modc); }
+  .modikonok button.aktiv { box-shadow:0 0 0 3px color-mix(in srgb, var(--modc) 25%, transparent); }
+  .modikonok svg, .dd-mini svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .modikonok svg .f, .dd-mini svg .f { fill:currentColor; stroke:none; }
+  /* vekony alap-panel a Muhely bal szelen: agentek (nev, online), eszkozok, metaeszkozok - kattintasra a felugro modul */
+  .dd-mini { flex:0 0 190px; display:flex; flex-direction:column; gap:10px; }
+  .dd-mini-m { background:var(--card); border:1px solid var(--frame); border-left:3px solid var(--modc); border-radius:10px; padding:8px 10px; cursor:pointer; text-align:left; color:var(--ink); font:inherit; width:100%; }
+  .dd-mini-m:hover { border-color:var(--modc); }
+  .dd-mini-h { display:flex; align-items:center; gap:6px; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--modc); }
+  .dd-mini-h svg { width:16px; height:16px; }
+  .dd-mini-h .ossz { margin-left:auto; color:var(--muted); font-weight:600; letter-spacing:0; text-transform:none; }
+  .dd-mini-l { display:flex; flex-direction:column; gap:3px; margin-top:6px; font-size:.82rem; }
+  .dd-mini-l span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dd-mini-l .halk { color:var(--muted); }
+  .dd-mini-ag { display:flex; flex-direction:column; gap:0; padding:3px 0; border-top:1px solid var(--line); }
+  .dd-mini-ag:first-child { border-top:0; }
+  .dd-mini-ag small { color:var(--muted); font-size:.72rem; }
+  @media (max-width: 640px) {
+    .dd-mini { flex:1 1 100%; flex-direction:row; gap:6px; order:-2; }
+    .dd-mini-m { flex:1 1 0; min-width:0; padding:6px 8px; }
+    .dd-mini-l { display:none; }
+    .dd-mini-h { font-size:.66rem; }
+  }
   #frissit { white-space:nowrap; }
   @media (max-width: 480px) { .flabel, #who { display:none; } #frissit, #logout { padding:6px 10px; } .modikonok button { width:34px; height:34px; } h1.brand { font-size:1.25rem; } }
   @media (max-width: 640px) {
@@ -235,9 +260,9 @@
       <div class="fejbal">
         <h1 class="brand"><img src="/logo.svg" alt="">Ötletek</h1>
         <div class="modikonok" title="Modulok">
-          <button type="button" class="mod-a" data-ddpop="agentek" title="Agentek">A</button>
-          <button type="button" class="mod-e" data-ddpop="e" title="Eszközök">E</button>
-          <button type="button" class="mod-me" data-ddpop="me" title="Metaeszközök">ME</button>
+          <button type="button" class="mod-a" data-ddpop="agentek" title="Agentek"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1.2" class="f"/><circle cx="14.5" cy="13" r="1.2" class="f"/><path d="M9.5 16.5h5"/><path d="M3 12.5v2.5M21 12.5v2.5"/></svg></button>
+          <button type="button" class="mod-e" data-ddpop="e" title="Eszközök"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></button>
+          <button type="button" class="mod-me" data-ddpop="me" title="Metaeszközök"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></button>
         </div>
       </div>
       <div><button type="button" class="ghost" id="frissit" title="A legújabb verzió betöltése, újraindítás nélkül">⟳<span class="flabel"> Frissítés</span></button> <select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
@@ -327,6 +352,11 @@
         <select id="ddLancSel" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px"></select>
       </div>
       <div class="dd-grid">
+        <nav class="dd-mini" id="ddMini" aria-label="Modulok">
+          <button type="button" class="dd-mini-m mod-a" data-ddpop="agentek"><div class="dd-mini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1.2" class="f"/><circle cx="14.5" cy="13" r="1.2" class="f"/><path d="M9.5 16.5h5"/><path d="M3 12.5v2.5M21 12.5v2.5"/></svg> Agentek <span class="ossz" id="ddMiniAOssz"></span></div><div class="dd-mini-l" id="ddMiniA"></div></button>
+          <button type="button" class="dd-mini-m mod-e" data-ddpop="e"><div class="dd-mini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg> Eszközök <span class="ossz" id="ddMiniEOssz"></span></div><div class="dd-mini-l" id="ddMiniE"></div></button>
+          <button type="button" class="dd-mini-m mod-me" data-ddpop="me"><div class="dd-mini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg> Meta <span class="ossz" id="ddMiniMEOssz"></span></div><div class="dd-mini-l" id="ddMiniME"></div></button>
+        </nav>
         <aside class="dd-side dd-modal mod-a" id="ddSide">
           <span class="dd-cap modcim">A · Agentek</span>
           <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
@@ -912,6 +942,29 @@ function ddTokenRajzol() {
   el.append(h("span", "sublabel", t.frissitve ? `frissítve: ${new Date(t.frissitve).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} (pushkor frissül)` : "még nincs mért kör"));
 }
 
+function ddAgentSt(a) {
+  const jelMp = a.utolso_jel ? (Date.now() - Date.parse(a.utolso_jel.replace(" ", "T") + "Z")) / 1000 : Infinity;
+  return a.allapot === "leallitva" ? "stop" : jelMp <= 30 ? "on" : "off";
+}
+
+// A vekony alap-panel: minden agent (lampa, szerep, id, gazda) es az eszkoz-listak rovid alakja
+function ddMiniRajzol() {
+  const ag = (dd.t && dd.t.agentek) || [], box = $("ddMiniA"); box.innerHTML = "";
+  if (!ag.length) box.append(h("span", "halk", "még nincs agent (A gomb)"));
+  for (const a of ag) {
+    const st_ = ddAgentSt(a), sor = h("span", "dd-mini-ag"), fej = h("span");
+    fej.append(h("span", "lampa " + st_), DD_SZEREP[a.fo_feladatkor] || a.fo_feladatkor);
+    sor.append(fej, h("small", null, `${a.id} · ${st_ === "on" ? "online" : st_ === "stop" ? "leállítva" : "offline"}`));
+    box.append(sor);
+  }
+  $("ddMiniAOssz").textContent = ag.length ? `${ag.filter(a => ddAgentSt(a) === "on").length}/${ag.length} online` : "0";
+}
+function ddMiniEszk(id, lista) {
+  const box = $(id); box.innerHTML = "";
+  for (const [nev, , hol] of lista) box.append(h("span", hol ? null : "halk", (hol ? "• " : "◦ ") + nev));
+  $(id + "Ossz").textContent = `${lista.filter(x => x[2]).length}/${lista.length}`;
+}
+
 function ddAgentKartya(el, a, sajat, L, st) {
   el.innerHTML = "";
   const gazda = sajat ? dd.en : (dd.en === "dani" ? "gabor" : "dani");
@@ -921,8 +974,7 @@ function ddAgentKartya(el, a, sajat, L, st) {
   const s = L && st[L.aktualis_stadium];
   if (s) el.append(h("span", "sublabel", s.ir === a.fo_feladatkor ? "ír ebben a stádiumban" : s.reflektal === a.fo_feladatkor ? "reflektál ebben a stádiumban" : ""));
   // allapot: on = 30 mp-en belul jelentkezett a gepen futo figyelo; off = nem fut; stop = leallitva
-  const jelMp = a.utolso_jel ? (Date.now() - Date.parse(a.utolso_jel.replace(" ", "T") + "Z")) / 1000 : Infinity;
-  const st_ = a.allapot === "leallitva" ? "stop" : jelMp <= 30 ? "on" : "off";
+  const st_ = ddAgentSt(a);
   el.classList.remove("st-on", "st-off", "st-stop"); el.classList.add("st-" + st_);
   const sor = h("span", "stx"); sor.append(h("span", "lampa " + st_),
     st_ === "on" ? (a.allapot === "fut" ? "online · dolgozik" : "online · vár feladatra") : st_ === "stop" ? "leállítva" : "offline");
@@ -940,6 +992,7 @@ function ddRajzol() {
   const myA = resztvevo(en), otherA = resztvevo(masik);
   ddAgentKartya($("ddOtherAgent"), otherA, false, L, st);
   ddAgentKartya($("ddMyAgent"), myA, true, L, st);
+  ddMiniRajzol();
   $("ddBtnS").textContent = myA && myA.allapot === "leallitva" ? "S ▶" : "S";
 
   const utolsoMasik = t.esemenyek.find(e => e.ki === masik);
@@ -1097,6 +1150,7 @@ function ddEszkLista(el, lista) {
   }
 }
 ddEszkLista($("ddMEList"), DD_ME); ddEszkLista($("ddEList"), DD_E);
+ddMiniEszk("ddMiniE", DD_E); ddMiniEszk("ddMiniME", DD_ME); ddMiniRajzol();
 
 // Modulok (Metriarch-logika): az Agentek, az Eszközök és a Metaeszközök felugró ablakban nyílnak (a bal felső ikonokból
 // és a vezérlőpultról). A Chat All asztalon a csomópont mező jobb oldalán áll, mobilon szintén felugrik.
@@ -1104,6 +1158,7 @@ const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools" 
 function ddPanelNyit(mit) {
   document.querySelectorAll(".dd-modal.nyitva, #ddTools.nyitva").forEach(x => x.classList.remove("nyitva"));
   document.body.classList.remove("dd-pop");
+  document.querySelectorAll(".modikonok .aktiv").forEach(b => b.classList.remove("aktiv"));
   if (!mit || !DD_POP[mit]) return;
   if (tab !== "dd") setTab("dd");
   const el = $(DD_POP[mit]);
@@ -1113,6 +1168,7 @@ function ddPanelNyit(mit) {
     return;
   }
   el.classList.add("nyitva"); document.body.classList.add("dd-pop"); el.scrollTop = 0;
+  document.querySelectorAll(`.modikonok [data-ddpop="${mit}"]`).forEach(b => b.classList.add("aktiv"));
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddPanelNyit(""); });
 document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop)));
