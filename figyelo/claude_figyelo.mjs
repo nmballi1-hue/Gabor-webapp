@@ -35,7 +35,8 @@ const CHAT_MAX = 2000;
 if (!TOKEN) { console.error("Hiányzik a DD_AGENT_TOKEN (a Műhelyben az A gomb adja). Lásd: figyelo/README.md"); process.exit(1); }
 
 const naplo = (...x) => console.log(new Date().toLocaleTimeString("hu-HU"), ...x);
-const all = existsSync(ALLAPOT) ? JSON.parse(readFileSync(ALLAPOT, "utf8")) : {};
+// (a BOM-ot levagjuk: ha PowerShell irta at a fajlt, az elejere tesz egyet)
+const all = existsSync(ALLAPOT) ? JSON.parse(readFileSync(ALLAPOT, "utf8").replace(/^﻿/, "")) : {};
 const ment = () => writeFileSync(ALLAPOT, JSON.stringify(all, null, 2));
 
 // ---- a webapp agent-API-ja
