@@ -125,6 +125,11 @@
       "kezdet": "2026-12-07T20:02:21.874Z",
       "veg": "2026-12-07T20:03:15.406Z",
       "megjegyzes": "Muhely ful lathato, elesites"
+    },
+    {
+      "kezdet": "2026-12-07T20:11:04.037Z",
+      "veg": null,
+      "megjegyzes": "DD panelek es agent-hozzaadas atnezese"
     }
   ]
 }

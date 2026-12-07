@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "84e0e10aaf17a2d2",
+  "forras_hash": "c6525bd93500579d",
   "mappak": [
     {
       "path": "./",
@@ -147,8 +147,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 13680,
-      "lines": 85,
+      "bytes": 14322,
+      "lines": 86,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -210,8 +210,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 4725,
-      "lines": 131,
+      "bytes": 4732,
+      "lines": 136,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -497,8 +497,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 49518,
-      "lines": 908,
+      "bytes": 55005,
+      "lines": 985,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },

@@ -137,6 +137,26 @@
   .dd-token { font-family:ui-monospace, Consolas, monospace; font-size:.8rem; word-break:break-all; background:#fffbe6; border:1px solid #f0d58a; border-radius:8px; padding:8px; }
   .dd-form input, .dd-form textarea { margin-bottom:6px; }
   #ddLancSel { flex:1 1 220px; min-width:0; max-width:100%; }
+  .dd-tools { flex:1 1 220px; max-width:270px; display:flex; flex-direction:column; gap:12px; }
+  .dd-tool { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); font-size:.86rem; }
+  .dd-tool:first-of-type { border-top:0; }
+  .dd-tool b { flex:none; font-weight:600; }
+  .dd-tool .hol { flex:1 1 100%; font-family:ui-monospace, Consolas, monospace; font-size:.72rem; word-break:break-all; }
+  .dd-tool span { color:var(--muted); }
+  .dd-tool .pill { margin-left:auto; }
+  .dd-flash { animation: ddFlash 1.2s ease-out; }
+  @keyframes ddFlash { from { box-shadow:0 0 0 3px var(--accent); } to { box-shadow:0 0 0 0 transparent; } }
+  .dd-rail, .dd-pop-x, .dd-shade { display:none; }
+  @media (max-width: 640px) {
+    .dd-rail { display:flex; flex-direction:column; gap:6px; position:fixed; top:40%; z-index:30; }
+    .dd-rail.bal { left:0; } .dd-rail.jobb { right:0; }
+    .dd-rail button { width:34px; min-height:44px; padding:0; font-size:.78rem; font-weight:600; border-radius:0 8px 8px 0; background:#17191f; color:#fff; border:0; }
+    .dd-rail.jobb button { border-radius:8px 0 0 8px; }
+    .dd-side, .dd-tools { display:none; }
+    body.dd-pop-agentek .dd-side, body.dd-pop-eszkozok .dd-tools { display:flex; position:fixed; z-index:41; left:4vw; right:4vw; top:12vh; max-width:none; max-height:70vh; overflow:auto; background:var(--bg); border-radius:12px; padding:12px; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+    body.dd-pop-agentek .dd-shade, body.dd-pop-eszkozok .dd-shade { display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:40; }
+    body.dd-pop-agentek .dd-side .dd-pop-x, body.dd-pop-eszkozok .dd-tools .dd-pop-x { display:block; align-self:flex-end; }
+  }
   @media (max-width: 640px) { .dd-side { max-width:none; } .dd-main { order:-1; } .dd-panel .vesz { margin-left:0; flex:1 1 100%; } .dd-panel b { display:none; } .dd-panel button:not(.vesz) { flex:1; } }
 </style>
 </head>
@@ -242,6 +262,7 @@
       </div>
       <div class="dd-grid">
         <aside class="dd-side">
+          <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
           <div class="card dd-agent" id="ddOtherAgent"></div>
           <div class="card dd-agent mine" id="ddMyAgent"></div>
           <div class="card hidden" id="ddTokenBox"></div>
@@ -278,13 +299,23 @@
             </form>
           </details>
         </div>
+        <aside class="dd-tools" id="ddTools">
+          <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+          <div class="card" id="ddME"><span class="dd-cap">ME · Metaeszközök</span><div id="ddMEList"></div></div>
+          <div class="card" id="ddE"><span class="dd-cap">E · Eszközök</span><div id="ddEList"></div></div>
+        </aside>
       </div>
+      <div class="dd-shade" data-ddpop=""></div>
+      <div class="dd-rail bal"><button type="button" data-ddpop="agentek" title="Agentek">A</button></div>
+      <div class="dd-rail jobb"><button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button></div>
       <div class="dd-panel" id="ddPanel">
         <b id="ddPanelName"></b>
         <button id="ddBtnA" title="Agent hozzáadása">A</button>
         <button id="ddBtnS" title="Saját agent stop / újraindítás">S</button>
         <button id="ddBtnC" title="Humán chat (Üzenetek)">C</button>
         <button id="ddBtnI" title="Beleszólás (információ)">i</button>
+        <button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button>
+        <button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button>
         <button id="ddBtnVesz" class="vesz">Vészleállító · minden leáll</button>
       </div>
     </div>
@@ -441,6 +472,7 @@ function setTab(t) {
   $("tabDd").classList.toggle("on", t === "dd");
   $("ddView").classList.toggle("hidden", t !== "dd");
   document.body.classList.toggle("wide", t === "dd");
+  if (t !== "dd") document.body.classList.remove("dd-pop-agentek", "dd-pop-eszkozok");
   if (t === "arch") loadArch();
   ddFul(t === "dd");
   if (t === "chat") { unread = 0; showUnread(); scrollDown(); $("msgInput").focus(); }
@@ -871,6 +903,51 @@ function ddRajzol() {
 }
 
 $("ddBtnC").onclick = () => setTab("chat");
+
+// ME / E: a Műhely double.json "metaeszkozok" és "eszkozok" listája (ott szerkesztendő; itt csak megjelenítés).
+// A legtöbb a Gábor gépén lévő Műhelyben él: a webapp megmutatja, mi az és hol van, de nem nyitja meg.
+const DD_ME = [
+  ["Napló", "futásnapló és fejlesztési napló", "domain/futasnaplo.json, domain/fejlesztesi_naplo.json"],
+  ["Metrika", "mérőszámok (környezetenként)", "domain/metrikak.json"],
+  ["Ontológia", "fogalmak és kapcsolatuk (környezetenként)", "muhely.py ontologia → docs/ONTOLOGIA.md"],
+  ["Architektúra", "modulok, RGT, szerepmátrix", "domain/modulok.json, domain/rgt_*.json"],
+  ["Mintázatok", "visszatérő megoldások", "domain/mintazatok.json"],
+  ["Tudástár", "tudástárak listája", "domain/tudastarak.json"],
+  ["Archívum", "még nincs deklarálva", null],
+];
+const DD_E = [
+  ["GitHub", "a közös repó", null],
+  ["Fotó", "csatolt fotók", "adat/os_futtatas/foto"],
+  ["Adatbázis", "a Metriarch SQL-adatbázisa", "adat/metriarch_sql.db"],
+  ["Műhely", "parancsok, ügynök", "muhely.py, domain/cli.json"],
+  ["Web search", "még nincs deklarálva", null],
+  ["Output", "kiadványok", "domain/kiadvanyok.json"],
+  ["ReadMe AI", "az agentek közös leírása", "→ readme_ai"],
+  ["ReadMe humán", "az Olvassel leírások", null],
+  ["Terv", "fejlesztési tervek", "domain/fejlesztesi_terv_*.json"],
+];
+function ddEszkLista(el, lista) {
+  el.innerHTML = "";
+  for (const [nev, mi, hol] of lista) {
+    const sor = h("div", "dd-tool");
+    sor.append(h("b", null, nev), h("span", null, mi));
+    if (!hol) sor.append(h("span", "pill", "nyitott")); else sor.append(h("span", "hol", hol));
+    el.append(sor);
+  }
+}
+ddEszkLista($("ddMEList"), DD_ME); ddEszkLista($("ddEList"), DD_E);
+
+// Mobilon az oldalpanelek felugró ablakok (vékony sáv → kinyitva); asztalin a gomb odagörget és felvillantja a modult.
+function ddPanelNyit(mit, cel) {
+  document.body.classList.remove("dd-pop-agentek", "dd-pop-eszkozok");
+  if (!mit) return;
+  const mobil = matchMedia("(max-width: 640px)").matches;
+  if (mobil) document.body.classList.add("dd-pop-" + mit);
+  const el = $(cel || (mit === "agentek" ? "ddMyAgent" : "ddME"));
+  el.scrollIntoView({ behavior: "smooth", block: mobil ? "start" : "center" });
+  el.classList.remove("dd-flash"); void el.offsetWidth; el.classList.add("dd-flash");
+}
+document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop, b.dataset.ddcel)));
 $("ddBtnA").onclick = async () => {
   const fk = prompt("Az új agent fő feladatköre: orchestrator vagy builder?", "builder");
   if (!fk) return;
