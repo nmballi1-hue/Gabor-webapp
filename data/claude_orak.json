@@ -197,6 +197,17 @@
         "ido": "2026-12-07T21:24:31.859Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-07T21:40:53.779Z",
+      "veg": null,
+      "megjegyzes": "Mentes es verzio (1. lepes)",
+      "token_kezdet": 63784061,
+      "usage_kezdet": {
+        "ot_ora": 44,
+        "heti": 30,
+        "ido": "2026-12-07T21:40:53.776Z"
+      }
     }
   ]
 }

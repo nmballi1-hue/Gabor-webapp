@@ -48,7 +48,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
   - `data/token_elszamolas.json` (114 sor) – Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.
   - `data/token_fazisok.json` (15 sor) – Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.
-  - `data/verzio.json` (5 sor) – Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.
+  - `data/verzio.json` (13 sor) – Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.
   - `dd/helyi.wrangler.json` (7 sor) – Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.
   - `dd/minta_lanc.sql` (30 sor) – GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.

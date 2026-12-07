@@ -1,6 +1,6 @@
 # Intuition – térkép
 
-> Verzió **v0.0.0** · 2026-12-07 · commit `ab314f3`  
+> Verzió **v1.0.0** · 2026-12-07  
 > Generált fájl (`node mentes.mjs`), kézzel ne szerkeszd. Ez a csomag belépési pontja: embernek és AI-nak is innen indulj.
 
 ## Mi ez
@@ -93,6 +93,7 @@ Egy **lánc** három stádiumon megy át: tervezes → beallitas → fejlesztes.
 | `/api/me` | GET | `functions/api/me.js` |
 | `/api/messages` | GET, POST | `functions/api/messages/index.js` |
 | `/api/orak` | GET, POST | `functions/api/orak.js` |
+| `/api/verzio` | GET | `functions/api/verzio.js` |
 
 ## Adattáblák (D1)
 
@@ -113,11 +114,13 @@ A repó gyökere: beállítások, séma, agent-eszközök.
 - `.gitignore` – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).
 - `CLAUDE.md` – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
 - `README.md` – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
+- `TERKEP.md` – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
 - `architektura.dekl.json` – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
 - `architektura.mjs` – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
 - `claude_ora.mjs` – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
 - `dd_gen.mjs` – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
 - `kuld.mjs` – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
+- `mentes.mjs` – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).
 - `package.json` – npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.
 - `schema.sql` – Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).
 - `token_elszamolas.mjs` – Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.
@@ -156,6 +159,7 @@ A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektú
 - `data/kezi_orak.json` – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
 - `data/token_elszamolas.json` – Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.
 - `data/token_fazisok.json` – Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.
+- `data/verzio.json` – Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.
 
 ### `dd/`
 
@@ -189,6 +193,7 @@ Az /api/... végpontok, fájlonként egy útvonal.
 - `functions/api/logout.js` – POST: a süti törlése.
 - `functions/api/me.js` – GET: ki van belépve (vagy null).
 - `functions/api/orak.js` – Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.
+- `functions/api/verzio.js` – GET: az app verziója és az utolsó 10 mentés (data/verzio.json).
 
 ### `functions/api/dd/`
 
@@ -282,6 +287,8 @@ A telepített app ikonjai (az új logóból).
   `node dd_gen.mjs export [forras]` · `node dd_gen.mjs` · `node dd_gen.mjs proba`
 - **`kuld.mjs`** – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.  
   `node kuld.mjs uzenet "Az uzenet szovege"` · `node kuld.mjs otlet "Az otlet cime" "Reszletek (nem kotelezo)"`
+- **`mentes.mjs`** – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).  
+  `node mentes.mjs [patch|minor|major] "mit tartalmaz"   - uj verzio: terkep, commit, cimke, zip az output/ mappaba` · `node mentes.mjs terkep                                 - csak a TERKEP.md ujrageneralasa (nincs commit)`
 - **`token_elszamolas.mjs`** – Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.  
   
 - **`mentes.mjs`** – verzió, TERKEP.md, git-cimke és teljes zip (`node mentes.mjs patch "mit"`).
@@ -294,3 +301,4 @@ A telepített app ikonjai (az új logóból).
 
 ## Verziók
 
+- **v1.0.0** · 2026-12-07 – Intuition 1.0: Muhely (Double-Double), Chat All, skinek, token- es usage-meres, mentes

@@ -245,8 +245,8 @@
     },
     {
       "path": "data/verzio.json",
-      "bytes": 42,
-      "lines": 5,
+      "bytes": 295,
+      "lines": 13,
       "leiras": "Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.",
       "auto": null
     },

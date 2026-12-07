@@ -1,4 +1,12 @@
 {
-  "verzio": "0.0.0",
-  "mentesek": []
+  "verzio": "1.0.0",
+  "mentesek": [
+    {
+      "verzio": "1.0.0",
+      "datum": "2026-12-07T21:43:01.137Z",
+      "megjegyzes": "Intuition 1.0: Muhely (Double-Double), Chat All, skinek, token- es usage-meres, mentes",
+      "commit": null
+    }
+  ],
+  "datum": "2026-12-07T21:43:01.137Z"
 }
