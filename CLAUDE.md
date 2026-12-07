@@ -92,3 +92,4 @@ Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az ap
 - **Forecast es predikcio: AI koltsegek, Munkamenet konnyitesek** (daniel, 2026-12-07): [ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md](ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md)
 - **Forecast es predikcio: emberi problemakra megoldasok** (daniel, 2026-12-07): [ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md](ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md)
 - **Otletek automatikus atmozgatasa feladatta** (daniel, 2026-12-07): [ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md](ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md)
+- **Kepszerkeszto integralasa lokalis futtatassal** (daniel, 2026-12-07): [ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md](ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md)
