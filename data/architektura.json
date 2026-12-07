@@ -1,5 +1,5 @@
 {
-  "cim": "Ötletek – Dani & Gábor közös webappja",
+  "cim": "Intuition – Dani & Gábor közös webappja",
   "bevezeto": "Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.",
   "elvek": [
     "Egy HTML-fájl a teljes felület (public/index.html): build-lépés nincs, a fájl úgy megy ki, ahogy van.",
@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "5aff93903c1a71f0",
+  "forras_hash": "67f480a8f46b541a",
   "mappak": [
     {
       "path": "./",
@@ -140,15 +140,15 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 67,
-      "lines": 7,
+      "bytes": 76,
+      "lines": 8,
       "leiras": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).",
       "auto": null
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 19550,
-      "lines": 94,
+      "bytes": 20398,
+      "lines": 95,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -157,6 +157,13 @@
       "bytes": 4669,
       "lines": 80,
       "leiras": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
+      "auto": null
+    },
+    {
+      "path": "TERKEP.md",
+      "bytes": 20851,
+      "lines": 297,
+      "leiras": "Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.",
       "auto": null
     },
     {
@@ -189,8 +196,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 14078,
-      "lines": 107,
+      "bytes": 14701,
+      "lines": 111,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -210,8 +217,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 6726,
-      "lines": 203,
+      "bytes": 7001,
+      "lines": 214,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -234,6 +241,13 @@
       "bytes": 1269,
       "lines": 15,
       "leiras": "Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.",
+      "auto": null
+    },
+    {
+      "path": "data/verzio.json",
+      "bytes": 42,
+      "lines": 5,
+      "leiras": "Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.",
       "auto": null
     },
     {
@@ -482,6 +496,13 @@
       "auto": null
     },
     {
+      "path": "functions/api/verzio.js",
+      "bytes": 460,
+      "lines": 9,
+      "leiras": "GET: az app verziója és az utolsó 10 mentés (data/verzio.json).",
+      "auto": "Az app verzioja es a mentesek listaja (data/verzio.json; a mentes.mjs irja, a deployjal frissul)."
+    },
+    {
       "path": "ideas/0006-muhely.md",
       "bytes": 105,
       "lines": 8,
@@ -494,6 +515,13 @@
       "lines": 44,
       "leiras": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
       "auto": "Uzenet vagy otlet kuldese a kozos webappba, parancssorbol. A belepesi adatok a .env fajlban allnak (nincs a git-ben): WEBAPP_URL=https://gabor-webapp.pages.dev"
+    },
+    {
+      "path": "mentes.mjs",
+      "bytes": 8999,
+      "lines": 124,
+      "leiras": "Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).",
+      "auto": "Mentes es verzio: verzioszam, TERKEP.md (a csomag terkepe embernek es AI-nak), git-cimke es teljes zip. node mentes.mjs [patch|minor|major] \"mit tartalmaz\"   - uj verzio: terkep, commit, cimke, zip az output/ mappaba node mentes.mjs terkep                                 - csak a TERKEP.md ujrageneralasa (nincs commit)"
     },
     {
       "path": "package.json",
@@ -539,8 +567,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 75016,
-      "lines": 1239,
+      "bytes": 77182,
+      "lines": 1266,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -755,6 +783,13 @@
         "stop",
         "torles"
       ]
+    },
+    {
+      "route": "/api/verzio",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/verzio.js"
     }
   ],
   "tablak": [
@@ -915,6 +950,14 @@
       "usage": [
         "node kuld.mjs uzenet \"Az uzenet szovege\"",
         "node kuld.mjs otlet \"Az otlet cime\" \"Reszletek (nem kotelezo)\""
+      ]
+    },
+    {
+      "file": "mentes.mjs",
+      "summary": "Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).",
+      "usage": [
+        "node mentes.mjs [patch|minor|major] \"mit tartalmaz\"   - uj verzio: terkep, commit, cimke, zip az output/ mappaba",
+        "node mentes.mjs terkep                                 - csak a TERKEP.md ujrageneralasa (nincs commit)"
       ]
     },
     {

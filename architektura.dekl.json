@@ -1,5 +1,5 @@
 {
-  "cim": "Ötletek – Dani & Gábor közös webappja",
+  "cim": "Intuition – Dani & Gábor közös webappja",
   "bevezeto": "Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.",
   "elvek": [
     "Egy HTML-fájl a teljes felület (public/index.html): build-lépés nincs, a fájl úgy megy ki, ahogy van.",
@@ -38,6 +38,8 @@
     "architektura.dekl.json": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
     "architektura.mjs": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
     "claude_ora.mjs": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.",
+    "mentes.mjs": "Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).",
+    "TERKEP.md": "Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.",
     "token_elszamolas.mjs": "Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.",
     "dd_gen.mjs": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
     "dd/sema.json": "A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.",
@@ -55,6 +57,7 @@
     ".github/workflows/list-ideas.yml": "Kérésre kilistázza az adatbázisban tárolt ötleteket.",
     "data/kezi_orak.json": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
     "data/claude_orak.json": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
+    "data/verzio.json": "Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.",
     "data/token_fazisok.json": "Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.",
     "data/token_elszamolas.json": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
     "functions/_auth.js": "Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.",
@@ -87,6 +90,7 @@
     "functions/api/dd/lepes/[[id]].js": "PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).",
     "functions/api/dd/agent/index.js": "GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.",
     "functions/_dd_trigger.js": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
+    "functions/api/verzio.js": "GET: az app verziója és az utolsó 10 mentés (data/verzio.json).",
     "functions/api/dd/chat.js": "Chat All (humán): GET ?utan=<id> az üzenetek, POST {szoveg} írás; a logika a functions/_dd_chat.js-ben.",
     "functions/_dd_chat.js": "Chat All: a közös beszélgetés (2 humán + agentek) olvasása kurzorral és írása a dd_chat táblába.",
     "functions/api/dd/tokenek.js": "GET: Gábor Claude-jának tokenjei a Claude-órából (ma, a héten, utolsó kör); a Műhely az agent-kártyák alatt mutatja.",

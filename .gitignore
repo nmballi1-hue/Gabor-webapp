@@ -4,3 +4,4 @@ node_modules/
 .env
 .aider*
 __pycache__/
+output/

@@ -265,7 +265,7 @@
           <button type="button" class="mod-me" data-ddpop="me" title="Metaeszközök"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></button>
         </div>
       </div>
-      <div><button type="button" class="ghost" id="frissit" title="A legújabb verzió betöltése, újraindítás nélkül">⟳<span class="flabel"> Frissítés</span></button> <select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
+      <div><button type="button" class="ghost" id="frissit" title="A legújabb verzió betöltése, újraindítás nélkül">⟳<span class="flabel"> Frissítés</span></button> <button type="button" class="ghost" id="verzioGomb" title="Verzió és mentések">💾<span class="flabel" id="verzioCimke"> v…</span></button> <select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
     </header>
 
     <nav class="tabs">
@@ -413,7 +413,6 @@
         <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
         <div class="card" id="ddE"><span class="dd-cap modcim">E · Eszközök</span><div id="ddEList"></div></div>
       </aside>
-      <div class="dd-shade" data-ddpop=""></div>
       <div class="dd-rail"><button type="button" data-ddpop="chat" title="Chat All">All</button></div>
       <div class="dd-panel" id="ddPanel">
         <b id="ddPanelName"></b>
@@ -428,6 +427,19 @@
       </div>
     </div>
 
+      <div class="dd-shade" data-ddpop=""></div>
+      <aside class="dd-modal" id="verzioPop" style="--modc:#b08d57">
+        <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+        <div class="card"><span class="dd-cap modcim">Verzió és mentés</span>
+          <div style="font-size:1.4rem;font-weight:700;margin:6px 0" id="verzioNagy">v…</div>
+          <p class="sublabel" style="margin:0 0 8px" id="verzioDatum"></p>
+          <div id="verzioLista"></div>
+          <p class="sublabel" style="margin:10px 0 4px">Új mentés a gépen (Claude vagy te futtatod):</p>
+          <code style="display:block;font-size:.8rem;background:var(--soft);padding:6px 8px;border-radius:6px">node mentes.mjs patch "mit tartalmaz"</code>
+          <p class="sublabel" style="margin:8px 0 0">Ez új verziószámot ad, megírja a <b>TERKEP.md</b>-t (a csomag térképe embernek és AI-nak), git-cimkét tesz rá, és a teljes mappát zipbe csomagolja az <code>output/</code> mappába.</p>
+          <p style="margin:10px 0 0"><a href="https://github.com/nmballi1-hue/Gabor-webapp/blob/main/TERKEP.md" target="_blank" rel="noopener">A térkép megnyitása (GitHub) ↗</a></p>
+        </div>
+      </aside>
     <div id="ideasView">
     <form id="ideaForm" class="card">
       <input id="title" placeholder="Az ötlet címe" maxlength="200" required>
@@ -462,7 +474,7 @@ async function api(path, opts = {}) {
 function showLogin() { me = null; if (typeof dd !== "undefined") clearInterval(dd.timer); clearInterval(pollTimer); clearInterval(tickTimer); clearInterval(ideasTimer); hours = null; viewWeek = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
 function showApp() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden");
-  $("who").textContent = me; loadIdeas(); startChat(); startHoursTick();
+  $("who").textContent = me; verzioBetolt(); loadIdeas(); startChat(); startHoursTick();
   clearInterval(ideasTimer); ideasTimer = setInterval(() => { if (!document.hidden) loadIdeas(); }, 20000);
   if (tab === "hours") loadHours(viewWeek);
   ddMutat();
@@ -1180,6 +1192,21 @@ function ddPanelNyit(mit) {
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddPanelNyit(""); });
 document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop)));
+
+// Verzió és mentések (főmenü): /api/verzio (data/verzio.json, a mentes.mjs írja)
+async function verzioBetolt() {
+  try {
+    const v = await api("/api/verzio");
+    $("verzioCimke").textContent = ` v${v.verzio}`; $("verzioNagy").textContent = `Intuition v${v.verzio}`;
+    $("verzioDatum").textContent = v.datum ? `utolsó mentés: ${new Date(v.datum).toLocaleString("hu-HU")}` : "még nem volt mentés";
+    const box = $("verzioLista"); box.innerHTML = "";
+    for (const m of v.mentesek) box.append(h("div", "tok", `v${m.verzio} · ${m.datum.slice(0, 10)} – ${m.megjegyzes}`));
+  } catch { /* nincs belépve vagy nincs adat */ }
+}
+$("verzioGomb").onclick = () => {
+  ddPanelNyit(""); verzioBetolt();
+  $("verzioPop").classList.add("nyitva"); document.body.classList.add("dd-pop");
+};
 
 // Frissítés (főmenü): a service worker frissítése, a gyorsítótár ürítése, újratöltés - az appot nem kell újraindítani.
 $("frissit").onclick = async () => {
