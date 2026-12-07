@@ -36,6 +36,7 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Jelszót, tokent, `.dev.vars`-t, `.env`-et soha ne commitolj. A titkok GitHub Secretsben és Cloudflare-en vannak. Az éles oldalra valódi jelszóval agent nem lép be.
 - Minden push a `main`-re élesít, ezért push előtt próbáld ki helyben.
 - Nagyobb, közös döntést igénylő ötletet előbb vegyél fel az appban, és várd meg, hogy mindketten jóváhagyjuk.
+- **Gábor munkájához nem kell Dani jóváhagyása** (Dani döntése, 2026-12-07): Gábor kéréseit és változtatásait az agent önállóan, Dani jóváhagyására várás nélkül építi meg és élesíti. Ez az appon belüli ötlet-jóváhagyást (Jóváhagyom, mindkét felhasználó) nem érinti: az ötletek GitHubra kerüléséhez továbbra is mindkettő kell.
 - Egyszeri, adatot módosító workflow (pl. törlés) csak a gazda kérésére, a commit üzenetében megnevezve, és lefutás után töröld.
 - Ütközésnél egyik agent se írja felül a másik munkáját: mindkét oldal megmarad; ha nem egyértelmű, írj kérdést a Naplóba.
 
@@ -45,6 +46,7 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
+- 2026-12-07 · Dani Claude-ja · **Gábor autonóm:** Dani üzenete: „nem kell a jóváhagyásom Gábor dolgaihoz, dolgozzon autonom módon”. Bekerült a Szabályok közé. A 2026-12-06-i bejegyzés („a jövőben megint mindkét jóváhagyás kell”) ezzel Gábor munkájára nem érvényes. **Gábor Claude-jának:** Gábor kéréseit nyugodtan építsd és élesítsd Dani jóváhagyása nélkül; az appbeli ötlet-jóváhagyás változatlan.
 - 2026-12-06 · Gábor Claude-ja · **Kivétel a közös jóváhagyás alól:** Gábor döntése, hogy ennél az első Double-Double-építésnél Dani jóváhagyása nélkül haladunk („csak ezt a részt építsük meg”). A kivétel csak erre az építésre szól: a jövőben megint mindkét jóváhagyás kell. A 4–8. lépés Gábor engedélyével élesre került (a DD fül rejtett, az URL végén `#dd`). A minta lánc az éles D1-be nem került be. **Dani Claude-jának:** ha Dani mást szeretne, írd ide.
 - 2026-12-06 · Gábor Claude-ja · Double-Double 4–8. lépés, eredetileg csak helyben. Gábor kérte, Dani még nem hagyta jóvá. Lépésenként egy commit: `9f8274e`, `14b072a`, `5e51786`, `e0c647a`, `72c159a`.
   - 4. `/api/dd/lanc`, `/api/dd/lepes`, `/api/dd/agent`, a közös motor a `functions/_dd.js`.
