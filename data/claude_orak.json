@@ -200,14 +200,22 @@
     },
     {
       "kezdet": "2026-12-07T21:40:53.779Z",
-      "veg": null,
-      "megjegyzes": "Mentes es verzio (1. lepes)",
+      "veg": "2026-12-07T21:43:23.411Z",
+      "megjegyzes": "Mentes es verzio, v1.0.0",
       "token_kezdet": 63784061,
       "usage_kezdet": {
         "ot_ora": 44,
         "heti": 30,
         "ido": "2026-12-07T21:40:53.776Z"
-      }
+      },
+      "token_veg": 68728477,
+      "tokenek": 4944416,
+      "usage_veg": {
+        "ot_ora": 48,
+        "heti": 31,
+        "ido": "2026-12-07T21:43:23.406Z"
+      },
+      "usage_heti_valtozas": 1
     }
   ]
 }
