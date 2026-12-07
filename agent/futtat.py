@@ -85,7 +85,7 @@ def modell_valasztas(b):
     except Exception as e:
         raise RuntimeError(
             f"Nem érem el a helyi modellt itt: {b['api_base']} ({e}). "
-            "Fut az LM Studio szervere (Developer → Start Server), és be van töltve a modell?"
+            "Fut az Ollama (tálcán a láma ikon), és megvan a modell (ollama list)? Telepítés: agent/telepit.ps1."
         )
     if not ids:
         raise RuntimeError(f"A {b['api_base']} szerveren nincs betöltött modell.")

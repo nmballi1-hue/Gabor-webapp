@@ -1,6 +1,6 @@
 {
   "_leiras": "A helyi agent beállításai. A gépen a runner .env fájlja (AGENT_API_BASE, AGENT_MODELL, AGENT_KONTEXTUS, AGENT_SZERKESZTES) felülírja. Leírás: agent/README.md.",
-  "api_base": "http://localhost:1234/v1",
+  "api_base": "http://localhost:11434/v1",
   "modell": "gemma-4-12b-heretic",
   "kontextus": 32768,
   "szerkesztes": "whole",

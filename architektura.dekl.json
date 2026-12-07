@@ -27,7 +27,7 @@
     "functions/api/dd/lepes/": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).",
     "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).",
     "functions/api/dd/agent/lepes/": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles).",
-    "agent/": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + LM Studio) megold, és PR-t nyit."
+    "agent/": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + Ollama) megold, és PR-t nyit."
   },
   "fajlok": {
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
@@ -88,9 +88,10 @@
     "functions/api/dd/agent/jel.js": "POST (Bearer): szívverés, dd_agent.utolso_jel = most.",
     "functions/api/dd/agent/lepes/[[id]].js": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.",
     "dd/proba_minta.mjs": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
-    "agent/README.md": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (LM Studio, runner, engedély).",
+    "agent/README.md": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (telepit.ps1, engedély).",
     "agent/beallitas.json": "A helyi agent beállításai (modell-szerver, modell, kontextus, tiltott fájlok); a gépen AGENT_* változókkal felülírható.",
     "agent/futtat.py": "A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.",
-    ".github/workflows/helyi-agent.yml": "Issue-ra tett agent címke (vagy kézi indítás) → a self-hosted runneren (Dani gépe, helyi-agent címke) lefut az agent/futtat.py; csak Dani és Gábor indíthatja, a main-re nem ír."
+    ".github/workflows/helyi-agent.yml": "Issue-ra tett agent címke (vagy kézi indítás) → a self-hosted runneren (Dani gépe, helyi-agent címke) lefut az agent/futtat.py; csak Dani és Gábor indíthatja, a main-re nem ír.",
+    "agent/telepit.ps1": "Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként."
   }
 }

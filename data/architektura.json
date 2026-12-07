@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "b769fe21d796a830",
+  "forras_hash": "456648de91505d32",
   "mappak": [
     {
       "path": "./",
@@ -25,7 +25,7 @@
     },
     {
       "path": "agent/",
-      "leiras": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + LM Studio) megold, és PR-t nyit."
+      "leiras": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + Ollama) megold, és PR-t nyit."
     },
     {
       "path": "data/",
@@ -122,8 +122,8 @@
     },
     {
       "path": ".github/workflows/helyi-agent.yml",
-      "bytes": 1533,
-      "lines": 52,
+      "bytes": 1760,
+      "lines": 55,
       "leiras": "Issue-ra tett agent címke (vagy kézi indítás) → a self-hosted runneren (Dani gépe, helyi-agent címke) lefut az agent/futtat.py; csak Dani és Gábor indíthatja, a main-re nem ír.",
       "auto": null
     },
@@ -143,8 +143,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 12642,
-      "lines": 82,
+      "bytes": 13160,
+      "lines": 83,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -157,29 +157,36 @@
     },
     {
       "path": "agent/README.md",
-      "bytes": 4666,
+      "bytes": 5148,
       "lines": 72,
-      "leiras": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (LM Studio, runner, engedély).",
+      "leiras": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (telepit.ps1, engedély).",
       "auto": null
     },
     {
       "path": "agent/beallitas.json",
-      "bytes": 620,
+      "bytes": 621,
       "lines": 21,
       "leiras": "A helyi agent beállításai (modell-szerver, modell, kontextus, tiltott fájlok); a gépen AGENT_* változókkal felülírható.",
       "auto": null
     },
     {
       "path": "agent/futtat.py",
-      "bytes": 10488,
+      "bytes": 10509,
       "lines": null,
       "leiras": "A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.",
       "auto": null
     },
     {
+      "path": "agent/telepit.ps1",
+      "bytes": 6936,
+      "lines": null,
+      "leiras": "Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.",
+      "auto": null
+    },
+    {
       "path": "architektura.dekl.json",
-      "bytes": 12310,
-      "lines": 97,
+      "bytes": 12467,
+      "lines": 98,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -199,8 +206,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 3969,
-      "lines": 111,
+      "bytes": 4123,
+      "lines": 116,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },

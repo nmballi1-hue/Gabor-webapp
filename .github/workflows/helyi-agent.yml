@@ -1,7 +1,7 @@
 name: Helyi agent
 
 # Egy issue-ra rátett `agent` címke (vagy kézi indítás) után Dani gépén, a helyi modellel
-# (Aider + LM Studio/Ollama/llama-server) megcsinálja a feladatot, és PR-t nyit.
+# (Aider + Ollama) megcsinálja a feladatot, és PR-t nyit.
 # Soha nem ír a main ágra: mindig új ágat tol fel. Leírás: agent/README.md.
 on:
   issues:
@@ -34,11 +34,14 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # Windowson a telepit.ps1 tette fel a Python 3.12-t és az Aidert (mindenkinek, a szolgáltatás is látja).
       - uses: actions/setup-python@v5
+        if: runner.os != 'Windows'
         with:
           python-version: "3.12"
 
       - name: Aider telepítése (ha még nincs)
+        if: runner.os != 'Windows'
         run: python -m pip install --disable-pip-version-check -q aider-chat
 
       - name: Agent futtatása
@@ -48,4 +51,4 @@ jobs:
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
           INDITO: ${{ github.actor }}
           PYTHONUTF8: "1"
-        run: python agent/futtat.py
+        run: ${{ runner.os == 'Windows' && 'py -3.12 agent/futtat.py' || 'python agent/futtat.py' }}
