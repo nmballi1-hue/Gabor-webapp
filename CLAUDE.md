@@ -93,3 +93,4 @@ Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az ap
 - **Forecast es predikcio: emberi problemakra megoldasok** (daniel, 2026-12-07): [ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md](ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md)
 - **Otletek automatikus atmozgatasa feladatta** (daniel, 2026-12-07): [ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md](ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md)
 - **Kepszerkeszto integralasa lokalis futtatassal** (daniel, 2026-12-07): [ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md](ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md)
+- **Local AI agent integralasa** (daniel, 2026-12-07): [ideas/0011-local-ai-agent-integralasa.md](ideas/0011-local-ai-agent-integralasa.md)
