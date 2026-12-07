@@ -58,6 +58,19 @@ async function terkep(v, datum, commit) {
   for (const [k, t] of Object.entries(dd.TRIGGEREK)) p(`| \`${k}\` | ${t.cim}${t.hatas ? ` (${t.hatas})` : ""} | ${t.ki} | ${Array.isArray(t.stadium) ? t.stadium.join(", ") : t.stadium} |`);
   p(``, `**Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (\`Authorization: Bearer …\`, a D1-ben csak a hash) 10 mp-enként lekérdez: \`GET /api/dd/agent/allapot\`, ír: \`POST /api/dd/agent/lepes/<id>\`, \`/api/dd/agent/chat\`, \`/api/dd/agent/jel\`. A webapp nem nyúl be a gépre.`, ``);
 
+  p(`## Ontológia: a Műhely fogalmai`, ``,
+    `Ezekből áll össze minden, amit a Műhely mutat. Egy ötlet-lánc csomópont mezőjének „Mi ez?” blokkja ugyanezt írja ki konkrétan.`, ``,
+    `| Fogalom | Mi ez | Hol él |`, `|---|---|---|`,
+    `| **Ötlet** | egy felvetés az Ötletek fülön (cím, részletek, ki, mikor, jóváhagyások); a jóváhagyott a GitHubra kerül (\`ideas/\`) | \`ideas\`, \`approvals\`, \`idea_commits\` |`,
+    `| **Lánc** | egy fejlesztési cél a tervezéstől a fejlesztés végéig; ötletenként legfeljebb egy („⚒ Megnyitás a Műhelyben”: ha nincs, létrejön, cím és cél az ötletből) | \`dd_lanc\`, kapcsolat: \`dd_otlet_lanc\` |`,
+    `| **Stádium** | a lánc szakasza: ${dd.STADIUMOK.join(" → ")}; mindegyikben egy agent ír, egy reflektál | \`dd_stadium\` |`,
+    `| **Lépés** | egy végrehajtható egység (mit · hol · kész, ha · próba · végrehajtó · vár rá); állapota: tervezett · fut · kész · elbukott · jóváhagyva · felfüggesztve | \`dd_lepes\` |`,
+    `| **Trigger** | egy humán (vagy agent) döntés, ami állapotot vált; minden döntés naplózva, az elutasított is | \`dd_trigger_naplo\` |`,
+    `| **Agent** | a gépen futó Claude (orchestrator vagy builder), Bearer-tokennel kérdez le és ír | \`dd_agent\` |`,
+    `| **Eredet** | hogyan született a lépés tartalma: ⚙ automatikus · ✎ humán prompt · ℹ információ-hozzáadás · ⇄ vegyes | \`dd_lepes.eredet\` |`, ``,
+    `**Eredet-szabályok:** humán felületről alapból ✎ (az űrlapon ℹ is választható), agent-tokennel (\`POST /api/dd/lepes\`) alapból ⚙, az agent megadhat ⇄-t vagy ℹ-t; ha ember írja át egy ⚙ lépés tartalmát, ⇄ lesz. A lépésre érkező beleszólások (T_BELESZOL, T_VALASZ) száma a jel mellett \`+ℹN\`. A napló bejegyzései ugyanezt a jelet kapják (agent ⚙, humán ✎, beleszólás ℹ).`, ``,
+    `**Folytatási pont** („Hol tartotok”, a szerver számolja a lánc adataiból, hogy Dani és Gábor ugyanazt lássa): az utoljára módosított \`fut\` vagy \`felfuggesztve\` lépés; ha nincs, futó láncban a következő indítható lépés; különben az első nem kész lépés.`, ``);
+
   p(`## API-végpontok`, ``, `| Útvonal | Metódus | Fájl |`, `|---|---|---|`);
   for (const e of a.api || []) p(`| \`${e.route}\` | ${e.methods.join(", ")} | \`${e.file}\` |`);
   p(``, `## Adattáblák (D1)`, ``);

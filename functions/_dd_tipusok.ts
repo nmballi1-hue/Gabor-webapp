@@ -54,7 +54,15 @@ export interface DdLepes {
   allapot: "tervezett" | "fut" | "kesz" | "elbukott" | "felfuggesztve" | "jovahagyva";
   elozo_allapot: "tervezett" | "fut" | "kesz" | "elbukott" | "felfuggesztve" | "jovahagyva" | null;
   reflexio: string | null;
+  eredet: "auto" | "prompt" | "info" | "vegyes" | null;
   modositva: string;
+}
+
+export interface DdOtletLanc {
+  otlet_id: number;
+  lanc_id: string;
+  letrehozta: "dani" | "gabor";
+  letrehozva: string;
 }
 
 export interface DdAgent {

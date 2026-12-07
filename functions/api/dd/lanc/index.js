@@ -5,7 +5,7 @@ export async function onRequestGet({ request, env }) {
   const h = await human(request, env);
   if (h.hiba) return h.hiba;
   const { results } = await env.DB.prepare(
-    `SELECT l.*, (SELECT count(*) FROM dd_lepes p WHERE p.lanc_id = l.id) AS lepesek,
+    `SELECT l.*, (SELECT otlet_id FROM dd_otlet_lanc k WHERE k.lanc_id = l.id) AS otlet_id, (SELECT count(*) FROM dd_lepes p WHERE p.lanc_id = l.id) AS lepesek,
             (SELECT count(*) FROM dd_lepes p WHERE p.lanc_id = l.id AND p.allapot IN ('kesz','jovahagyva')) AS keszek
        FROM dd_lanc l ORDER BY l.letrehozva DESC`
   ).all();

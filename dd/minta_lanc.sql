@@ -2,7 +2,7 @@
 -- A minta lanc (semak/minta_lanc): DD-2026-12-06-01 "Double-Double motor". Csak helyi D1-be: npm run dd:minta:local
 
 INSERT OR IGNORE INTO dd_lanc (id, cim, cel, letrehozta, sema_verzio)
-  VALUES ('DD-2026-12-06-01', 'Double-Double motor', 'a vezerlesi lanc sema, tarolas, API es felulet a webappban', 'gabor', 4);
+  VALUES ('DD-2026-12-06-01', 'Double-Double motor', 'a vezerlesi lanc sema, tarolas, API es felulet a webappban', 'gabor', 5);
 INSERT OR IGNORE INTO dd_stadium (lanc_id, kod, ir, reflektal, kimenet_fajta)
   VALUES ('DD-2026-12-06-01', 'tervezes', 'orchestrator', 'builder', 'terv');
 INSERT OR IGNORE INTO dd_stadium (lanc_id, kod, ir, reflektal, kimenet_fajta)

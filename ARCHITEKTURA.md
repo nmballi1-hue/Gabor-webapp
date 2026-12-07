@@ -1,7 +1,7 @@
 # Intuition – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 67f480a8f46b541a
+> forrás-hash: 6850052037e979da
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -17,15 +17,15 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **./** – A repó gyökere: beállítások, séma, agent-eszközök.
   - `.dev.vars.example` (5 sor) – Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.
   - `.gitignore` (8 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).
-  - `CLAUDE.md` (95 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
+  - `CLAUDE.md` (101 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
-  - `TERKEP.md` (297 sor) – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
-  - `architektura.dekl.json` (111 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
-  - `architektura.mjs` (196 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
+  - `TERKEP.md` (335 sor) – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
+  - `architektura.dekl.json` (113 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.mjs` (198 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (71 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
-  - `dd_gen.mjs` (272 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
+  - `dd_gen.mjs` (287 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
-  - `mentes.mjs` (124 sor) – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).
+  - `mentes.mjs` (137 sor) – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).
   - `package.json` (16 sor) – npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.
   - `schema.sql` (45 sor) – Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).
   - `token_elszamolas.mjs` (68 sor) – Claude tokenjei és lépései terv és fejlesztés szerint, az elejétől: a gép munkamenet-naplóiból a data/token_fazisok.json szakaszai szerint számol, a data/token_elszamolas.json-ba ír.
@@ -44,7 +44,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `agent/futtat.py` (? sor) – A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.
   - `agent/telepit.ps1` (? sor) – Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (214 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/claude_orak.json` (241 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
   - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
   - `data/token_elszamolas.json` (114 sor) – Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.
   - `data/token_fazisok.json` (15 sor) – Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.
@@ -52,16 +52,16 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.
   - `dd/helyi.wrangler.json` (7 sor) – Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.
   - `dd/minta_lanc.sql` (30 sor) – GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.
-  - `dd/proba_minta.mjs` (111 sor) – A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.
-  - `dd/schema.sql` (82 sor) – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
-  - `dd/sema.json` (620 sor) – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
+  - `dd/proba_minta.mjs` (148 sor) – A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.
+  - `dd/schema.sql` (90 sor) – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
+  - `dd/sema.json` (640 sor) – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
 - **functions/** – A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
   - `functions/_auth.js` (79 sor) – Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.
-  - `functions/_db.js` (56 sor) – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi.
-  - `functions/_dd.js` (219 sor) – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.
+  - `functions/_db.js` (70 sor) – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.
+  - `functions/_dd.js` (294 sor) – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).
   - `functions/_dd_agent.js` (102 sor) – Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.
   - `functions/_dd_chat.js` (21 sor) – Chat All: a közös beszélgetés (2 humán + agentek) olvasása kurzorral és írása a dd_chat táblába.
-  - `functions/_dd_sema.js` (340 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
+  - `functions/_dd_sema.js` (491 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
   - `functions/_dd_tipusok.ts` (? sor) – GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).
   - `functions/_dd_trigger.js` (244 sor) – Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.
 - **functions/api/** – Az /api/... végpontok, fájlonként egy útvonal.
@@ -83,23 +83,30 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **functions/api/dd/agent/lepes/** – Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles).
   - `functions/api/dd/agent/lepes/[[id]].js` (15 sor) – POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.
 - **functions/api/dd/lanc/** – Láncok: lista, új lánc, egy lánc teljesen.
-  - `functions/api/dd/lanc/[id].js` (11 sor) – GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.
+  - `functions/api/dd/lanc/[id].js` (11 sor) – GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként, eredettel), az utolsó 500 esemény, az ötlet (ha ötletből nyílt), a folytatási pont, az agentek.
   - `functions/api/dd/lanc/index.js` (23 sor) – GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).
 - **functions/api/dd/lepes/** – Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).
   - `functions/api/dd/lepes/[[id]].js` (14 sor) – PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).
-  - `functions/api/dd/lepes/index.js` (12 sor) – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.
+  - `functions/api/dd/lepes/index.js` (23 sor) – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra, eredet) – csak tervezés és beállítás alatt. Humán sütivel (eredet alap: ✎ prompt) vagy agent Bearer-tokennel a saját láncába (alap: ⚙ auto).
+- **functions/api/dd/otlet/** – Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc).
+  - `functions/api/dd/otlet/[id].js` (14 sor) – POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.
 - **functions/api/ideas/** – Ötletek: lista, új, törlés.
   - `functions/api/ideas/[id].js` (12 sor) – DELETE: saját ötlet törlése.
-  - `functions/api/ideas/index.js` (31 sor) – GET: az ötletek listája; POST: új ötlet (cím, részletek).
+  - `functions/api/ideas/index.js` (33 sor) – GET: az ötletek listája; POST: új ötlet (cím, részletek).
 - **functions/api/ideas/[id]/** – Egy adott ötlethez tartozó műveletek (jóváhagyás).
   - `functions/api/ideas/[id]/approve.js` (30 sor) – POST: ötlet jóváhagyása GitHubra küldéshez; DELETE: visszavonás (amíg nincs fent). Ha mindenki jóváhagyta, a commit-ideas workflow feltölti.
 - **functions/api/messages/** – Üzenetek: lekérés (újabbak egy id után) és küldés.
   - `functions/api/messages/index.js` (32 sor) – GET: üzenetek (after=id után az újabbak); POST: új üzenet.
 - **ideas/** – A jóváhagyott ötletek Markdown-fájlként (a commit-ideas.yml írja ide, kézzel nem szerkesztendő).
-  - `ideas/0006-muhely.md` (8 sor)
+  - `ideas/0006-muhely.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
+  - `ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
+  - `ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
+  - `ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
+  - `ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
+  - `ideas/0011-local-ai-agent-integralasa.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
 - **public/** – Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).
   - `public/favicon.png` (? sor) – Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).
-  - `public/index.html` (1266 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
+  - `public/index.html` (1479 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
   - `public/logo.svg` (41 sor) – Az Intuition logó: két ív (Dani és Gábor) szemmé áll össze, a pupilla arany szikra; ebből készülnek a PNG-ikonok (icons/, favicon.png) sharp-pal.
   - `public/logo_otletek.svg` (62 sor) – A korábbi Ötletek-logó (villanykörte Dani és Gábor nevével), megőrizve.
   - `public/manifest.webmanifest` (18 sor) – Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.
@@ -122,6 +129,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `GET,POST /api/dd/lanc` → `functions/api/dd/lanc/index.js`
 - `PATCH /api/dd/lepes/[:id]` → `functions/api/dd/lepes/[[id]].js`
 - `POST /api/dd/lepes` → `functions/api/dd/lepes/index.js`
+- `POST /api/dd/otlet/:id` → `functions/api/dd/otlet/[id].js`
 - `GET /api/dd/tokenek` → `functions/api/dd/tokenek.js`
 - `POST /api/dd/trigger` → `functions/api/dd/trigger.js`
 - `POST,DELETE /api/ideas/:id/approve` → `functions/api/ideas/[id]/approve.js`
@@ -149,7 +157,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `npm run dev` → `wrangler pages dev public --d1 DB=otletek`
 - `npm run db:init:local` → `wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql`
 - `npm run dd:minta:local` → `wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql`
-- `npm run dd:proba:local` → `wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command "DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;" && npm run dd:minta:local && node dd/proba_minta.mjs`
+- `npm run dd:proba:local` → `wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command "DELETE FROM dd_otlet_lanc; DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;" && npm run dd:minta:local && node dd/proba_minta.mjs`
 - `npm run db:init` → `wrangler d1 execute otletek --remote --file=schema.sql`
 - `npm run deploy` → `wrangler pages deploy public`
 - workflow **Commit approved ideas** (schedule, workflow_dispatch, push) – `.github/workflows/commit-ideas.yml`
@@ -166,7 +174,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `node claude_ora.mjs start "mit csinal"`
   - `node claude_ora.mjs stop  "mit csinalt (nem kotelezo)"`
   - `node claude_ora.mjs allapot`
-- `dd_gen.mjs` – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
+- `dd_gen.mjs` – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
   - `node dd_gen.mjs export [forras]`
   - `node dd_gen.mjs`
   - `node dd_gen.mjs proba`

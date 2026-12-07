@@ -1,6 +1,6 @@
 # Intuition – térkép
 
-> Verzió **v1.0.0** · 2026-12-07  
+> Verzió **v1.0.0** · 2026-12-07 · commit `ff737a1`  
 > Generált fájl (`node mentes.mjs`), kézzel ne szerkeszd. Ez a csomag belépési pontja: embernek és AI-nak is innen indulj.
 
 ## Mi ez
@@ -68,6 +68,24 @@ Egy **lánc** három stádiumon megy át: tervezes → beallitas → fejlesztes.
 
 **Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (`Authorization: Bearer …`, a D1-ben csak a hash) 10 mp-enként lekérdez: `GET /api/dd/agent/allapot`, ír: `POST /api/dd/agent/lepes/<id>`, `/api/dd/agent/chat`, `/api/dd/agent/jel`. A webapp nem nyúl be a gépre.
 
+## Ontológia: a Műhely fogalmai
+
+Ezekből áll össze minden, amit a Műhely mutat. Egy ötlet-lánc csomópont mezőjének „Mi ez?” blokkja ugyanezt írja ki konkrétan.
+
+| Fogalom | Mi ez | Hol él |
+|---|---|---|
+| **Ötlet** | egy felvetés az Ötletek fülön (cím, részletek, ki, mikor, jóváhagyások); a jóváhagyott a GitHubra kerül (`ideas/`) | `ideas`, `approvals`, `idea_commits` |
+| **Lánc** | egy fejlesztési cél a tervezéstől a fejlesztés végéig; ötletenként legfeljebb egy („⚒ Megnyitás a Műhelyben”: ha nincs, létrejön, cím és cél az ötletből) | `dd_lanc`, kapcsolat: `dd_otlet_lanc` |
+| **Stádium** | a lánc szakasza: tervezes → beallitas → fejlesztes; mindegyikben egy agent ír, egy reflektál | `dd_stadium` |
+| **Lépés** | egy végrehajtható egység (mit · hol · kész, ha · próba · végrehajtó · vár rá); állapota: tervezett · fut · kész · elbukott · jóváhagyva · felfüggesztve | `dd_lepes` |
+| **Trigger** | egy humán (vagy agent) döntés, ami állapotot vált; minden döntés naplózva, az elutasított is | `dd_trigger_naplo` |
+| **Agent** | a gépen futó Claude (orchestrator vagy builder), Bearer-tokennel kérdez le és ír | `dd_agent` |
+| **Eredet** | hogyan született a lépés tartalma: ⚙ automatikus · ✎ humán prompt · ℹ információ-hozzáadás · ⇄ vegyes | `dd_lepes.eredet` |
+
+**Eredet-szabályok:** humán felületről alapból ✎ (az űrlapon ℹ is választható), agent-tokennel (`POST /api/dd/lepes`) alapból ⚙, az agent megadhat ⇄-t vagy ℹ-t; ha ember írja át egy ⚙ lépés tartalmát, ⇄ lesz. A lépésre érkező beleszólások (T_BELESZOL, T_VALASZ) száma a jel mellett `+ℹN`. A napló bejegyzései ugyanezt a jelet kapják (agent ⚙, humán ✎, beleszólás ℹ).
+
+**Folytatási pont** („Hol tartotok”, a szerver számolja a lánc adataiból, hogy Dani és Gábor ugyanazt lássa): az utoljára módosított `fut` vagy `felfuggesztve` lépés; ha nincs, futó láncban a következő indítható lépés; különben az első nem kész lépés.
+
 ## API-végpontok
 
 | Útvonal | Metódus | Fájl |
@@ -83,6 +101,7 @@ Egy **lánc** három stádiumon megy át: tervezes → beallitas → fejlesztes.
 | `/api/dd/lanc` | GET, POST | `functions/api/dd/lanc/index.js` |
 | `/api/dd/lepes/[:id]` | PATCH | `functions/api/dd/lepes/[[id]].js` |
 | `/api/dd/lepes` | POST | `functions/api/dd/lepes/index.js` |
+| `/api/dd/otlet/:id` | POST | `functions/api/dd/otlet/[id].js` |
 | `/api/dd/tokenek` | GET | `functions/api/dd/tokenek.js` |
 | `/api/dd/trigger` | POST | `functions/api/dd/trigger.js` |
 | `/api/ideas/:id/approve` | POST, DELETE | `functions/api/ideas/[id]/approve.js` |
@@ -118,7 +137,7 @@ A repó gyökere: beállítások, séma, agent-eszközök.
 - `architektura.dekl.json` – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
 - `architektura.mjs` – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
 - `claude_ora.mjs` – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
-- `dd_gen.mjs` – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).
+- `dd_gen.mjs` – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
 - `kuld.mjs` – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
 - `mentes.mjs` – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).
 - `package.json` – npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.
@@ -176,8 +195,8 @@ Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belő
 A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
 
 - `functions/_auth.js` – Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.
-- `functions/_db.js` – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi.
-- `functions/_dd.js` – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.
+- `functions/_db.js` – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.
+- `functions/_dd.js` – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).
 - `functions/_dd_agent.js` – Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.
 - `functions/_dd_chat.js` – Chat All: a közös beszélgetés (2 humán + agentek) olvasása kurzorral és írása a dd_chat táblába.
 - `functions/_dd_sema.js` – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
@@ -222,7 +241,7 @@ Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lé
 
 Láncok: lista, új lánc, egy lánc teljesen.
 
-- `functions/api/dd/lanc/[id].js` – GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.
+- `functions/api/dd/lanc/[id].js` – GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként, eredettel), az utolsó 500 esemény, az ötlet (ha ötletből nyílt), a folytatási pont, az agentek.
 - `functions/api/dd/lanc/index.js` – GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).
 
 ### `functions/api/dd/lepes/`
@@ -230,7 +249,13 @@ Láncok: lista, új lánc, egy lánc teljesen.
 Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).
 
 - `functions/api/dd/lepes/[[id]].js` – PATCH: lépés mezőinek módosítása; gyűjtő útvonal, mert a lépés-id perjeles (DD-…-01/F3). Állapotot és sorszámot nem (az trigger).
-- `functions/api/dd/lepes/index.js` – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.
+- `functions/api/dd/lepes/index.js` – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra, eredet) – csak tervezés és beállítás alatt. Humán sütivel (eredet alap: ✎ prompt) vagy agent Bearer-tokennel a saját láncába (alap: ⚙ auto).
+
+### `functions/api/dd/otlet/`
+
+Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc).
+
+- `functions/api/dd/otlet/[id].js` – POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.
 
 ### `functions/api/ideas/`
 
@@ -256,6 +281,11 @@ Egy adott ötlethez tartozó műveletek (jóváhagyás).
 A jóváhagyott ötletek Markdown-fájlként (a commit-ideas.yml írja ide, kézzel nem szerkesztendő).
 
 - `ideas/0006-muhely.md` – 
+- `ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md` – 
+- `ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md` – 
+- `ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md` – 
+- `ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md` – 
+- `ideas/0011-local-ai-agent-integralasa.md` – 
 
 ### `public/`
 
@@ -283,7 +313,7 @@ A telepített app ikonjai (az új logóból).
   `node architektura.mjs` · `node architektura.mjs ellenoriz` · `node architektura.mjs keres <szo>`
 - **`claude_ora.mjs`** – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.  
   `node claude_ora.mjs start "mit csinal"` · `node claude_ora.mjs stop  "mit csinalt (nem kotelezo)"` · `node claude_ora.mjs allapot`
-- **`dd_gen.mjs`** – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).  
+- **`dd_gen.mjs`** – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).  
   `node dd_gen.mjs export [forras]` · `node dd_gen.mjs` · `node dd_gen.mjs proba`
 - **`kuld.mjs`** – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.  
   `node kuld.mjs uzenet "Az uzenet szovege"` · `node kuld.mjs otlet "Az otlet cime" "Reszletek (nem kotelezo)"`

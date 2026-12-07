@@ -216,6 +216,25 @@
         "ido": "2026-12-07T21:43:23.406Z"
       },
       "usage_heti_valtozas": 1
+    },
+    {
+      "kezdet": "2026-12-07T22:51:00.185Z",
+      "veg": "2026-12-07T23:03:28.395Z",
+      "megjegyzes": "Otlet -> Muhely lanc, ontologia, folytatasi pont, naplo a mezoben, eredet-jeloles (sema 5)",
+      "token_kezdet": 281742,
+      "usage_kezdet": {
+        "ot_ora": 61,
+        "heti": 33,
+        "ido": "2026-12-07T22:51:00.184Z"
+      },
+      "token_veg": 15908243,
+      "tokenek": 15626501,
+      "usage_veg": {
+        "ot_ora": 73,
+        "heti": 34,
+        "ido": "2026-12-07T23:03:28.393Z"
+      },
+      "usage_heti_valtozas": 1
     }
   ]
 }

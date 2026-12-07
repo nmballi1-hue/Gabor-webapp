@@ -1,10 +1,11 @@
 // GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel.
-export const SEMA_VERZIO = 4;
+export const SEMA_VERZIO = 5;
 export const TABLAK = [
   "CREATE TABLE IF NOT EXISTS dd_lanc (\n  id TEXT PRIMARY KEY NOT NULL,\n  cim TEXT NOT NULL,\n  cel TEXT NOT NULL,\n  letrehozta TEXT NOT NULL CHECK (letrehozta IN ('dani', 'gabor')),\n  agent_dani TEXT REFERENCES dd_agent(id),\n  agent_gabor TEXT REFERENCES dd_agent(id),\n  aktualis_stadium TEXT NOT NULL DEFAULT 'tervezes' CHECK (aktualis_stadium IN ('tervezes', 'beallitas', 'fejlesztes')),\n  allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'leallitva_vesz', 'kesz', 'elvetve')),\n  elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'leallitva_vesz', 'kesz', 'elvetve')),\n  leallitotta TEXT CHECK (leallitotta IN ('dani', 'gabor')),\n  verzio INTEGER NOT NULL DEFAULT 1,\n  sema_verzio INTEGER NOT NULL,\n  letrehozva TEXT NOT NULL DEFAULT (datetime('now')),\n  modositva TEXT NOT NULL DEFAULT (datetime('now')))",
   "CREATE TABLE IF NOT EXISTS dd_stadium (\n  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),\n  kod TEXT NOT NULL CHECK (kod IN ('tervezes', 'beallitas', 'fejlesztes')),\n  ir TEXT NOT NULL CHECK (ir IN ('orchestrator', 'builder')),\n  reflektal TEXT NOT NULL CHECK (reflektal IN ('orchestrator', 'builder')),\n  max_lepcso INTEGER,\n  allapot TEXT NOT NULL DEFAULT 'nem_indult' CHECK (allapot IN ('nem_indult', 'fut', 'kesz', 'felfuggesztve')),\n  jovahagyta_dani TEXT,\n  jovahagyta_gabor TEXT,\n  kimenet_fajta TEXT CHECK (kimenet_fajta IN ('terv', 'terv_json', 'kod')),\n  kimenet_hely TEXT,\n  PRIMARY KEY (lanc_id, kod))",
-  "CREATE TABLE IF NOT EXISTS dd_lepes (\n  id TEXT PRIMARY KEY NOT NULL,\n  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),\n  stadium TEXT NOT NULL CHECK (stadium IN ('tervezes', 'beallitas', 'fejlesztes')),\n  sorszam INTEGER NOT NULL,\n  cim TEXT NOT NULL,\n  mit TEXT NOT NULL,\n  hol TEXT NOT NULL,\n  osszefugges TEXT,\n  kesz_ha TEXT NOT NULL,\n  proba TEXT,\n  vegrehajto TEXT NOT NULL,\n  var_ra TEXT NOT NULL DEFAULT '[]',\n  bemenet TEXT,\n  kimenet TEXT,\n  worktree TEXT,\n  ag TEXT,\n  allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),\n  elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),\n  reflexio TEXT,\n  modositva TEXT NOT NULL DEFAULT (datetime('now')),\n  UNIQUE (lanc_id, stadium, sorszam))",
+  "CREATE TABLE IF NOT EXISTS dd_lepes (\n  id TEXT PRIMARY KEY NOT NULL,\n  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),\n  stadium TEXT NOT NULL CHECK (stadium IN ('tervezes', 'beallitas', 'fejlesztes')),\n  sorszam INTEGER NOT NULL,\n  cim TEXT NOT NULL,\n  mit TEXT NOT NULL,\n  hol TEXT NOT NULL,\n  osszefugges TEXT,\n  kesz_ha TEXT NOT NULL,\n  proba TEXT,\n  vegrehajto TEXT NOT NULL,\n  var_ra TEXT NOT NULL DEFAULT '[]',\n  bemenet TEXT,\n  kimenet TEXT,\n  worktree TEXT,\n  ag TEXT,\n  allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),\n  elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),\n  reflexio TEXT,\n  eredet TEXT CHECK (eredet IN ('auto', 'prompt', 'info', 'vegyes')),\n  modositva TEXT NOT NULL DEFAULT (datetime('now')),\n  UNIQUE (lanc_id, stadium, sorszam))",
   "CREATE INDEX IF NOT EXISTS dd_lepes_lanc_id_allapot ON dd_lepes (lanc_id, allapot)",
+  "CREATE TABLE IF NOT EXISTS dd_otlet_lanc (\n  otlet_id INTEGER PRIMARY KEY NOT NULL,\n  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),\n  letrehozta TEXT NOT NULL CHECK (letrehozta IN ('dani', 'gabor')),\n  letrehozva TEXT NOT NULL DEFAULT (datetime('now')),\n  UNIQUE (lanc_id))",
   "CREATE TABLE IF NOT EXISTS dd_agent (\n  id TEXT PRIMARY KEY NOT NULL,\n  gazda TEXT NOT NULL CHECK (gazda IN ('dani', 'gabor')),\n  fo_feladatkor TEXT NOT NULL CHECK (fo_feladatkor IN ('orchestrator', 'builder')),\n  allapot TEXT NOT NULL DEFAULT 'all' CHECK (allapot IN ('all', 'fut', 'leallitva')),\n  token_hash TEXT NOT NULL,\n  utolso_jel TEXT,\n  letrehozva TEXT NOT NULL DEFAULT (datetime('now')))",
   "CREATE TABLE IF NOT EXISTS dd_trigger_naplo (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),\n  kod TEXT NOT NULL CHECK (kod IN ('T_INDIT', 'T_BELESZOL', 'T_VALASZ', 'T_KOV_LEPCSO', 'T_ELEG', 'T_SORREND', 'T_ATAD', 'T_JOVAHAGY', 'T_OK_COMMIT', 'T_UJRA', 'T_VISSZA', 'T_STOP', 'T_VESZ', 'T_VESZ_VEGE', 'AGENT_ALLAPOT')),\n  ki TEXT NOT NULL,\n  cel_fajta TEXT NOT NULL CHECK (cel_fajta IN ('lanc', 'stadium', 'lepes', 'agent')),\n  cel_id TEXT NOT NULL,\n  honnan TEXT,\n  hova TEXT,\n  indoklas TEXT,\n  eredmeny TEXT NOT NULL CHECK (eredmeny IN ('alkalmazva', 'elutasitva')),\n  ok TEXT,\n  ido TEXT NOT NULL DEFAULT (datetime('now')))",
   "CREATE INDEX IF NOT EXISTS dd_trigger_naplo_lanc_id_id ON dd_trigger_naplo (lanc_id, id)"
@@ -86,6 +87,18 @@ export const ENUMOK = {
       "elbukott",
       "felfuggesztve",
       "jovahagyva"
+    ],
+    "eredet": [
+      "auto",
+      "prompt",
+      "info",
+      "vegyes"
+    ]
+  },
+  "otlet_lanc": {
+    "letrehozta": [
+      "dani",
+      "gabor"
     ]
   },
   "agent": {
@@ -157,6 +170,11 @@ export const KOTELEZO = {
     "hol",
     "kesz_ha",
     "vegrehajto"
+  ],
+  "otlet_lanc": [
+    "otlet_id",
+    "lanc_id",
+    "letrehozta"
   ],
   "agent": [
     "id",
@@ -318,6 +336,139 @@ export const TRIGGEREK = {
 export const FELHASZNALOK = {
   "gabor": "gabor",
   "daniel": "dani"
+};
+// tabla -> [[oszlop, ALTER-hez valo oszlop-DDL]]: a _db.js potolja, ami a regi tablabol hianyzik
+export const OSZLOP_POTLAS = {
+  "dd_lanc": [
+    [
+      "agent_dani",
+      "agent_dani TEXT REFERENCES dd_agent(id)"
+    ],
+    [
+      "agent_gabor",
+      "agent_gabor TEXT REFERENCES dd_agent(id)"
+    ],
+    [
+      "aktualis_stadium",
+      "aktualis_stadium TEXT NOT NULL DEFAULT 'tervezes' CHECK (aktualis_stadium IN ('tervezes', 'beallitas', 'fejlesztes'))"
+    ],
+    [
+      "allapot",
+      "allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'leallitva_vesz', 'kesz', 'elvetve'))"
+    ],
+    [
+      "elozo_allapot",
+      "elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'leallitva_vesz', 'kesz', 'elvetve'))"
+    ],
+    [
+      "leallitotta",
+      "leallitotta TEXT CHECK (leallitotta IN ('dani', 'gabor'))"
+    ],
+    [
+      "verzio",
+      "verzio INTEGER NOT NULL DEFAULT 1"
+    ]
+  ],
+  "dd_stadium": [
+    [
+      "max_lepcso",
+      "max_lepcso INTEGER"
+    ],
+    [
+      "allapot",
+      "allapot TEXT NOT NULL DEFAULT 'nem_indult' CHECK (allapot IN ('nem_indult', 'fut', 'kesz', 'felfuggesztve'))"
+    ],
+    [
+      "jovahagyta_dani",
+      "jovahagyta_dani TEXT"
+    ],
+    [
+      "jovahagyta_gabor",
+      "jovahagyta_gabor TEXT"
+    ],
+    [
+      "kimenet_fajta",
+      "kimenet_fajta TEXT CHECK (kimenet_fajta IN ('terv', 'terv_json', 'kod'))"
+    ],
+    [
+      "kimenet_hely",
+      "kimenet_hely TEXT"
+    ]
+  ],
+  "dd_lepes": [
+    [
+      "osszefugges",
+      "osszefugges TEXT"
+    ],
+    [
+      "proba",
+      "proba TEXT"
+    ],
+    [
+      "var_ra",
+      "var_ra TEXT NOT NULL DEFAULT '[]'"
+    ],
+    [
+      "bemenet",
+      "bemenet TEXT"
+    ],
+    [
+      "kimenet",
+      "kimenet TEXT"
+    ],
+    [
+      "worktree",
+      "worktree TEXT"
+    ],
+    [
+      "ag",
+      "ag TEXT"
+    ],
+    [
+      "allapot",
+      "allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva'))"
+    ],
+    [
+      "elozo_allapot",
+      "elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva'))"
+    ],
+    [
+      "reflexio",
+      "reflexio TEXT"
+    ],
+    [
+      "eredet",
+      "eredet TEXT CHECK (eredet IN ('auto', 'prompt', 'info', 'vegyes'))"
+    ]
+  ],
+  "dd_agent": [
+    [
+      "allapot",
+      "allapot TEXT NOT NULL DEFAULT 'all' CHECK (allapot IN ('all', 'fut', 'leallitva'))"
+    ],
+    [
+      "utolso_jel",
+      "utolso_jel TEXT"
+    ]
+  ],
+  "dd_trigger_naplo": [
+    [
+      "honnan",
+      "honnan TEXT"
+    ],
+    [
+      "hova",
+      "hova TEXT"
+    ],
+    [
+      "indoklas",
+      "indoklas TEXT"
+    ],
+    [
+      "ok",
+      "ok TEXT"
+    ]
+  ]
 };
 export const AGENT_LEKERDEZES_MP = 10;
 export const STADIUMOK = ["tervezes","beallitas","fejlesztes"];

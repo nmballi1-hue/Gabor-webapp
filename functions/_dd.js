@@ -61,7 +61,8 @@ export async function lanc(db, id) {
   return db.prepare("SELECT * FROM dd_lanc WHERE id = ?").bind(id).first();
 }
 
-export async function lancTeljes(db, id, esemenyDb = 50) {
+// esemenyDb > 0 (a feluletnek): az otlet (ha otletbol nyilt) es a folytatasi pont is benne van.
+export async function lancTeljes(db, id, esemenyDb = 500) {
   const l = await lanc(db, id);
   if (!l) return null;
   const [st, lp, ev] = await db.batch([
@@ -70,12 +71,74 @@ export async function lancTeljes(db, id, esemenyDb = 50) {
     db.prepare("SELECT * FROM dd_trigger_naplo WHERE lanc_id = ? ORDER BY id DESC LIMIT ?").bind(id, esemenyDb),
   ]);
   const sorrend = (k) => STADIUMOK.indexOf(k);
-  return {
+  const t = {
     lanc: l,
     stadiumok: st.results.sort((a, b) => sorrend(a.kod) - sorrend(b.kod)),
     lepesek: lp.results.map(lepesKi).sort((a, b) => sorrend(a.stadium) - sorrend(b.stadium) || a.sorszam - b.sorszam),
     esemenyek: ev.results,
   };
+  if (esemenyDb > 0) {
+    t.otlet = (await lancOtlete(db, id)) || null;
+    t.folytatas = folytatas(t);
+  }
+  return t;
+}
+
+// ---- eredet: hogyan szuletett a lepes tartalma (sema 5, dd_lepes.eredet)
+//   auto ⚙ agent/szkript emberi prompt nelkul · prompt ✎ ember kerte/irta · info ℹ adat/kontextus hozzaadasabol
+//   vegyes ⇄ humán prompt + agent kibontas (vagy agent-lepest ember irt at). null = a sema 5 elotti lepes.
+export const EREDETEK = ENUMOK.lepes.eredet;
+export const eredetHiba = (e) => (e == null || EREDETEK.includes(e) ? null : `eredet: ${EREDETEK.join(" | ")}`);
+
+// ---- folytatasi pont: ahol a munka tart (a lanc adataibol, hogy mindket human ugyanazt lassa)
+// 1. az utoljara modositott fut / felfuggesztve lepes; 2. kulonben a kovetkezo indithato
+// (futo lancban az aktualis stadium tervezett lepese, minden var_ra-ja kesz); 3. kulonben az elso nem kesz lepes.
+export function folytatas(t) {
+  const lp = t.lepesek;
+  const nyitott = lp.filter((l) => ["fut", "felfuggesztve"].includes(l.allapot))
+    .sort((a, b) => String(b.modositva).localeCompare(String(a.modositva)));
+  if (nyitott.length) return { lepes_id: nyitott[0].id, ok: nyitott[0].allapot === "fut" ? "fut" : "felfuggesztve" };
+  const akt = t.lanc.aktualis_stadium;
+  const indithato = t.lanc.allapot === "fut" && lp.find((l) => l.stadium === akt && l.allapot === "tervezett" && varRaKesz(lp, l));
+  if (indithato) return { lepes_id: indithato.id, ok: "kovetkezo" };
+  const elso = lp.find((l) => !KESZ.has(l.allapot));
+  if (elso) return { lepes_id: elso.id, ok: elso.allapot === "elbukott" ? "elbukott" : "nyitott" };
+  return { lepes_id: null, ok: lp.length ? "minden_kesz" : "nincs_lepes" };
+}
+
+// ---- otlet <-> lanc (dd_otlet_lanc; az otlet a webapp ideas tablaja)
+export async function lancOtlete(db, lancId) {
+  return db.prepare(
+    `SELECT i.id, i.author, i.title, i.body, i.created_at, k.letrehozta AS lancot_nyitotta, k.letrehozva AS lanc_nyitva,
+            (SELECT group_concat(a.user || '@' || a.created_at) FROM approvals a WHERE a.idea_id = i.id) AS jovahagyasok,
+            c.path AS commit_path
+       FROM dd_otlet_lanc k JOIN ideas i ON i.id = k.otlet_id LEFT JOIN idea_commits c ON c.idea_id = i.id
+      WHERE k.lanc_id = ?`
+  ).bind(lancId).first();
+}
+
+// Az otlet lanca: ha van, azt adja; ha nincs, letrehozza (cim es cel az otletbol) es osszekoti.
+export async function otletLanc(db, r, otletId) {
+  const van = await db.prepare("SELECT lanc_id FROM dd_otlet_lanc WHERE otlet_id = ?").bind(otletId).first();
+  if (van) return { status: 200, lanc_id: van.lanc_id, uj: false };
+  const o = await db.prepare("SELECT id, title, body FROM ideas WHERE id = ?").bind(otletId).first();
+  if (!o) return { status: 404, error: "Nincs ilyen otlet" };
+  const elso = String(o.body || "").trim().split(/(?<=[.!?])\s+|\n/)[0].trim();
+  const cel = (elso || o.title).slice(0, 300);
+  const u = await ujLanc(db, r, { cim: o.title.slice(0, 120), cel });
+  if (u.error) return u;
+  const id = u.lanc.id;
+  await db.prepare("INSERT OR IGNORE INTO dd_otlet_lanc (otlet_id, lanc_id, letrehozta) VALUES (?, ?, ?)").bind(otletId, id, r).run();
+  const k = await db.prepare("SELECT lanc_id FROM dd_otlet_lanc WHERE otlet_id = ?").bind(otletId).first();
+  if (k.lanc_id !== id) {
+    // a masik human kozben megnyitotta: az uj, ures lancot visszavonjuk, az ove marad
+    await db.batch([
+      db.prepare("DELETE FROM dd_stadium WHERE lanc_id = ?").bind(id),
+      db.prepare("DELETE FROM dd_lanc WHERE id = ?").bind(id),
+    ]);
+    return { status: 200, lanc_id: k.lanc_id, uj: false };
+  }
+  return { status: 201, lanc_id: id, uj: true };
 }
 
 export async function agentek(db) {
@@ -128,15 +191,16 @@ export function varRaKesz(lepesek, l) {
   return l.var_ra.every((v) => KESZ.has(m.get(v)?.allapot));
 }
 
-const LEPES_MEZOK = ["cim", "mit", "hol", "osszefugges", "kesz_ha", "proba", "vegrehajto", "var_ra", "bemenet", "kimenet", "worktree", "ag", "reflexio", "sorszam"];
+const LEPES_MEZOK = ["cim", "mit", "hol", "osszefugges", "kesz_ha", "proba", "vegrehajto", "var_ra", "bemenet", "kimenet", "worktree", "ag", "reflexio", "eredet", "sorszam"];
 
 export function vegrehajtoHiba(v) {
   return /^(agent:[\w-]+|human:(dani|gabor)|script:[\w.-]+)$/.test(v || "")
     ? null : "a vegrehajto alakja: agent:<id> | human:dani | human:gabor | script:<nev>";
 }
 
-// Uj lepes - csak tervezes es beallitas alatt.
-export async function ujLepes(db, b) {
+// Uj lepes - csak tervezes es beallitas alatt. ki: {fajta: "human", r} | {fajta: "agent", a}.
+// Az eredet alapja: humán feluletrol prompt ✎, agent-tokennel auto ⚙; a kero megadhatja (pl. agent: vegyes, human: info).
+export async function ujLepes(db, b, ki = { fajta: "human" }) {
   const t = await lancTeljes(db, b.lanc_id || "", 0);
   if (!t) return { status: 404, error: "Nincs ilyen lanc" };
   if (!["tervezes", "beallitas"].includes(t.lanc.aktualis_stadium) || ["kesz", "elvetve"].includes(t.lanc.allapot))
@@ -146,9 +210,15 @@ export async function ujLepes(db, b) {
   const sajat = t.lepesek.filter((l) => l.stadium === stadium);
   const sorszam = Number.isInteger(b.sorszam) ? b.sorszam : Math.max(0, ...sajat.map((l) => l.sorszam)) + 1;
   if (sajat.some((l) => l.sorszam === sorszam)) return { status: 409, error: `A ${sorszam}. sorszam foglalt` };
+  if (ki.fajta === "agent" && t.lanc.agent_dani !== ki.a.id && t.lanc.agent_gabor !== ki.a.id
+      && !t.lepesek.some((l) => l.vegrehajto === `agent:${ki.a.id}`))
+    return { status: 403, error: "Az agent nem resztvevoje ennek a lancnak" };
+  const eh = eredetHiba(b.eredet);
+  if (eh) return { status: 400, error: eh };
   const id = lepesId(t.lanc.id, stadium, sorszam);
   const l = { id, lanc_id: t.lanc.id, stadium, sorszam, var_ra: b.var_ra || [] };
   for (const k of LEPES_MEZOK) if (k !== "sorszam" && k !== "var_ra" && b[k] !== undefined) l[k] = b[k] === null ? null : String(b[k]);
+  l.eredet = b.eredet || (ki.fajta === "agent" ? "auto" : "prompt");
   const hiany = KOTELEZO.lepes.filter((k) => l[k] === undefined || l[k] === null || l[k] === "");
   if (hiany.length) return { status: 400, error: `Hianyzo mezo: ${hiany.join(", ")}` };
   const vh = vegrehajtoHiba(l.vegrehajto);
@@ -160,6 +230,8 @@ export async function ujLepes(db, b) {
     .bind(...kulcsok.map((k) => (k === "var_ra" ? JSON.stringify(l.var_ra) : l[k]))).run();
   return { status: 201, lepes: lepesKi(await db.prepare("SELECT * FROM dd_lepes WHERE id = ?").bind(id).first()) };
 }
+
+const TARTALOM = ["cim", "mit", "hol", "osszefugges", "kesz_ha", "proba", "bemenet"];
 
 // Lepes mezoinek modositasa - csak tervezes es beallitas alatt, allapotot nem.
 export async function lepesModosit(db, id, b) {
@@ -176,6 +248,9 @@ export async function lepesModosit(db, id, b) {
   for (const k of KOTELEZO.lepes) if (k in set && (set[k] === null || set[k] === "")) return { status: 400, error: `${k} nem lehet ures` };
   if ("vegrehajto" in set) { const vh = vegrehajtoHiba(set.vegrehajto); if (vh) return { status: 400, error: vh }; }
   if ("var_ra" in set) { const vr = varRaHiba(t.lepesek, id, set.var_ra); if (vr) return { status: 400, error: vr }; }
+  if ("eredet" in set) { const eh = eredetHiba(set.eredet); if (eh) return { status: 400, error: eh }; }
+  // a humán atiras egy agent-lepes tartalman: auto ⚙ -> vegyes ⇄ (ha a kero maga nem jelolt mast)
+  else if (l0.eredet === "auto" && TARTALOM.some((k) => k in set)) set.eredet = "vegyes";
   const kulcsok = Object.keys(set);
   await db.prepare(`UPDATE dd_lepes SET ${kulcsok.map((k) => `${k} = ?`).join(", ")}, modositva = datetime('now') WHERE id = ?`)
     .bind(...kulcsok.map((k) => (k === "var_ra" ? JSON.stringify(set[k]) : set[k] === null ? null : String(set[k]))), id).run();

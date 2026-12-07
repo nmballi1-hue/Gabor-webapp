@@ -1,5 +1,5 @@
 -- GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel.
--- Sema-valtozat: 4
+-- Sema-valtozat: 5
 
 CREATE TABLE IF NOT EXISTS dd_lanc (
   id TEXT PRIMARY KEY NOT NULL,
@@ -50,10 +50,18 @@ CREATE TABLE IF NOT EXISTS dd_lepes (
   allapot TEXT NOT NULL DEFAULT 'tervezett' CHECK (allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),
   elozo_allapot TEXT CHECK (elozo_allapot IN ('tervezett', 'fut', 'kesz', 'elbukott', 'felfuggesztve', 'jovahagyva')),
   reflexio TEXT,
+  eredet TEXT CHECK (eredet IN ('auto', 'prompt', 'info', 'vegyes')),
   modositva TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (lanc_id, stadium, sorszam));
 
 CREATE INDEX IF NOT EXISTS dd_lepes_lanc_id_allapot ON dd_lepes (lanc_id, allapot);
+
+CREATE TABLE IF NOT EXISTS dd_otlet_lanc (
+  otlet_id INTEGER PRIMARY KEY NOT NULL,
+  lanc_id TEXT NOT NULL REFERENCES dd_lanc(id),
+  letrehozta TEXT NOT NULL CHECK (letrehozta IN ('dani', 'gabor')),
+  letrehozva TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (lanc_id));
 
 CREATE TABLE IF NOT EXISTS dd_agent (
   id TEXT PRIMARY KEY NOT NULL,

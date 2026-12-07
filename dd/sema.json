@@ -1,7 +1,7 @@
 {
   "_mi": "A vezerlesi lanc semaja (Double-Double). EXPORT a Muhely deklaraciojabol - ott szerkeszd, itt ne. Utana: node dd_gen.mjs",
   "forras": "C:/Muhely/domain/double.json -> vezerlesi_lanc/semak",
-  "valtozat": 4,
+  "valtozat": 5,
   "semak": {
     "_mi": [
       "1. KOROS KIBONTAS (2026-12-06): a sema_hierarchia 4 szintje mezo-szinten. A P1 szerint: Gabor korvonalaz (javit, kihuz, hozzatesz, valaszol a ⚑-ekre), utana 2. kor.",
@@ -58,7 +58,8 @@
         "kimenet": "mit hagy maga utan (fajl, commit, deklaracio-ut)",
         "worktree": "a beallitas tolti ki: az agent worktree-je es aga",
         "allapot": "-> allapotgepek/lepes",
-        "reflexio": "csak a tervezesben: a masik agent reflexiojanak hivatkozasa (-> informacio bejegyzes)"
+        "reflexio": "csak a tervezesben: a masik agent reflexiojanak hivatkozasa (-> informacio bejegyzes)",
+        "eredet": "hogyan szuletett a lepes tartalma: auto ⚙ (agent/szkript, emberi prompt nelkul) | prompt ✎ (ember kerte vagy irta) | info ℹ (adat/kontextus hozzaadasabol, pl. beleszolas) | vegyes ⇄ (humán prompt utan agent bontotta ki, vagy agent-lepest ember irt at). Humán feluletrol alap ✎, agent-tokennel alap ⚙; ha a masik fajta irja at a tartalmat, ⇄ lesz"
       }
     },
     "trigger": {
@@ -363,6 +364,7 @@
             "allapot": "enum(tervezett|fut|kesz|elbukott|felfuggesztve|jovahagyva)! =tervezett",
             "elozo_allapot": "enum(tervezett|fut|kesz|elbukott|felfuggesztve|jovahagyva)",
             "reflexio": "text",
+            "eredet": "enum(auto|prompt|info|vegyes)",
             "modositva": "ts!"
           },
           "egyedi": [
@@ -382,6 +384,24 @@
             "vegrehajto alakja: agent:<id> | human:dani | human:gabor | script:<nev>",
             "var_ra minden eleme ugyanannak a lancnak egy lepes-id-je; kor nem lehet benne",
             "(lanc_id, stadium, sorszam) egyedi"
+          ]
+        },
+        "otlet_lanc": {
+          "tabla": "dd_otlet_lanc",
+          "_mi": "2026-12-07 (Gabor): az Otletek ful egy otlete <-> legfeljebb egy Muhely-lanc. Kapcsolotabla, hogy a meglevo dd_lanc tablat ne kelljen migralni; az otlet_id a webapp ideas.id-je (nem DD-tabla, ezert nincs ref).",
+          "mezok": {
+            "otlet_id": "int! pk",
+            "lanc_id": "ref(lanc)!",
+            "letrehozta": "enum(dani|gabor)!",
+            "letrehozva": "ts!"
+          },
+          "egyedi": [
+            [
+              "lanc_id"
+            ]
+          ],
+          "megkotes": [
+            "egy otlethez legfeljebb egy lanc, egy lanchoz legfeljebb egy otlet"
           ]
         },
         "agent": {

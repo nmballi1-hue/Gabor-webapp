@@ -95,6 +95,19 @@ function ddl(ents) {
   return out;
 }
 
+// Hianyzo oszlopok potlasa a mar letezo tablakban (CREATE TABLE IF NOT EXISTS nem bovit): ALTER TABLE ADD COLUMN.
+// Csak az adhato hozza, ami SQLite-ban ALTER-rel megy: nem pk, es nullable vagy allando alapertekkel kotelezo.
+function oszlopPotlas(ents) {
+  const out = {};
+  for (const e of ents) {
+    const lista = e.mezok
+      .filter((m) => !m.pk && !(e.pk || []).includes(m.nev) && (!m.kotelezo || m.alap !== null))
+      .map((m) => [m.nev, sqlOszlop(ents, m)]);
+    if (lista.length) out[e.tabla] = lista;
+  }
+  return out;
+}
+
 function tsTipus(ents, m) {
   let t;
   switch (m.t) {
@@ -184,6 +197,8 @@ export const ENUMOK = ${JSON.stringify(enumok, null, 2)};
 export const KOTELEZO = ${JSON.stringify(kotelezo, null, 2)};
 export const TRIGGEREK = ${JSON.stringify(triggerek, null, 2)};
 export const FELHASZNALOK = ${JSON.stringify(felhasznalok, null, 2)};
+// tabla -> [[oszlop, ALTER-hez valo oszlop-DDL]]: a _db.js potolja, ami a regi tablabol hianyzik
+export const OSZLOP_POTLAS = ${JSON.stringify(oszlopPotlas(ents), null, 2)};
 export const AGENT_LEKERDEZES_MP = ${mp};
 export const STADIUMOK = ${JSON.stringify(STADIUMOK)};
 export const STADIUM_BETU = ${JSON.stringify(BETU)};

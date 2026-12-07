@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
-const SKIP = new Set(["node_modules", ".git", ".wrangler", ".env", ".dev.vars", "package-lock.json", "data/architektura.json", "ARCHITEKTURA.md"]);
+const SKIP = new Set(["node_modules", ".git", ".wrangler", ".env", ".dev.vars", "package-lock.json", "output", "data/architektura.json", "ARCHITEKTURA.md"]);
 const TEXT = /\.(js|mjs|json|sql|html|md|toml|yml|yaml|example|webmanifest|svg|txt)$|^\.[a-z]+$|request$/i;
 
 const rel = (p) => relative(ROOT, p).split(sep).join("/");
@@ -105,7 +105,9 @@ function build() {
     return {
       path: f.path, bytes: f.bytes, lines: text ? text.split("\n").length : null,
       leiras: dekl.fajlok?.[f.path] || null,
-      auto: text && /\.(js|mjs|sql)$/.test(f.path) ? headerComment(f.path, text) || null : null,
+      // az ideas/NNNN-*.md fajlokat a commit-ideas workflow irja: a leirasuk automatikus
+      auto: /^ideas\/\d{4}-.+\.md$/.test(f.path) ? "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+        : text && /\.(js|mjs|sql)$/.test(f.path) ? headerComment(f.path, text) || null : null,
     };
   });
   const dirs = [...new Set(files.flatMap((f) => f.path.split("/").slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join("/") + "/")))].sort();

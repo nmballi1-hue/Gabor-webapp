@@ -1,5 +1,5 @@
 // Creates tables on first use, so no separate DB setup step is needed
-import { TABLAK as DD_TABLAK } from "./_dd_sema.js"; // Double-Double: generalt (node dd_gen.mjs), ne masold ide
+import { TABLAK as DD_TABLAK, OSZLOP_POTLAS } from "./_dd_sema.js"; // Double-Double: generalt (node dd_gen.mjs), ne masold ide
 let ready = false;
 
 export async function ensureSchema(db) {
@@ -51,5 +51,19 @@ export async function ensureSchema(db) {
       szoveg TEXT NOT NULL,
       ido TEXT NOT NULL DEFAULT (datetime('now')))`),
   ]);
+  await oszlopokPotlasa(db);
   ready = true;
+}
+
+// A generalt semaban uj (nullable vagy alapertekes) oszlop a mar letezo D1-tablaba ALTER-rel kerul be
+// (pl. dd_lepes.eredet, sema 5). A lista a _dd_sema.js OSZLOP_POTLAS-a; kezzel ide ne irj oszlopot.
+async function oszlopokPotlasa(db) {
+  const tablak = Object.keys(OSZLOP_POTLAS);
+  const info = await db.batch(tablak.map((t) => db.prepare(`PRAGMA table_info(${t})`)));
+  const alter = [];
+  tablak.forEach((t, i) => {
+    const van = new Set(info[i].results.map((c) => c.name));
+    for (const [nev, def] of OSZLOP_POTLAS[t]) if (!van.has(nev)) alter.push(db.prepare(`ALTER TABLE ${t} ADD COLUMN ${def}`));
+  });
+  if (alter.length) await db.batch(alter);
 }

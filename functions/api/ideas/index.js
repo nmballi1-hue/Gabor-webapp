@@ -7,8 +7,10 @@ export async function onRequestGet({ request, env }) {
   const { results } = await env.DB.prepare(
     `SELECT i.id, i.author, i.title, i.body, i.created_at,
             (SELECT group_concat(a.user) FROM approvals a WHERE a.idea_id = i.id) AS approvals,
-            c.sha AS commit_sha, c.path AS commit_path
+            c.sha AS commit_sha, c.path AS commit_path,
+            k.lanc_id, l.allapot AS lanc_allapot, l.aktualis_stadium AS lanc_stadium
      FROM ideas i LEFT JOIN idea_commits c ON c.idea_id = i.id
+          LEFT JOIN dd_otlet_lanc k ON k.otlet_id = i.id LEFT JOIN dd_lanc l ON l.id = k.lanc_id
      ORDER BY i.created_at DESC, i.id DESC LIMIT 500`
   ).all();
   return json({ ideas: results, approvers: Object.keys(parseUsers(env)), repo: "nmballi1-hue/gabor-webapp" });

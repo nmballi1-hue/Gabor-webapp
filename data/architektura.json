@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "67f480a8f46b541a",
+  "forras_hash": "6850052037e979da",
   "mappak": [
     {
       "path": "./",
@@ -62,6 +62,10 @@
     {
       "path": "functions/api/dd/lepes/",
       "leiras": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt)."
+    },
+    {
+      "path": "functions/api/dd/otlet/",
+      "leiras": "Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc)."
     },
     {
       "path": "functions/api/ideas/",
@@ -147,8 +151,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 20398,
-      "lines": 95,
+      "bytes": 23648,
+      "lines": 101,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -161,8 +165,8 @@
     },
     {
       "path": "TERKEP.md",
-      "bytes": 20851,
-      "lines": 297,
+      "bytes": 25301,
+      "lines": 335,
       "leiras": "Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.",
       "auto": null
     },
@@ -196,15 +200,15 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 14701,
-      "lines": 111,
+      "bytes": 15418,
+      "lines": 113,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
     {
       "path": "architektura.mjs",
-      "bytes": 9801,
-      "lines": 196,
+      "bytes": 10007,
+      "lines": 198,
       "leiras": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
       "auto": "Architektura-kinyero: a kodbol es a deklaraciobol osszefoglalot keszit, hogy egy agentnek (Claude) ne kelljen minden fajlt vegigolvasnia."
     },
@@ -217,8 +221,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 7001,
-      "lines": 214,
+      "bytes": 7781,
+      "lines": 241,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -245,7 +249,7 @@
     },
     {
       "path": "data/verzio.json",
-      "bytes": 295,
+      "bytes": 307,
       "lines": 13,
       "leiras": "Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.",
       "auto": null
@@ -266,30 +270,30 @@
     },
     {
       "path": "dd/proba_minta.mjs",
-      "bytes": 7280,
-      "lines": 111,
+      "bytes": 10560,
+      "lines": 148,
       "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
       "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
     {
       "path": "dd/schema.sql",
-      "bytes": 3648,
-      "lines": 82,
+      "bytes": 3994,
+      "lines": 90,
       "leiras": "GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.",
-      "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel. Sema-valtozat: 4"
+      "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel. Sema-valtozat: 5"
     },
     {
       "path": "dd/sema.json",
-      "bytes": 22669,
-      "lines": 620,
+      "bytes": 23797,
+      "lines": 640,
       "leiras": "A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.",
       "auto": null
     },
     {
       "path": "dd_gen.mjs",
-      "bytes": 12293,
-      "lines": 272,
-      "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
+      "bytes": 13291,
+      "lines": 287,
+      "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).",
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
     {
@@ -301,16 +305,16 @@
     },
     {
       "path": "functions/_db.js",
-      "bytes": 2283,
-      "lines": 56,
-      "leiras": "A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi.",
+      "bytes": 3061,
+      "lines": 70,
+      "leiras": "A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.",
       "auto": "Creates tables on first use, so no separate DB setup step is needed"
     },
     {
       "path": "functions/_dd.js",
-      "bytes": 10977,
-      "lines": 219,
-      "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló.",
+      "bytes": 16001,
+      "lines": 294,
+      "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).",
       "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
     },
     {
@@ -329,14 +333,14 @@
     },
     {
       "path": "functions/_dd_sema.js",
-      "bytes": 10100,
-      "lines": 340,
+      "bytes": 13476,
+      "lines": 491,
       "leiras": "GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).",
       "auto": "GENERALT a dd/sema.json-bol (node dd_gen.mjs) - ne szerkeszd kezzel."
     },
     {
       "path": "functions/_dd_tipusok.ts",
-      "bytes": 2669,
+      "bytes": 2852,
       "lines": null,
       "leiras": "GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).",
       "auto": null
@@ -401,12 +405,12 @@
       "path": "functions/api/dd/lanc/[id].js",
       "bytes": 467,
       "lines": 11,
-      "leiras": "GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként), az utolsó 50 esemény, az agentek.",
+      "leiras": "GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként, eredettel), az utolsó 500 esemény, az ötlet (ha ötletből nyílt), a folytatási pont, az agentek.",
       "auto": "Double-Double: egy lanc teljesen - stadiumok, lepesek, az utolso esemenyek, az agentek."
     },
     {
       "path": "functions/api/dd/lanc/index.js",
-      "bytes": 1013,
+      "bytes": 1110,
       "lines": 23,
       "leiras": "GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).",
       "auto": "Double-Double: a lancok listaja (GET) es uj lanc (POST). Munkamenet-sutivel, lekepezett humannak."
@@ -420,14 +424,21 @@
     },
     {
       "path": "functions/api/dd/lepes/index.js",
-      "bytes": 458,
-      "lines": 12,
-      "leiras": "POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra) – csak tervezés és beállítás alatt.",
-      "auto": "Double-Double: uj lepes (POST) - csak tervezes es beallitas alatt."
+      "bytes": 1029,
+      "lines": 23,
+      "leiras": "POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra, eredet) – csak tervezés és beállítás alatt. Humán sütivel (eredet alap: ✎ prompt) vagy agent Bearer-tokennel a saját láncába (alap: ⚙ auto).",
+      "auto": "Double-Double: uj lepes (POST) - csak tervezes es beallitas alatt. Humannak munkamenet-sutivel (eredet alapja: prompt ✎), agentnek Bearer-tokennel (eredet alapja: auto ⚙; az agent csak a sajat lancaba irhat). A kero az eredetet megadhatja: auto | prompt | info | vegyes."
+    },
+    {
+      "path": "functions/api/dd/otlet/[id].js",
+      "bytes": 719,
+      "lines": 14,
+      "leiras": "POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.",
+      "auto": "Double-Double: egy otlet megnyitasa a Muhelyben (POST /api/dd/otlet/<otlet-id>). Ha az otletnek mar van lanca, azt adja vissza; ha nincs, letrehozza (cim es cel az otletbol) es osszekoti. Valasz: {lanc_id, uj} - a felulet erre valt a Muhely fulre es a folytatasi ponthoz gorget."
     },
     {
       "path": "functions/api/dd/tokenek.js",
-      "bytes": 1782,
+      "bytes": 1814,
       "lines": 33,
       "leiras": "GET: Gábor Claude-jának tokenjei a Claude-órából (ma, a héten, utolsó kör); a Műhely az agent-kártyák alatt mutatja.",
       "auto": null
@@ -455,8 +466,8 @@
     },
     {
       "path": "functions/api/ideas/index.js",
-      "bytes": 1503,
-      "lines": 31,
+      "bytes": 1688,
+      "lines": 33,
       "leiras": "GET: az ötletek listája; POST: új ötlet (cím, részletek).",
       "auto": null
     },
@@ -497,7 +508,7 @@
     },
     {
       "path": "functions/api/verzio.js",
-      "bytes": 460,
+      "bytes": 468,
       "lines": 9,
       "leiras": "GET: az app verziója és az utolsó 10 mentés (data/verzio.json).",
       "auto": "Az app verzioja es a mentesek listaja (data/verzio.json; a mentes.mjs irja, a deployjal frissul)."
@@ -507,7 +518,42 @@
       "bytes": 105,
       "lines": 8,
       "leiras": null,
-      "auto": null
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+    },
+    {
+      "path": "ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md",
+      "bytes": 159,
+      "lines": 8,
+      "leiras": null,
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+    },
+    {
+      "path": "ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md",
+      "bytes": 278,
+      "lines": 8,
+      "leiras": null,
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+    },
+    {
+      "path": "ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md",
+      "bytes": 261,
+      "lines": 8,
+      "leiras": null,
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+    },
+    {
+      "path": "ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md",
+      "bytes": 138,
+      "lines": 8,
+      "leiras": null,
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
+    },
+    {
+      "path": "ideas/0011-local-ai-agent-integralasa.md",
+      "bytes": 119,
+      "lines": 8,
+      "leiras": null,
+      "auto": "Jóváhagyott ötlet (a commit-ideas workflow írja)"
     },
     {
       "path": "kuld.mjs",
@@ -518,14 +564,14 @@
     },
     {
       "path": "mentes.mjs",
-      "bytes": 8999,
-      "lines": 124,
+      "bytes": 11356,
+      "lines": 137,
       "leiras": "Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).",
       "auto": "Mentes es verzio: verzioszam, TERKEP.md (a csomag terkepe embernek es AI-nak), git-cimke es teljes zip. node mentes.mjs [patch|minor|major] \"mit tartalmaz\"   - uj verzio: terkep, commit, cimke, zip az output/ mappaba node mentes.mjs terkep                                 - csak a TERKEP.md ujrageneralasa (nincs commit)"
     },
     {
       "path": "package.json",
-      "bytes": 851,
+      "bytes": 893,
       "lines": 16,
       "leiras": "npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.",
       "auto": null
@@ -567,14 +613,14 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 77182,
-      "lines": 1266,
+      "bytes": 91863,
+      "lines": 1479,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
     {
       "path": "public/logo.svg",
-      "bytes": 2162,
+      "bytes": 2202,
       "lines": 41,
       "leiras": "Az Intuition logó: két ív (Dani és Gábor) szemmé áll össze, a pupilla arany szikra; ebből készülnek a PNG-ikonok (icons/, favicon.png) sharp-pal.",
       "auto": null
@@ -703,6 +749,13 @@
         "POST"
       ],
       "file": "functions/api/dd/lepes/index.js"
+    },
+    {
+      "route": "/api/dd/otlet/:id",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/otlet/[id].js"
     },
     {
       "route": "/api/dd/tokenek",
@@ -878,7 +931,7 @@
     "dev": "wrangler pages dev public --d1 DB=otletek",
     "db:init:local": "wrangler d1 execute otletek --local --config wrangler.toml.example --file=schema.sql",
     "dd:minta:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --file=dd/minta_lanc.sql",
-    "dd:proba:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command \"DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;\" && npm run dd:minta:local && node dd/proba_minta.mjs",
+    "dd:proba:local": "wrangler d1 execute DB --local --config dd/helyi.wrangler.json --persist-to .wrangler/state --command \"DELETE FROM dd_otlet_lanc; DELETE FROM dd_trigger_naplo; DELETE FROM dd_lepes; DELETE FROM dd_stadium; DELETE FROM dd_lanc; DELETE FROM dd_agent;\" && npm run dd:minta:local && node dd/proba_minta.mjs",
     "db:init": "wrangler d1 execute otletek --remote --file=schema.sql",
     "deploy": "wrangler pages deploy public"
   },
@@ -937,7 +990,7 @@
     },
     {
       "file": "dd_gen.mjs",
-      "summary": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je) és próba (séma-ellenőrzés, naprakész-e).",
+      "summary": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).",
       "usage": [
         "node dd_gen.mjs export [forras]",
         "node dd_gen.mjs",
