@@ -90,3 +90,4 @@ Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az ap
 <!-- Az alábbi listát a commit-ideas.yml bővíti. -->
 - **muhely** (gabor, 2026-12-06): [ideas/0006-muhely.md](ideas/0006-muhely.md)
 - **Forecast es predikcio: AI koltsegek, Munkamenet konnyitesek** (daniel, 2026-12-07): [ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md](ideas/0007-forecast-es-predikcio-ai-koltsegek-munkamenet-konn.md)
+- **Forecast es predikcio: emberi problemakra megoldasok** (daniel, 2026-12-07): [ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md](ideas/0008-forecast-es-predikcio-emberi-problemakra-megoldaso.md)
