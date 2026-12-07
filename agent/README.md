@@ -33,8 +33,9 @@ Mindent az `agent/telepit.ps1` csinál meg: Ollama, Git, Python 3.12 és Aider t
    ```
    powershell -ExecutionPolicy Bypass -File $HOME\Downloads\telepit.ps1 -Token XXXXX
    ```
-   A GGUF-ot magától megkeresi (Letöltések, Dokumentumok, Asztal, a felhasználói mappa). Ha máshol van:
-   `-Gguf "D:\modellek\gemma-4-12b-heretic-Q6_K.gguf"`. Ha kevés a memória: `-Kontextus 16384`
+   A GGUF-ot magától megkeresi: előbb a szokásos helyeken, aztán minden helyi meghajtón (ez pár perc is lehet).
+   Ha nem találja, kilistázza a talált .gguf fájlokat; akkor add meg: `-Gguf "D:\modellek\gemma-4-12b-heretic-Q6_K.gguf"`.
+   Újrafuttatás a telepítések nélkül, a modelltől: tedd hozzá a `-CsakModell` kapcsolót. Ha kevés a memória: `-Kontextus 16384`
    (és a runner `.env` fájljába `AGENT_KONTEXTUS=16384`).
 4. **Engedély a PR-nyitásra:** https://github.com/nmballi1-hue/gabor-webapp/settings/actions → lent **Workflow permissions** →
    pipáld be: **Allow GitHub Actions to create and approve pull requests** → **Save**.

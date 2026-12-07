@@ -110,6 +110,11 @@
       "kezdet": "2026-12-07T19:33:00.305Z",
       "veg": "2026-12-07T19:34:28.320Z",
       "megjegyzes": "Helyi agent: Ollama + telepit.ps1"
+    },
+    {
+      "kezdet": "2026-12-07T19:57:00.263Z",
+      "veg": "2026-12-07T19:57:27.872Z",
+      "megjegyzes": "telepit.ps1: GGUF minden meghajton, -CsakModell"
     }
   ]
 }

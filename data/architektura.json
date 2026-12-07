@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "456648de91505d32",
+  "forras_hash": "dc01302966a75c7c",
   "mappak": [
     {
       "path": "./",
@@ -157,8 +157,8 @@
     },
     {
       "path": "agent/README.md",
-      "bytes": 5148,
-      "lines": 72,
+      "bytes": 5325,
+      "lines": 73,
       "leiras": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (telepit.ps1, engedély).",
       "auto": null
     },
@@ -178,7 +178,7 @@
     },
     {
       "path": "agent/telepit.ps1",
-      "bytes": 6936,
+      "bytes": 8278,
       "lines": null,
       "leiras": "Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.",
       "auto": null
@@ -206,8 +206,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 4123,
-      "lines": 116,
+      "bytes": 4291,
+      "lines": 121,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },

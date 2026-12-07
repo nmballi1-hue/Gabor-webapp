@@ -1,6 +1,7 @@
 # Helyi agent - egyszeri telepites Dani gepen (Windows). Leiras: agent/README.md
 # Rendszergazdai PowerShellben:
 #   powershell -ExecutionPolicy Bypass -File $HOME\Downloads\telepit.ps1 -Token <a runner tokenje>
+# Ujra, a modelltol: ... -CsakModell -Token <token>   (ha a GGUF-ot nem talalja: -Gguf 'D:\ut\a.gguf')
 # Amit csinal (ami mar megvan, azt kihagyja):
 #   1. Ollama, Git, Python 3.12 es Aider telepitese (winget, pip)
 #   2. a gemma-4-12b-heretic-Q6_K GGUF megkeresese, es Ollama-modell belole 32768-as kontextussal
@@ -12,7 +13,8 @@ param(
   [string]$Modell = "gemma-4-12b-heretic",   # ezen a neven lesz az Ollamaban (egyezzen az agent/beallitas.json-nal)
   [int]$Kontextus = 32768,
   [string]$RunnerMappa = "C:\actions-runner",
-  [string]$Repo = "https://github.com/nmballi1-hue/Gabor-webapp"
+  [string]$Repo = "https://github.com/nmballi1-hue/Gabor-webapp",
+  [switch]$CsakModell                        # az 1. lepest (telepitesek) kihagyja, a modelltol folytatja
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
@@ -25,7 +27,12 @@ function Van($parancs) { return [bool](Get-Command $parancs -ErrorAction Silentl
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) { Write-Host "Rendszergazdakent inditsd a PowerShellt (jobb klikk -> Futtatas rendszergazdakent)." -ForegroundColor Red; exit 1 }
 
+Frissit-Path
+$ollamaUt = Join-Path $env:LOCALAPPDATA "Programs\Ollama"
+if (Test-Path "$ollamaUt\ollama.exe") { $env:Path += ";$ollamaUt" }
+
 # ---- 1. Ollama, Git, Python, Aider ----
+if ($CsakModell) { Write-Host "Telepitesek kihagyva (-CsakModell)." } else {
 Lepes "Ollama, Git, Python, Aider"
 foreach ($p in @(@{ Nev = "ollama"; Id = "Ollama.Ollama" }, @{ Nev = "git"; Id = "Git.Git" })) {
   if (Van $p.Nev) { Write-Host "$($p.Nev): megvan" }
@@ -53,6 +60,7 @@ if (-not $py312) {
 Write-Host "Aider telepitese / frissitese (par perc)..."
 & py -3.12 -m pip install --disable-pip-version-check -q --upgrade aider-chat
 if ($LASTEXITCODE -ne 0) { throw "Az Aider telepitese nem sikerult (lasd fent)." }
+}
 
 # Az Ollama szerver (a telepito magatol inditja, es a bejelentkezessel egyutt indul)
 function Ollama-Fut { try { Invoke-RestMethod "http://localhost:11434/api/version" -TimeoutSec 3 | Out-Null; return $true } catch { return $false } }
@@ -69,17 +77,32 @@ $megvan = (ollama list | Out-String) -match [regex]::Escape($Modell)
 if ($megvan -and -not $Gguf) { Write-Host "Mar megvan az Ollamaban." }
 else {
   if (-not $Gguf) {
-    Write-Host "A GGUF keresese (Letoltesek, LM Studio mappak, a felhasznaloi mappa)..."
-    $helyek = @("$HOME\Downloads", "$HOME\.lmstudio", "$HOME\.cache", "$HOME\Documents", "$HOME\Desktop", "$HOME")
-    foreach ($h in $helyek) {
+    # Elobb a szokasos helyek (gyors), aztan minden helyi meghajto (lassu, par perc is lehet).
+    $gyors = @("$HOME\Downloads", "$HOME\.lmstudio", "$HOME\.cache", "$HOME\Documents", "$HOME\Desktop", "$HOME\AppData\Local", "$HOME")
+    $meghajtok = @(Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Used -ne $null -and $_.Root -notlike "\\*" } | ForEach-Object { $_.Root })
+    function Legjobb($fajlok) {
+      $f = @($fajlok | Where-Object { $_.Name -notmatch "mmproj" })
+      foreach ($szuro in @({ $_.Name -match "heretic" -and $_.Name -match "Q6_K" }, { $_.Name -match "heretic" }, { $_.Name -match "gemma" -and $_.Name -match "12b" })) {
+        $t = $f | Where-Object $szuro | Sort-Object Length -Descending | Select-Object -First 1
+        if ($t) { return $t }
+      }
+      return $null
+    }
+    $mind = @()
+    foreach ($h in ($gyors + $meghajtok)) {
       if (-not (Test-Path $h)) { continue }
-      $talalat = Get-ChildItem -Path $h -Recurse -Filter "*.gguf" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -match "heretic" -and $_.Name -match "Q6_K" } | Select-Object -First 1
-      if ($talalat) { $Gguf = $talalat.FullName; break }
+      Write-Host "GGUF keresese: $h ..."
+      $mind += @(Get-ChildItem -Path $h -Recurse -Filter "*.gguf" -Force -ErrorAction SilentlyContinue)
+      $t = Legjobb $mind
+      if ($t) { $Gguf = $t.FullName; break }
+    }
+    if (-not $Gguf -and $mind.Count -gt 0) {
+      Write-Host "Ezeket a .gguf fajlokat talaltam, de egyik sem a heretic gemma:" -ForegroundColor Yellow
+      $mind | Sort-Object FullName -Unique | Select-Object -First 20 | ForEach-Object { Write-Host ("  " + $_.FullName) }
     }
   }
   if (-not $Gguf -or -not (Test-Path $Gguf)) {
-    throw "Nem talalom a gemma-4-12b-heretic-Q6_K .gguf fajlt. Add meg: -Gguf 'C:\ut\a\fajlhoz.gguf'"
+    throw "Nem talalom a gemma-4-12b-heretic .gguf fajlt egyik meghajton sem. Ha megvan, add meg: -CsakModell -Gguf 'D:\ut\a\fajlhoz.gguf'"
   }
   Write-Host "GGUF: $Gguf"
   $mf = Join-Path $env:TEMP "helyi-agent.Modelfile"
