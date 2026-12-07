@@ -80,3 +80,4 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az appot. Új elem automatikusan kerül ide, ha valamelyikünk jóváhagyott egy ötletet az appban.
 
 <!-- Az alábbi listát a commit-ideas.yml bővíti. -->
+- **muhely** (gabor, 2026-12-06): [ideas/0006-muhely.md](ideas/0006-muhely.md)
