@@ -55,3 +55,8 @@ Helyi próba: `figyelo\indit.ps1 -Helyi` (a `npm run dev` mellett), Claude nélk
 Minden válasz egy `claude -p` futás a folytatott beszélgetésen: a teljes előzmény újra beolvasódik (cache-ből olcsóbb),
 ezért egy hosszú beszélgetés folytatása a Pro limitből érezhetően visz. Ha sok lesz: `DD_CLAUDE_FOLYTAT=uj` (friss szál,
 a mezőt és a chatet akkor is látja), vagy a `.claude_figyelo.json` törlésével újrakezdés.
+
+## Parancsok a Chat All-ban (csak a gazda üzenetére)
+- `@claude tervezd <mit>` – a Claude (csak olvas) legfeljebb 6 lépést javasol; a figyelő felveszi őket a nyitott láncba (⚙, tervezett). A lépések a csomópont mezőn látszanak, a chatbe csak egy sor megy.
+- `@claude fejleszd T1 [T2 ...]` – a gépen egy **író jogú** Claude (ebben a mappában, `acceptEdits`, Bash csak node / npm run / npx wrangler / git status·diff·log·add·commit) megcsinálja a lépést: CLAUDE.md, munka, helyi próba, Napló, **helyi commit**. Push, reset, checkout, stash tiltva. A lépés a mezőn: tervezett → fut → kész / elbukott, a kimenet (commit, próba) a lépésen. Egyszerre egy fejlesztés; stop/vész alatt új lépés nem indul; közben a figyelő tovább válaszol. Jóváhagyás és push: a humán.
+

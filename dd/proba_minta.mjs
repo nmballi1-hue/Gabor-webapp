@@ -150,5 +150,15 @@ const orch = r.j.token;
 r = await a(orch, "POST", "/api/dd/lepes", { lanc_id: OL, stadium: "tervezes", cim: "figyelo terve", mit: "terv", hol: "figyelo/",
   kesz_ha: "kesz", vegrehajto: "human:gabor", var_ra: [`${OL}/T1`] });
 var_("a gazda orchestratora lepest vesz fel: tervezett, ⚙", r.s === 201 && r.j.lepes.allapot === "tervezett" && r.j.lepes.eredet === "auto", r);
+// A figyelo fejleszt (@claude fejleszd): a gazda orchestratora a gazda lepeset viszi tervezett -> fut -> kesz
+r = await a(orch, "POST", "/api/dd/lepes", { lanc_id: OL, stadium: "tervezes", cim: "figyelo fejleszti", mit: "m", hol: "figyelo/",
+  kesz_ha: "kesz", vegrehajto: "human:gabor" });
+const fl = r.j.lepes.id;
+r = await a(tok.dani, "POST", `/api/dd/agent/lepes/${encodeURIComponent(fl)}`, { allapot: "fut" });
+var_("mas gazda orchestratora nem viheti Gabor lepeset", r.s === 403, r);
+r = await a(orch, "POST", `/api/dd/agent/lepes/${encodeURIComponent(fl)}`, { allapot: "fut" });
+var_("Gabor orchestratora inditja (human:gabor lepes)", r.s === 200 && r.j.lepes.allapot === "fut", r);
+r = await a(orch, "POST", `/api/dd/agent/lepes/${encodeURIComponent(fl)}`, { allapot: "kesz", kimenet: "abc1234 · proba RENDBEN" });
+var_("kesz, kimenettel", r.s === 200 && r.j.lepes.allapot === "kesz" && r.j.lepes.kimenet.startsWith("abc1234"), r);
 await h("gabor", "DELETE", `/api/ideas/${otlet}`);
 vege();

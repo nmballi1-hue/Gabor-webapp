@@ -71,7 +71,11 @@ export async function agentLepes(db, a, id, b) {
   });
   const nem = async (status, ok) => { await naplo("elutasitva", ok).run(); return { status, error: ok }; };
 
-  if (l.vegrehajto !== `agent:${a.id}`) return nem(403, "Nem a te lepesed");
+  // A gazda orchestratora (a gepen futo figyelo, "@claude fejleszd") a gazda lepeset is viheti: human:<gazda>
+  // vagy a lancban a gazda agentje. A parancsot a figyelo csak a gazda chat-uzenetere fogadja el.
+  const gazdaje = a.fo_feladatkor === "orchestrator" && ["dani", "gabor"].includes(a.gazda)
+    && (l.vegrehajto === `human:${a.gazda}` || (L[`agent_${a.gazda}`] && l.vegrehajto === `agent:${L[`agent_${a.gazda}`]}`));
+  if (l.vegrehajto !== `agent:${a.id}` && !gazdaje) return nem(403, "Nem a te lepesed");
   if (L.allapot === "leallitva_vesz") return nem(409, "Veszleallitas: minden iras elutasitva");
   if (a.allapot === "leallitva") return nem(409, "Az agent le van allitva (stop)");
   if (L.allapot !== "fut") return nem(409, `A lanc allapota ${L.allapot}`);

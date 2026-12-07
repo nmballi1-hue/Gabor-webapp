@@ -292,6 +292,25 @@
         "ido": "2026-12-07T23:50:15.806Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-07T23:56:31.530Z",
+      "veg": "2026-12-07T23:58:21.696Z",
+      "megjegyzes": "Figyelo: @claude fejleszd, terv a mezore",
+      "token_kezdet": 150000,
+      "usage_kezdet": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-07T23:56:31.529Z"
+      },
+      "token_veg": 175000,
+      "tokenek": 25000,
+      "usage_veg": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-07T23:58:21.695Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }
