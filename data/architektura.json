@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "dc01302966a75c7c",
+  "forras_hash": "4091499b8389c76f",
   "mappak": [
     {
       "path": "./",
@@ -76,6 +76,10 @@
       "leiras": "Üzenetek: lekérés (újabbak egy id után) és küldés."
     },
     {
+      "path": "ideas/",
+      "leiras": null
+    },
+    {
       "path": "public/",
       "leiras": "Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest)."
     },
@@ -87,133 +91,133 @@
   "fajlok": [
     {
       "path": ".dev.vars.example",
-      "bytes": 181,
+      "bytes": 185,
       "lines": 5,
       "leiras": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
       "auto": null
     },
     {
       "path": ".github/commit-ideas-request",
-      "bytes": 29,
+      "bytes": 30,
       "lines": 2,
       "leiras": "Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.",
       "auto": null
     },
     {
       "path": ".github/list-ideas-request",
-      "bytes": 29,
+      "bytes": 30,
       "lines": 2,
       "leiras": "Ha ez a fájl változik, a list-ideas workflow kilistázza a tárolt ötleteket.",
       "auto": null
     },
     {
       "path": ".github/workflows/commit-ideas.yml",
-      "bytes": 3864,
+      "bytes": 3950,
       "lines": 87,
       "leiras": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja.",
       "auto": null
     },
     {
       "path": ".github/workflows/deploy.yml",
-      "bytes": 3640,
+      "bytes": 3735,
       "lines": 96,
       "leiras": "Push a main ágra → D1 és Pages projekt létrehozása ha kell, titkok beállítása, architektúra-összefoglaló, élesítés, füstpróba.",
       "auto": null
     },
     {
       "path": ".github/workflows/helyi-agent.yml",
-      "bytes": 1760,
+      "bytes": 1814,
       "lines": 55,
       "leiras": "Issue-ra tett agent címke (vagy kézi indítás) → a self-hosted runneren (Dani gépe, helyi-agent címke) lefut az agent/futtat.py; csak Dani és Gábor indíthatja, a main-re nem ír.",
       "auto": null
     },
     {
       "path": ".github/workflows/list-ideas.yml",
-      "bytes": 1655,
+      "bytes": 1692,
       "lines": 38,
       "leiras": "Kérésre kilistázza az adatbázisban tárolt ötleteket.",
       "auto": null
     },
     {
       "path": ".gitignore",
-      "bytes": 61,
+      "bytes": 67,
       "lines": 7,
       "leiras": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).",
       "auto": null
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 13160,
-      "lines": 83,
+      "bytes": 13680,
+      "lines": 85,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
     {
       "path": "README.md",
-      "bytes": 4590,
+      "bytes": 4669,
       "lines": 80,
       "leiras": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
       "auto": null
     },
     {
       "path": "agent/README.md",
-      "bytes": 5325,
+      "bytes": 5397,
       "lines": 73,
       "leiras": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (telepit.ps1, engedély).",
       "auto": null
     },
     {
       "path": "agent/beallitas.json",
-      "bytes": 621,
+      "bytes": 641,
       "lines": 21,
       "leiras": "A helyi agent beállításai (modell-szerver, modell, kontextus, tiltott fájlok); a gépen AGENT_* változókkal felülírható.",
       "auto": null
     },
     {
       "path": "agent/futtat.py",
-      "bytes": 10509,
+      "bytes": 10758,
       "lines": null,
       "leiras": "A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.",
       "auto": null
     },
     {
       "path": "agent/telepit.ps1",
-      "bytes": 8278,
+      "bytes": 8418,
       "lines": null,
       "leiras": "Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.",
       "auto": null
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 12467,
+      "bytes": 12589,
       "lines": 98,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
     {
       "path": "architektura.mjs",
-      "bytes": 9606,
+      "bytes": 9801,
       "lines": 196,
       "leiras": "Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.",
       "auto": "Architektura-kinyero: a kodbol es a deklaraciobol osszefoglalot keszit, hogy egy agentnek (Claude) ne kelljen minden fajlt vegigolvasnia."
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 2532,
+      "bytes": 2584,
       "lines": 53,
       "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 4291,
-      "lines": 121,
+      "bytes": 4725,
+      "lines": 131,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
     {
       "path": "data/kezi_orak.json",
-      "bytes": 1589,
+      "bytes": 1601,
       "lines": 13,
       "leiras": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
       "auto": null
@@ -262,7 +266,7 @@
     },
     {
       "path": "functions/_auth.js",
-      "bytes": 2726,
+      "bytes": 2804,
       "lines": 79,
       "leiras": "Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.",
       "auto": null
@@ -311,7 +315,7 @@
     },
     {
       "path": "functions/api/architektura.js",
-      "bytes": 355,
+      "bytes": 363,
       "lines": 9,
       "leiras": "GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).",
       "auto": "Az Architektura ful adata: a node architektura.mjs altal generalt osszefoglalo"
@@ -381,63 +385,70 @@
     },
     {
       "path": "functions/api/ideas/[id]/approve.js",
-      "bytes": 1356,
+      "bytes": 1385,
       "lines": 30,
       "leiras": "POST: ötlet jóváhagyása GitHubra küldéshez; DELETE: visszavonás (amíg nincs fent). Ha mindenki jóváhagyta, a commit-ideas workflow feltölti.",
       "auto": null
     },
     {
       "path": "functions/api/ideas/[id].js",
-      "bytes": 517,
+      "bytes": 528,
       "lines": 12,
       "leiras": "DELETE: saját ötlet törlése.",
       "auto": null
     },
     {
       "path": "functions/api/ideas/index.js",
-      "bytes": 1473,
+      "bytes": 1503,
       "lines": 31,
       "leiras": "GET: az ötletek listája; POST: új ötlet (cím, részletek).",
       "auto": null
     },
     {
       "path": "functions/api/login.js",
-      "bytes": 468,
+      "bytes": 477,
       "lines": 10,
       "leiras": "POST: felhasználónév + jelszó → munkamenet-süti.",
       "auto": null
     },
     {
       "path": "functions/api/logout.js",
-      "bytes": 173,
+      "bytes": 178,
       "lines": 6,
       "leiras": "POST: a süti törlése.",
       "auto": null
     },
     {
       "path": "functions/api/me.js",
-      "bytes": 365,
+      "bytes": 373,
       "lines": 9,
       "leiras": "GET: ki van belépve (vagy null).",
       "auto": null
     },
     {
       "path": "functions/api/messages/index.js",
-      "bytes": 1421,
+      "bytes": 1452,
       "lines": 32,
       "leiras": "GET: üzenetek (after=id után az újabbak); POST: új üzenet.",
       "auto": null
     },
     {
       "path": "functions/api/orak.js",
-      "bytes": 6152,
+      "bytes": 6284,
       "lines": 133,
       "leiras": "Órák: heti vállalás, saját stopper (start/stop), munkamenet törlése, Claude órája és a kézi bejegyzések a data/-ból.",
       "auto": null
     },
     {
+      "path": "ideas/0006-muhely.md",
+      "bytes": 105,
+      "lines": 8,
+      "leiras": null,
+      "auto": null
+    },
+    {
       "path": "kuld.mjs",
-      "bytes": 2069,
+      "bytes": 2112,
       "lines": 44,
       "leiras": "Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.",
       "auto": "Uzenet vagy otlet kuldese a kozos webappba, parancssorbol. A belepesi adatok a .env fajlban allnak (nincs a git-ben): WEBAPP_URL=https://gabor-webapp.pages.dev"
@@ -486,42 +497,42 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 48579,
+      "bytes": 49518,
       "lines": 908,
-      "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a rejtett Double-Double fül (az URL végén #dd: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
+      "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
     {
       "path": "public/logo.svg",
-      "bytes": 2839,
+      "bytes": 2900,
       "lines": 62,
       "leiras": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).",
       "auto": null
     },
     {
       "path": "public/manifest.webmanifest",
-      "bytes": 600,
+      "bytes": 617,
       "lines": 18,
       "leiras": "Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.",
       "auto": null
     },
     {
       "path": "public/sw.js",
-      "bytes": 1108,
+      "bytes": 1139,
       "lines": 32,
       "leiras": "Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.",
       "auto": "Minimal service worker: makes the app installable and shows the cached shell when offline. API calls always go to the network."
     },
     {
       "path": "schema.sql",
-      "bytes": 1384,
+      "bytes": 1428,
       "lines": 45,
       "leiras": "Az adatbázis táblái kézi futtatáshoz (ideas, messages, approvals, idea_commits, vallalas, munkamenet).",
       "auto": null
     },
     {
       "path": "wrangler.toml.example",
-      "bytes": 191,
+      "bytes": 199,
       "lines": 9,
       "leiras": "Minta a Cloudflare-beállításhoz; a deploy workflow a valódit magától írja meg.",
       "auto": null
@@ -746,7 +757,7 @@
     },
     {
       "id": "tabDd",
-      "label": "DD"
+      "label": "Műhely"
     }
   ],
   "npm": {

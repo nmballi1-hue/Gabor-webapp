@@ -40,8 +40,8 @@
   .empty { color:var(--muted); text-align:center; padding:30px 0; }
   .hidden { display:none !important; }
   #login { max-width: 340px; margin: 12vh auto 0; }
-  .tabs { display:flex; gap:6px; margin-bottom:16px; }
-  .tabs button { flex:1; background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .tabs button { flex:1 1 auto; min-width:0; white-space:nowrap; background:#fff; color:var(--ink); border:1px solid var(--line); }
   .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
   .badge { display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:#e74c3c; color:#fff; font-size:.75rem; line-height:18px; }
   #msgs { height: calc(100vh - 260px); min-height: 260px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:12px; }
@@ -97,7 +97,7 @@
   .sess:first-child { border-top:0; }
   .sess .note { color:var(--muted); flex:1; overflow-wrap:anywhere; }
   .sublabel { color:var(--muted); font-size:.85rem; margin:0 0 8px; }
-  /* ---- Double-Double (rejtett fül: /#dd) ---- */
+  /* ---- Double-Double (Műhely fül; /#dd közvetlenül ide nyit) ---- */
   body.wide main { max-width: 1240px; }
   .dd-grid { display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; }
   .dd-side { flex:1 1 220px; max-width:270px; display:flex; flex-direction:column; gap:12px; }
@@ -164,7 +164,7 @@
       <button id="tabChat">Üzenetek<span id="unread" class="badge hidden"></span></button>
       <button id="tabHours">Órák ⏱</button>
       <button id="tabArch">Architektúra</button>
-      <button id="tabDd" class="hidden" title="Double-Double (rejtett fül)">DD</button>
+      <button id="tabDd" title="Double-Double">Műhely</button>
     </nav>
 
     <div id="archView" class="hidden">
@@ -715,7 +715,7 @@ function renderArch(a) {
   $("archFoot").textContent = `${a.fajlok.length} fájl · ${a.api.length} végpont · ${a.tablak.length} tábla · forrás-hash ${a.forras_hash}`;
 }
 
-// ---- Double-Double (rejtett fül: az URL végén #dd) ----
+// ---- Double-Double (Műhely fül; az URL végén #dd közvetlenül ide nyit) ----
 // A motor a szerveren van (/api/dd/...): itt csak megjelenítés és trigger-küldés. 10 mp-enként frissül.
 const DD_NEV = { dani: "Dani", gabor: "Gábor" };
 const DD_STAD = { tervezes: "Tervezés", beallitas: "Beállítás", fejlesztes: "Fejlesztés" };
@@ -723,7 +723,7 @@ const DD_ST_ALL = { nem_indult: "vár", fut: "folyamatban", kesz: "kész", felfu
 const DD_SZEREP = { orchestrator: "Orchestrator", builder: "Builder" };
 let dd = { lancId: null, t: null, en: null, timer: null };
 
-function ddMutat() { if (location.hash === "#dd") { $("tabDd").classList.remove("hidden"); if (me) setTab("dd"); } }
+function ddMutat() { if (location.hash === "#dd" && me) setTab("dd"); }
 window.addEventListener("hashchange", ddMutat);
 
 function ddFul(aktiv) {
