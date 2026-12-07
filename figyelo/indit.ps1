@@ -4,6 +4,12 @@
 # A tokenek felhasznaloi kornyezeti valtozokban vannak (lasd figyelo/README.md), ez a fajl nem tartalmaz titkot.
 param([switch]$Helyi, [switch]$Szaraz)
 
+# a felhasznaloi valtozok akkor is, ha ez az ablak a beallitasuk elott nyilt
+foreach ($n in "DD_AGENT_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN") {
+  if (-not [Environment]::GetEnvironmentVariable($n, "Process")) {
+    $u = [Environment]::GetEnvironmentVariable($n, "User"); if ($u) { [Environment]::SetEnvironmentVariable($n, $u, "Process") }
+  }
+}
 $hiany = @()
 if (-not $env:DD_AGENT_TOKEN) { $hiany += "DD_AGENT_TOKEN (a Muhelyben az A gomb adja)" }
 if (-not $env:CLAUDE_CODE_OAUTH_TOKEN) { Write-Host "Figyelem: nincs CLAUDE_CODE_OAUTH_TOKEN - ha a claude nincs bejelentkezve, a valaszok helyett hibat ir a chatbe (claude setup-token)." }
