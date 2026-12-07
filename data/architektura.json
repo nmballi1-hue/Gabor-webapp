@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "f6a881f6302f7b73",
+  "forras_hash": "5aff93903c1a71f0",
   "mappak": [
     {
       "path": "./",
@@ -147,8 +147,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 18873,
-      "lines": 93,
+      "bytes": 19550,
+      "lines": 94,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -189,8 +189,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 13910,
-      "lines": 106,
+      "bytes": 14078,
+      "lines": 107,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -504,63 +504,70 @@
     },
     {
       "path": "public/favicon.png",
-      "bytes": 5430,
+      "bytes": 2351,
       "lines": null,
       "leiras": "Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).",
       "auto": null
     },
     {
       "path": "public/icons/apple-touch-icon.png",
-      "bytes": 43930,
+      "bytes": 14450,
       "lines": null,
       "leiras": "iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).",
       "auto": null
     },
     {
       "path": "public/icons/icon-192.png",
-      "bytes": 42605,
+      "bytes": 16146,
       "lines": null,
       "leiras": "Ikon a telepített apphoz (Android).",
       "auto": null
     },
     {
       "path": "public/icons/icon-512.png",
-      "bytes": 181031,
+      "bytes": 56587,
       "lines": null,
       "leiras": "Nagy ikon a telepített apphoz.",
       "auto": null
     },
     {
       "path": "public/icons/maskable-512.png",
-      "bytes": 78714,
+      "bytes": 43549,
       "lines": null,
       "leiras": "Androidos maszkolható ikon: a logó biztonsági margóval, sötét alapon.",
       "auto": null
     },
     {
       "path": "public/index.html",
-      "bytes": 75012,
+      "bytes": 75016,
       "lines": 1239,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
     {
       "path": "public/logo.svg",
+      "bytes": 2162,
+      "lines": 41,
+      "leiras": "Az Intuition logó: két ív (Dani és Gábor) szemmé áll össze, a pupilla arany szikra; ebből készülnek a PNG-ikonok (icons/, favicon.png) sharp-pal.",
+      "auto": null
+    },
+    {
+      "path": "public/logo_otletek.svg",
       "bytes": 2900,
       "lines": 62,
-      "leiras": "A logó: villanykörte Dani és Gábor nevével; ebből készülnek a PNG-ikonok (icons/, favicon.png).",
+      "leiras": "A korábbi Ötletek-logó (villanykörte Dani és Gábor nevével), megőrizve.",
       "auto": null
     },
     {
       "path": "public/manifest.webmanifest",
-      "bytes": 617,
+      "bytes": 659,
       "lines": 18,
       "leiras": "Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.",
       "auto": null
     },
     {
       "path": "public/sw.js",
-      "bytes": 1139,
+      "bytes": 1141,
       "lines": 32,
       "leiras": "Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.",
       "auto": "Minimal service worker: makes the app installable and shows the cached shell when offline. API calls always go to the network."

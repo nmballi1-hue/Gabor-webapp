@@ -1,6 +1,6 @@
 // Minimal service worker: makes the app installable and shows the cached
 // shell when offline. API calls always go to the network.
-const CACHE = "otletek-v1";
+const CACHE = "intuition-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
