@@ -97,3 +97,4 @@ Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az ap
 - **Otletek automatikus atmozgatasa feladatta** (daniel, 2026-12-07): [ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md](ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md)
 - **Kepszerkeszto integralasa lokalis futtatassal** (daniel, 2026-12-07): [ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md](ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md)
 - **Local AI agent integralasa** (daniel, 2026-12-07): [ideas/0011-local-ai-agent-integralasa.md](ideas/0011-local-ai-agent-integralasa.md)
+- **Browser agent** (gabor, 2026-12-07): [ideas/0012-browser-agent.md](ideas/0012-browser-agent.md)
