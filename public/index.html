@@ -13,17 +13,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ötletek">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try { document.documentElement.dataset.skin = localStorage.getItem("skin") || "snow"; } catch { document.documentElement.dataset.skin = "snow"; }</script>
 <style>
-  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7385; --accent:#2f6fde; --line:#e2e5ea; --claude:#c2622d; }
+  /* Skinek: Snow (alap, fehér), Elegantó (a Műhely skinje: grafit, narancs, bronz keret), Feladatkezelő (a Dió_OS Feladatok világa: meleg fekete, arany).
+     A választás a fejlécben, a böngészőben marad meg (localStorage "skin"). */
+  :root { --bg:#f4f5f7; --card:#fff; --ink:#1d2330; --muted:#6b7385; --accent:#2f6fde; --line:#e2e5ea; --claude:#c2622d;
+    --field:#fff; --on-accent:#fff; --soft:#eceef2; --frame:var(--line); --head:var(--ink); color-scheme:light; }
+  html[data-skin="eleganto"] { --bg:#15181c; --card:#1e2328; --ink:#f2ede6; --muted:#9aa3ab; --accent:#ff7a1a; --line:#343b42; --claude:#d6b183;
+    --field:#121519; --on-accent:#10131a; --soft:#2d3238; --frame:#6b5635; --head:#d6b183; color-scheme:dark; }
+  html[data-skin="feladatkezelo"] { --bg:#0c0c0b; --card:#21211f; --ink:#ece9e2; --muted:#949893; --accent:#e0a93f; --line:#3a3a35; --claude:#e08a4f;
+    --field:#30302c; --on-accent:#0c0c0b; --soft:#30302c; --frame:#3a3a35; --head:#e0a93f; color-scheme:dark; }
+  html[data-skin="eleganto"] .card { box-shadow:inset 0 0 0 1px rgba(214,177,131,.08); }
+  html[data-skin="feladatkezelo"] .card { border-radius:12px; }
+  html:not([data-skin="snow"]) .pill { background:rgba(255,255,255,.08); color:var(--ink); }
+  html:not([data-skin="snow"]) .pill.fut { background:rgba(224,138,79,.18); color:#f0b27a; }
+  html:not([data-skin="snow"]) .pill.kesz, html:not([data-skin="snow"]) .pill.jovahagyva { background:rgba(52,211,153,.15); color:#6ee7b7; }
+  html:not([data-skin="snow"]) .pill.elbukott, html:not([data-skin="snow"]) .pill.leallitva, html:not([data-skin="snow"]) .pill.leallitva_vesz { background:rgba(248,113,113,.15); color:#fca5a5; }
+  html:not([data-skin="snow"]) .pill.felfuggesztve { background:rgba(167,139,250,.15); color:#c4b5fd; }
+  html:not([data-skin="snow"]) .dd-step.fut { background:rgba(224,138,79,.08); }
+  html:not([data-skin="snow"]) .dd-token { background:rgba(224,169,63,.1); border-color:rgba(224,169,63,.4); }
+  html:not([data-skin="snow"]) .error { color:#fca5a5; }
+  .skinsel { font:inherit; font-size:.85rem; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
   main { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-  h1 { font-size: 1.5rem; margin:0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
-  input, textarea { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; background:#fff; }
+  header > div { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  @media (max-width: 480px) { header { align-items:flex-start; gap:8px; } header .skinsel { max-width:120px; } }
+  h1 { font-size: 1.5rem; margin:0; color:var(--head); }
+  .card { background:var(--card); border:1px solid var(--frame); border-radius:10px; padding:16px; margin-bottom:12px; }
+  input, textarea { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; background:var(--field); color:var(--ink); }
   textarea { min-height: 90px; resize: vertical; }
-  button { font:inherit; padding:9px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button { font:inherit; padding:9px 16px; border:0; border-radius:8px; background:var(--accent); color:var(--on-accent); cursor:pointer; }
   button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
   button.link { background:none; color:var(--muted); padding:0; font-size:.85rem; }
   .meta { color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
@@ -35,18 +56,18 @@
   button.small { padding:6px 12px; font-size:.85rem; white-space:nowrap; }
   .error { color:#c0392b; min-height:1.2em; margin:0 0 8px; font-size:.9rem; }
   .filters { display:flex; gap:6px; margin:18px 0 10px; flex-wrap:wrap; }
-  .filters button { background:#fff; color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
-  .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .filters button { background:var(--card); color:var(--ink); border:1px solid var(--line); padding:6px 12px; font-size:.9rem; }
+  .filters button.on { background:var(--ink); color:var(--card); border-color:var(--ink); }
   .empty { color:var(--muted); text-align:center; padding:30px 0; }
   .hidden { display:none !important; }
   #login { max-width: 340px; margin: 12vh auto 0; }
   .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
-  .tabs button { flex:1 1 auto; min-width:0; white-space:nowrap; background:#fff; color:var(--ink); border:1px solid var(--line); }
-  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tabs button { flex:1 1 auto; min-width:0; white-space:nowrap; background:var(--card); color:var(--ink); border:1px solid var(--line); }
+  .tabs button.on { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
   .badge { display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:#e74c3c; color:#fff; font-size:.75rem; line-height:18px; }
   #msgs { height: calc(100vh - 260px); min-height: 260px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:12px; }
-  .msg { max-width: 80%; padding:8px 12px; border-radius:14px; background:#eceef2; align-self:flex-start; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; }
-  .msg.mine { background:var(--accent); color:#fff; align-self:flex-end; }
+  .msg { max-width: 80%; padding:8px 12px; border-radius:14px; background:var(--soft); align-self:flex-start; white-space:pre-wrap; word-wrap:break-word; line-height:1.4; }
+  .msg.mine { background:var(--accent); color:var(--on-accent); align-self:flex-end; }
   .msg small { display:block; font-size:.72rem; opacity:.7; margin-top:2px; }
   .daysep { align-self:center; color:var(--muted); font-size:.75rem; margin:6px 0; }
   #chatForm { display:flex; gap:8px; margin-top:10px; }
@@ -64,11 +85,11 @@
   .dirname { font-family:ui-monospace, Consolas, monospace; font-weight:600; white-space:nowrap; }
   .desc { color:var(--muted); font-size:.88rem; }
   .file { display:flex; gap:8px; padding:5px 0 5px 18px; font-size:.88rem; align-items:baseline; }
-  .file code, .arch-row code { font-family:ui-monospace, Consolas, monospace; font-size:.85rem; background:#f0f2f6; padding:1px 5px; border-radius:4px; white-space:nowrap; }
+  .file code, .arch-row code { font-family:ui-monospace, Consolas, monospace; font-size:.85rem; background:var(--soft); padding:1px 5px; border-radius:4px; white-space:nowrap; }
   .file .lines { color:var(--muted); font-size:.75rem; white-space:nowrap; }
   .arch-row { padding:6px 0; border-top:1px solid var(--line); font-size:.9rem; line-height:1.45; }
   .arch-row:first-child { border-top:0; }
-  .method { display:inline-block; font-size:.7rem; font-weight:700; color:#fff; background:var(--accent); border-radius:4px; padding:1px 5px; margin-right:4px; }
+  .method { display:inline-block; font-size:.7rem; font-weight:700; color:var(--on-accent); background:var(--accent); border-radius:4px; padding:1px 5px; margin-right:4px; }
   .brand { display:flex; align-items:center; gap:10px; }
   .brand img { width:36px; height:36px; }
   .logo-big { display:block; width:88px; height:88px; margin:0 auto 10px; }
@@ -93,7 +114,7 @@
   .tokgrid > div { flex:1 1 120px; background:var(--bg); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; }
   .tokgrid b { font-size:1.1rem; font-variant-numeric:tabular-nums; }
   .person .meta { margin-bottom:4px; }
-  .bar { height:12px; border-radius:6px; background:#eceef2; overflow:hidden; }
+  .bar { height:12px; border-radius:6px; background:var(--soft); overflow:hidden; }
   .bar > div { height:100%; background:var(--accent); border-radius:6px; transition:width .4s; }
   .bar > div.full { background:#1e9e5a; }
   .live { color:#1e9e5a; font-size:.8rem; font-weight:600; }
@@ -107,9 +128,10 @@
   .dd-side { flex:1 1 220px; max-width:270px; display:flex; flex-direction:column; gap:12px; }
   .dd-main { flex:999 1 520px; min-width:0; display:flex; flex-direction:column; gap:12px; }
   .dd-strip { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .dd-strip .ava { width:36px; height:36px; border-radius:50%; background:#e7e5de; display:flex; align-items:center; justify-content:center; font-weight:600; flex:none; }
+  .dd-strip .ava { width:36px; height:36px; border-radius:50%; background:var(--soft); display:flex; align-items:center; justify-content:center; font-weight:600; flex:none; }
   .dd-strip .expl { flex:1 1 280px; font-size:.88rem; background:var(--bg); border-radius:8px; padding:8px 12px; }
   .dd-cap { font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  html:not([data-skin="snow"]) .dd-cap { color:var(--head); }
   .dd-agent { display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
   .dd-agent.mine { border:2px solid var(--accent); }
   .dd-agent .nm { font-weight:600; font-size:1.1rem; }
@@ -180,7 +202,7 @@
   <section id="app" class="hidden">
     <header>
       <h1 class="brand"><img src="/logo.svg" alt="">Ötletek</h1>
-      <div><span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
+      <div><select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
     </header>
 
     <nav class="tabs">
@@ -1028,6 +1050,17 @@ $("ddStepForm").onsubmit = async (e) => {
     ddBetolt();
   } catch (err) { $("ddError").textContent = err.message; }
 };
+
+// Skin: Snow | Elegantó | Feladatkezelő (localStorage, ezen a gépen/telefonon marad meg)
+const SKIN_SZIN = { snow: "#2f6fde", eleganto: "#15181c", feladatkezelo: "#0c0c0b" };
+function skinBeallit(sk) {
+  if (!SKIN_SZIN[sk]) sk = "snow";
+  document.documentElement.dataset.skin = sk; try { localStorage.setItem("skin", sk); } catch {} $("skinSel").value = sk;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", SKIN_SZIN[sk]);
+}
+$("skinSel").onchange = (e) => skinBeallit(e.target.value);
+let skinMentett = null; try { skinMentett = localStorage.getItem("skin"); } catch {}
+skinBeallit(skinMentett || "snow");
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 api("/api/me").then(d => { me = d.user; me ? showApp() : showLogin(); }).catch(showLogin);

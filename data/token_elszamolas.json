@@ -1,6 +1,6 @@
 {
   "_mi": "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-07T20:41:44.556Z",
+  "frissitve": "2026-12-07T20:48:52.583Z",
   "osszesen": {
     "terv": {
       "lepesek": 80,
@@ -8,9 +8,9 @@
       "kimenet": 113321
     },
     "fejlesztes": {
-      "lepesek": 518,
-      "tokenek": 119074675,
-      "kimenet": 370012
+      "lepesek": 544,
+      "tokenek": 125873465,
+      "kimenet": 383647
     }
   },
   "fazisok": [
@@ -60,11 +60,11 @@
       "munkamenet": "ffd3de60",
       "kezdet": "2026-12-06T00:00:00Z",
       "veg": null,
-      "lepesek": 229,
-      "tokenek": 41084164,
-      "kimenet": 165074,
+      "lepesek": 255,
+      "tokenek": 47882954,
+      "kimenet": 178709,
       "elso": "2026-12-06T03:48:28.080Z",
-      "utolso": "2026-12-07T20:41:35.857Z"
+      "utolso": "2026-12-07T20:48:36.337Z"
     }
   ],
   "hetek": {
@@ -87,9 +87,9 @@
         "kimenet": 0
       },
       "fejlesztes": {
-        "lepesek": 121,
-        "tokenek": 21386528,
-        "kimenet": 61053
+        "lepesek": 147,
+        "tokenek": 28185318,
+        "kimenet": 74688
       }
     }
   },
@@ -105,9 +105,9 @@
       "kimenet": 291514
     },
     "2026-12-07": {
-      "lepesek": 121,
-      "tokenek": 21386528,
-      "kimenet": 61053
+      "lepesek": 147,
+      "tokenek": 28185318,
+      "kimenet": 74688
     }
   }
 }

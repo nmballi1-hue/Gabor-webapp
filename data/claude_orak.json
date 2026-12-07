@@ -146,6 +146,14 @@
       "token_kezdet": 16736683,
       "token_veg": 21386528,
       "tokenek": 4649845
+    },
+    {
+      "kezdet": "2026-12-07T20:45:42.877Z",
+      "veg": "2026-12-07T20:48:52.102Z",
+      "megjegyzes": "Skinek: Snow, Eleganto, Feladatkezelo",
+      "token_kezdet": 23379484,
+      "token_veg": 28185318,
+      "tokenek": 4805834
     }
   ]
 }
