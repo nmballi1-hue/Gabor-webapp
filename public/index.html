@@ -372,7 +372,7 @@ function render() {
   }
 }
 
-// Approval bar: both users must approve before the idea is committed to GitHub
+// Approval bar: one approval from any user commits the idea to GitHub
 function approvalBar(i) {
   const bar = document.createElement("div"); bar.className = "approve";
   const got = (i.approvals || "").split(",").filter(Boolean);
@@ -382,13 +382,10 @@ function approvalBar(i) {
     a.href = `https://github.com/${repo}/blob/main/${i.commit_path}`; a.target = "_blank"; a.rel = "noopener";
     a.textContent = "✅ Fent van a GitHubon";
     status.appendChild(a);
-  } else if (approvers.length && approvers.every(u => got.includes(u))) {
-    status.textContent = "⏳ Mindketten jóváhagytátok, hamarosan felkerül a GitHubra";
+  } else if (got.length) {
+    status.textContent = `⏳ ${got.join(", ")} jóváhagyta, hamarosan felkerül a GitHubra`;
   } else {
-    const missing = approvers.filter(u => !got.includes(u));
-    status.textContent = got.length
-      ? `👍 ${got.join(", ")} jóváhagyta · ${missing.join(", ")} még nem`
-      : "Még senki nem hagyta jóvá";
+    status.textContent = "Még senki nem hagyta jóvá";
   }
   bar.appendChild(status);
   if (!i.commit_sha) {

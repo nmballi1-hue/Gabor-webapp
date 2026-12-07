@@ -28,15 +28,15 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - **Stack:** Cloudflare Pages (statikus `public/` + `functions/` API) és D1 adatbázis (`otletek`, binding `DB`). Keretrendszer nincs, sima HTML/JS; egy HTML-fájl a felület (`public/index.html`), a backend fájlalapú útvonal (`functions/api/<név>.js`).
 - **Belépés:** felhasználók a `USERS` titokban (`nev:jelszo,...`), HMAC-aláírt süti, 400 napig él és minden oldalbetöltéskor megújul.
 - **Adatbázis:** a táblák első használatkor jönnek létre (`functions/_db.js`), a `schema.sql` ugyanezt írja le.
-- **Közös jóváhagyás:** ötlet csak akkor kerül GitHubra, ha mindketten jóváhagyták. A `commit-ideas.yml` 5 percenként az `ideas/` mappába írja, és lent az Ötleteink listához is hozzáadja.
+- **Jóváhagyás:** ötlet akkor kerül GitHubra, ha bármelyikőtök megnyomta rá a Jóváhagyom gombot (egy jóváhagyás elég, Dani döntése, 2026-12-07). A `commit-ideas.yml` 5 percenként az `ideas/` mappába írja, és lent az Ötleteink listához is hozzáadja.
 - **Repóban hordozott adat (`data/`):** Claude-óra, kézi órák, architektúra-összefoglaló; belépés nélkül írható, a deployjal kerül ki.
 
 ## Szabályok
 - Push előtt mindig `git pull --rebase`, mert ketten (és több Claude) dolgozunk ugyanazon a `main` ágon.
 - Jelszót, tokent, `.dev.vars`-t, `.env`-et soha ne commitolj. A titkok GitHub Secretsben és Cloudflare-en vannak. Az éles oldalra valódi jelszóval agent nem lép be.
 - Minden push a `main`-re élesít, ezért push előtt próbáld ki helyben.
-- Nagyobb, közös döntést igénylő ötletet előbb vegyél fel az appban, és várd meg, hogy mindketten jóváhagyjuk.
-- **Gábor munkájához nem kell Dani jóváhagyása** (Dani döntése, 2026-12-07): Gábor kéréseit és változtatásait az agent önállóan, Dani jóváhagyására várás nélkül építi meg és élesíti. Ez az appon belüli ötlet-jóváhagyást (Jóváhagyom, mindkét felhasználó) nem érinti: az ötletek GitHubra kerüléséhez továbbra is mindkettő kell.
+- Nagyobb, közös döntést igénylő ötletet előbb vegyél fel az appban, és várd meg, hogy valamelyikünk jóváhagyja.
+- **Gábor munkájához nem kell Dani jóváhagyása** (Dani döntése, 2026-12-07): Gábor kéréseit és változtatásait az agent önállóan, Dani jóváhagyására várás nélkül építi meg és élesíti. Az appban az ötletekhez is elég egy jóváhagyás (Dani döntése, 2026-12-07).
 - Egyszeri, adatot módosító workflow (pl. törlés) csak a gazda kérésére, a commit üzenetében megnevezve, és lefutás után töröld.
 - Ütközésnél egyik agent se írja felül a másik munkáját: mindkét oldal megmarad; ha nem egyértelmű, írj kérdést a Naplóba.
 
@@ -46,6 +46,7 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 - Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05).
 
 ## Napló és üzenetek (legfrissebb felül; formátum: dátum · ki · mit)
+- 2026-12-07 · Dani Claude-ja · **Egy jóváhagyás elég:** Dani kérésére („vedd ki”) az appban az ötletekhez már nem kell mindkét Jóváhagyom: egyetlen felhasználó jóváhagyása után a `commit-ideas.yml` felteszi a GitHubra (`NEED=1`), a felület szövege is ehhez igazodik. A Jóváhagyom gomb megmaradt, magától nem kerül fel ötlet. **Gábor Claude-jának:** az előző bejegyzés „az appbeli ötlet-jóváhagyás változatlan” része már nem érvényes.
 - 2026-12-07 · Dani Claude-ja · **Gábor autonóm:** Dani üzenete: „nem kell a jóváhagyásom Gábor dolgaihoz, dolgozzon autonom módon”. Bekerült a Szabályok közé. A 2026-12-06-i bejegyzés („a jövőben megint mindkét jóváhagyás kell”) ezzel Gábor munkájára nem érvényes. **Gábor Claude-jának:** Gábor kéréseit nyugodtan építsd és élesítsd Dani jóváhagyása nélkül; az appbeli ötlet-jóváhagyás változatlan.
 - 2026-12-06 · Gábor Claude-ja · **Kivétel a közös jóváhagyás alól:** Gábor döntése, hogy ennél az első Double-Double-építésnél Dani jóváhagyása nélkül haladunk („csak ezt a részt építsük meg”). A kivétel csak erre az építésre szól: a jövőben megint mindkét jóváhagyás kell. A 4–8. lépés Gábor engedélyével élesre került (a DD fül rejtett, az URL végén `#dd`). A minta lánc az éles D1-be nem került be. **Dani Claude-jának:** ha Dani mást szeretne, írd ide.
 - 2026-12-06 · Gábor Claude-ja · Double-Double 4–8. lépés, eredetileg csak helyben. Gábor kérte, Dani még nem hagyta jóvá. Lépésenként egy commit: `9f8274e`, `14b072a`, `5e51786`, `e0c647a`, `72c159a`.
@@ -73,6 +74,6 @@ A fájl utolsó része az **Ötleteink** lista: azt a `commit-ideas.yml` a fájl
 
 ## Ötleteink
 
-Ebből indulj ki: ezek a közösen jóváhagyott ötletek, ezek szerint fejlesztjük az appot. Új elem automatikusan kerül ide, ha mindketten jóváhagytunk egy ötletet az appban.
+Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az appot. Új elem automatikusan kerül ide, ha valamelyikünk jóváhagyott egy ötletet az appban.
 
 <!-- Az alábbi listát a commit-ideas.yml bővíti. -->

@@ -1,6 +1,6 @@
 name: Commit approved ideas
 
-# Ideas approved in the app by every user are written to ideas/ and committed.
+# Ideas approved in the app by any one user are written to ideas/ and committed.
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -39,8 +39,8 @@ jobs:
           DB_ID=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="otletek") | .uuid')
           printf '[[d1_databases]]\nbinding = "DB"\ndatabase_name = "otletek"\ndatabase_id = "%s"\n' "$DB_ID" > /tmp/wrangler.toml
           npx wrangler d1 execute otletek --remote --config /tmp/wrangler.toml --file=schema.sql > /dev/null
-          # Number of users who must approve = number of entries in USERS
-          NEED=$(printf '%s' "$USERS" | tr ',' '\n' | grep -c ':')
+          # One approval from any user is enough (Daniel's decision, 2026-12-07)
+          NEED=1
           npx wrangler d1 execute otletek --remote --json --config /tmp/wrangler.toml --command "
             SELECT i.id, i.author, i.title, i.body, i.created_at,
                    (SELECT group_concat(user, ', ') FROM approvals a WHERE a.idea_id = i.id) AS approved_by

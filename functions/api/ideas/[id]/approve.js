@@ -2,7 +2,7 @@ import { getUser, json } from "../../../_auth.js";
 import { ensureSchema } from "../../../_db.js";
 
 // POST approves an idea for committing to GitHub, DELETE withdraws the approval.
-// Once every user has approved, the commit-ideas workflow commits it.
+// Once any one user has approved, the commit-ideas workflow commits it.
 async function committed(env, id) {
   return !!(await env.DB.prepare("SELECT 1 FROM idea_commits WHERE idea_id = ?").bind(id).first());
 }
