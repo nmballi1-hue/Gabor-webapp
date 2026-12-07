@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "665a4e837091cebc",
+  "forras_hash": "67a673e08a2d7a6d",
   "mappak": [
     {
       "path": "./",
@@ -34,6 +34,10 @@
     {
       "path": "dd/",
       "leiras": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció."
+    },
+    {
+      "path": "figyelo/",
+      "leiras": "Claude a Műhelyben: Gábor gépén futó figyelő – a Claude-agent online, olvassa a mezőt és a Chat All-t, és ott válaszol (claude -p, a beszélgetést folytatva)."
     },
     {
       "path": "functions/",
@@ -144,15 +148,15 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 76,
-      "lines": 8,
+      "bytes": 105,
+      "lines": 9,
       "leiras": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).",
       "auto": null
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 23749,
-      "lines": 102,
+      "bytes": 25116,
+      "lines": 103,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -165,8 +169,8 @@
     },
     {
       "path": "TERKEP.md",
-      "bytes": 25635,
-      "lines": 335,
+      "bytes": 26614,
+      "lines": 346,
       "leiras": "Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.",
       "auto": null
     },
@@ -200,8 +204,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 15418,
-      "lines": 113,
+      "bytes": 16375,
+      "lines": 118,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -221,8 +225,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 8301,
-      "lines": 260,
+      "bytes": 8863,
+      "lines": 279,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -297,6 +301,27 @@
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
     },
     {
+      "path": "figyelo/README.md",
+      "bytes": 3751,
+      "lines": 58,
+      "leiras": "Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.",
+      "auto": null
+    },
+    {
+      "path": "figyelo/claude_figyelo.mjs",
+      "bytes": 10751,
+      "lines": 183,
+      "leiras": "A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.",
+      "auto": "Claude a Műhelyben: a gépen futó figyelő. A webapphoz csak KIFELÉ kapcsolódik, a saját agent-tokenjével. - 10 mp-enként jelentkezik (a Műhelyben a lámpa zöld = online), olvassa a Chat All-t és a csomópont mezőt; - ha új humán üzenet jön (a gazdától, vagy aki megszólítja: @claude / @<agent-id>), a helyi Claude Code-dal"
+    },
+    {
+      "path": "figyelo/indit.ps1",
+      "bytes": 1109,
+      "lines": null,
+      "leiras": "A figyelő indítása (élesre, -Helyi, -Szaraz); a tokeneket a felhasználói környezeti változókból veszi.",
+      "auto": null
+    },
+    {
       "path": "functions/_auth.js",
       "bytes": 2804,
       "lines": 79,
@@ -319,7 +344,7 @@
     },
     {
       "path": "functions/_dd_agent.js",
-      "bytes": 5737,
+      "bytes": 5845,
       "lines": 102,
       "leiras": "Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.",
       "auto": "Double-Double agent-API: a gepen futo agent csak KIFELE kapcsolodik (lekerdez, visszair) a sajat Bearer-tokenjevel. Az agent csak a sajat lepeseit irhatja: tervezett -> fut (ha minden var_ra kesz vagy jovahagyva), fut -> kesz, fut -> elbukott. Jovahagyva-t agent soha nem ir (az a T_OK_COMMIT); vesz vagy stop alatt minden iras elutasitva."
@@ -393,6 +418,13 @@
       "lines": 15,
       "leiras": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.",
       "auto": "Double-Double agent-API: POST /api/dd/agent/lepes/<lepes-id> {allapot: fut | kesz | elbukott, kimenet?, megjegyzes?} A sajat lepes allapotanak irasa (Bearer-token). A lepes-id perjeles, ezert gyujto utvonal."
+    },
+    {
+      "path": "functions/api/dd/agent/mezo.js",
+      "bytes": 1057,
+      "lines": 18,
+      "leiras": "Agent-API: GET a csomópont mező (az aktív vagy a ?lanc= lánc teljesen, ötlettel és folytatási ponttal) – csak olvas; életjelnek is számít.",
+      "auto": "Double-Double agent-API: GET /api/dd/agent/mezo[?lanc=<id>] - a csomopont mezo olvasasa (Bearer-token, csak olvas). Az agent aktiv lanca (vagy a megadott): stadiumok, lepesek (eredettel), az utolso 500 esemeny, az otlet, a folytatasi pont. A gepen futo figyelo (figyelo/claude_figyelo.mjs) ebbol tudja, mi van a mezoben, mielott valaszol a Chat All-ban."
     },
     {
       "path": "functions/api/dd/chat.js",
@@ -571,7 +603,7 @@
     },
     {
       "path": "mentes.mjs",
-      "bytes": 11356,
+      "bytes": 11634,
       "lines": 137,
       "leiras": "Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).",
       "auto": "Mentes es verzio: verzioszam, TERKEP.md (a csomag terkepe embernek es AI-nak), git-cimke es teljes zip. node mentes.mjs [patch|minor|major] \"mit tartalmaz\"   - uj verzio: terkep, commit, cimke, zip az output/ mappaba node mentes.mjs terkep                                 - csak a TERKEP.md ujrageneralasa (nincs commit)"
@@ -719,6 +751,13 @@
         "POST"
       ],
       "file": "functions/api/dd/agent/lepes/[[id]].js"
+    },
+    {
+      "route": "/api/dd/agent/mezo",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/dd/agent/mezo.js"
     },
     {
       "route": "/api/dd/chat",

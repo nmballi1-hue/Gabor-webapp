@@ -7,7 +7,7 @@ import { lancTeljes, naploSor, varRaKesz } from "./_dd.js";
 const SZABAD = { tervezett: ["fut"], fut: ["kesz", "elbukott"] };
 
 // Az agent aktiv lanca: ahol resztvevo es fut / veszleallitva; kulonben ahol nyitott lepese van.
-async function aktivLanc(db, a) {
+export async function aktivLanc(db, a) {
   const r = await db.prepare(
     `SELECT id FROM dd_lanc WHERE (agent_dani = ?1 OR agent_gabor = ?1) AND allapot IN ('fut', 'leallitva_vesz')
      ORDER BY modositva DESC LIMIT 1`

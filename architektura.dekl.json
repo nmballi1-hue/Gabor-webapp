@@ -29,6 +29,7 @@
     "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).",
     "functions/api/dd/otlet/": "Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc).",
     "functions/api/dd/agent/lepes/": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles).",
+    "figyelo/": "Claude a Műhelyben: Gábor gépén futó figyelő – a Claude-agent online, olvassa a mezőt és a Chat All-t, és ott válaszol (claude -p, a beszélgetést folytatva).",
     "agent/": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + Ollama) megold, és PR-t nyit."
   },
   "fajlok": {
@@ -85,6 +86,10 @@
     ".github/commit-ideas-request": "Ha ez a fájl változik, a commit-ideas workflow azonnal lefut.",
     ".github/workflows/commit-ideas.yml": "5 percenként (és kérésre) a mindenki által jóváhagyott ötleteket az ideas/ mappába írja, a CLAUDE.md Ötleteink listájához adja és commitolja.",
     "functions/_dd.js": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).",
+    "figyelo/claude_figyelo.mjs": "A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.",
+    "figyelo/indit.ps1": "A figyelő indítása (élesre, -Helyi, -Szaraz); a tokeneket a felhasználói környezeti változókból veszi.",
+    "figyelo/README.md": "Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.",
+    "functions/api/dd/agent/mezo.js": "Agent-API: GET a csomópont mező (az aktív vagy a ?lanc= lánc teljesen, ötlettel és folytatási ponttal) – csak olvas; életjelnek is számít.",
     "functions/api/dd/otlet/[id].js": "POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.",
     "functions/api/dd/lanc/index.js": "GET: a láncok listája (lépésszám, kész lépések) és az agentek; POST: új lánc (tervezett, 3 stádium az alap szereppárral).",
     "functions/api/dd/lanc/[id].js": "GET: egy lánc teljesen: stádiumok, lépések (var_ra listaként, eredettel), az utolsó 500 esemény, az ötlet (ha ötletből nyílt), a folytatási pont, az agentek.",

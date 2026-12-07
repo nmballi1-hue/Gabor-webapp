@@ -56,7 +56,7 @@ async function terkep(v, datum, commit) {
     `Egy **lánc** három stádiumon megy át: ${dd.STADIUMOK.join(" → ")}. Minden változás egy **trigger**; minden döntés (alkalmazva / elutasítva) a \`dd_trigger_naplo\`-ba kerül. A séma forrása a Műhely \`double.json\`-ja (a csomagban: \`muhely_deklaracio/double.json\`), belőle generálódik a \`dd/sema.json\` → \`functions/_dd_sema.js\` (\`node dd_gen.mjs\`).`, ``,
     `| Trigger | Mit csinál | Ki adhatja | Stádium |`, `|---|---|---|---|`);
   for (const [k, t] of Object.entries(dd.TRIGGEREK)) p(`| \`${k}\` | ${t.cim}${t.hatas ? ` (${t.hatas})` : ""} | ${t.ki} | ${Array.isArray(t.stadium) ? t.stadium.join(", ") : t.stadium} |`);
-  p(``, `**Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (\`Authorization: Bearer …\`, a D1-ben csak a hash) 10 mp-enként lekérdez: \`GET /api/dd/agent/allapot\`, ír: \`POST /api/dd/agent/lepes/<id>\`, \`/api/dd/agent/chat\`, \`/api/dd/agent/jel\`. A webapp nem nyúl be a gépre.`, ``);
+  p(``, `**Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (\`Authorization: Bearer …\`, a D1-ben csak a hash) 10 mp-enként lekérdez: \`GET /api/dd/agent/allapot\`, olvas: \`/api/dd/agent/mezo\` (a csomópont mező), ír: \`POST /api/dd/agent/lepes/<id>\`, \`/api/dd/lepes\` (új lépés, ⚙), \`/api/dd/agent/chat\`, \`/api/dd/agent/jel\`. A webapp nem nyúl be a gépre. **Claude online:** Gábor gépén a \`figyelo/claude_figyelo.mjs\` (indítás: \`figyelo\indit.ps1\`) a Chat All-ban válaszol, a beszélgetést folytatva – lásd \`figyelo/README.md\`.`, ``);
 
   p(`## Ontológia: a Műhely fogalmai`, ``,
     `Ezekből áll össze minden, amit a Műhely mutat. Egy ötlet-lánc csomópont mezőjének „Mi ez?” blokkja ugyanezt írja ki konkrétan.`, ``,

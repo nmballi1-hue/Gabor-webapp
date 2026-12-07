@@ -1,6 +1,6 @@
 # Intuition – térkép
 
-> Verzió **v1.0.0** · 2026-12-07 · commit `ff737a1`  
+> Verzió **v1.0.0** · 2026-12-07 · commit `028672e`  
 > Generált fájl (`node mentes.mjs`), kézzel ne szerkeszd. Ez a csomag belépési pontja: embernek és AI-nak is innen indulj.
 
 ## Mi ez
@@ -66,7 +66,7 @@ Egy **lánc** három stádiumon megy át: tervezes → beallitas → fejlesztes.
 | `T_VESZ` | Veszleallito (fut -> leallitva_vesz; minden agent es script all) | barki | mind |
 | `T_VESZ_VEGE` | Ujrainditas a veszleallitas utan (leallitva_vesz -> az elozo allapot) | aki_leallitotta | mind |
 
-**Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (`Authorization: Bearer …`, a D1-ben csak a hash) 10 mp-enként lekérdez: `GET /api/dd/agent/allapot`, ír: `POST /api/dd/agent/lepes/<id>`, `/api/dd/agent/chat`, `/api/dd/agent/jel`. A webapp nem nyúl be a gépre.
+**Agentek a gépen:** az agent a webappban jön létre (A gomb), egyszer kapott tokennel (`Authorization: Bearer …`, a D1-ben csak a hash) 10 mp-enként lekérdez: `GET /api/dd/agent/allapot`, olvas: `/api/dd/agent/mezo` (a csomópont mező), ír: `POST /api/dd/agent/lepes/<id>`, `/api/dd/lepes` (új lépés, ⚙), `/api/dd/agent/chat`, `/api/dd/agent/jel`. A webapp nem nyúl be a gépre. **Claude online:** Gábor gépén a `figyelo/claude_figyelo.mjs` (indítás: `figyeloindit.ps1`) a Chat All-ban válaszol, a beszélgetést folytatva – lásd `figyelo/README.md`.
 
 ## Ontológia: a Műhely fogalmai
 
@@ -96,6 +96,7 @@ Ezekből áll össze minden, amit a Műhely mutat. Egy ötlet-lánc csomópont m
 | `/api/dd/agent` | GET, POST | `functions/api/dd/agent/index.js` |
 | `/api/dd/agent/jel` | POST | `functions/api/dd/agent/jel.js` |
 | `/api/dd/agent/lepes/[:id]` | POST | `functions/api/dd/agent/lepes/[[id]].js` |
+| `/api/dd/agent/mezo` | GET | `functions/api/dd/agent/mezo.js` |
 | `/api/dd/chat` | GET, POST | `functions/api/dd/chat.js` |
 | `/api/dd/lanc/:id` | GET | `functions/api/dd/lanc/[id].js` |
 | `/api/dd/lanc` | GET, POST | `functions/api/dd/lanc/index.js` |
@@ -190,6 +191,14 @@ Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belő
 - `dd/schema.sql` – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
 - `dd/sema.json` – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
 
+### `figyelo/`
+
+Claude a Műhelyben: Gábor gépén futó figyelő – a Claude-agent online, olvassa a mezőt és a Chat All-t, és ott válaszol (claude -p, a beszélgetést folytatva).
+
+- `figyelo/README.md` – Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.
+- `figyelo/claude_figyelo.mjs` – A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.
+- `figyelo/indit.ps1` – A figyelő indítása (élesre, -Helyi, -Szaraz); a tokeneket a felhasználói környezeti változókból veszi.
+
 ### `functions/`
 
 A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
@@ -230,6 +239,7 @@ Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezé
 - `functions/api/dd/agent/chat.js` – Chat All (agent, Bearer): GET ?utan=<id> olvasás, POST {szoveg} írás agent:<id> néven; leállított agent nem írhat.
 - `functions/api/dd/agent/index.js` – GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.
 - `functions/api/dd/agent/jel.js` – POST (Bearer): szívverés, dd_agent.utolso_jel = most.
+- `functions/api/dd/agent/mezo.js` – Agent-API: GET a csomópont mező (az aktív vagy a ?lanc= lánc teljesen, ötlettel és folytatási ponttal) – csak olvas; életjelnek is számít.
 
 ### `functions/api/dd/agent/lepes/`
 
@@ -286,6 +296,7 @@ A jóváhagyott ötletek Markdown-fájlként (a commit-ideas.yml írja ide, kéz
 - `ideas/0009-otletek-automatikus-atmozgatasa-feladatta.md` – 
 - `ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md` – 
 - `ideas/0011-local-ai-agent-integralasa.md` – 
+- `ideas/0012-browser-agent.md` – 
 
 ### `public/`
 

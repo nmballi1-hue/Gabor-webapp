@@ -5,3 +5,4 @@ node_modules/
 .aider*
 __pycache__/
 output/
+figyelo/.claude_figyelo.json

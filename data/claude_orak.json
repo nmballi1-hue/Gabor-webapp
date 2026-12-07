@@ -254,6 +254,25 @@
         "ido": "2026-12-07T23:05:57.766Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-07T23:12:55.340Z",
+      "veg": "2026-12-07T23:16:58.307Z",
+      "megjegyzes": "Claude online a Muhelyben: figyelo (chat, mezo, beszelgetes folytatasa), agent/mezo vegpont",
+      "token_kezdet": 19211620,
+      "usage_kezdet": {
+        "ot_ora": 73,
+        "heti": 34,
+        "ido": "2026-12-07T23:12:55.339Z"
+      },
+      "token_veg": 23925182,
+      "tokenek": 4713562,
+      "usage_veg": {
+        "ot_ora": 83,
+        "heti": 36,
+        "ido": "2026-12-07T23:16:58.306Z"
+      },
+      "usage_heti_valtozas": 2
     }
   ]
 }
