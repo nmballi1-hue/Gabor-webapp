@@ -190,16 +190,29 @@
   .dd-tool .pill { margin-left:auto; }
   .dd-flash { animation: ddFlash 1.2s ease-out; }
   @keyframes ddFlash { from { box-shadow:0 0 0 3px var(--accent); } to { box-shadow:0 0 0 0 transparent; } }
-  .dd-rail, .dd-pop-x, .dd-shade { display:none; }
+  /* Modulok (a Metriarch keret-logikaja): a bal felso ikon-csomag nyitja oket felugro ablakban.
+     Agentek = kek, Eszkozok (E) = zold, Metaeszkozok (ME) = narancs. */
+  :root { --mod-a:#38bdf8; --mod-e:#22a06b; --mod-me:#f08a24; }
+  .dd-pop-x, .dd-shade, .dd-rail { display:none; }
+  .dd-modal:not(.nyitva) { display:none !important; }
+  .dd-modal.nyitva, #ddTools.nyitva { display:flex; flex-direction:column; gap:12px; position:fixed; z-index:41; top:9vh; left:50%; transform:translateX(-50%);
+    width:min(92vw, 460px); max-width:none; max-height:78vh; overflow:auto; background:var(--bg); border-radius:12px; padding:12px;
+    box-shadow:0 10px 40px rgba(0,0,0,.4); border-top:4px solid var(--modc, var(--accent)); }
+  .dd-modal.nyitva .dd-pop-x, #ddTools.nyitva .dd-pop-x { display:block; align-self:flex-end; }
+  body.dd-pop .dd-shade { display:block; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:40; }
+  .mod-a { --modc:var(--mod-a); } .mod-e { --modc:var(--mod-e); } .mod-me { --modc:var(--mod-me); }
+  .dd-modal .dd-cap.modcim { color:var(--modc); font-weight:700; font-size:.78rem; }
+  /* fejlec: bal felul a modul-ikonok, jobb felul a fomenu (egyelore: Frissites) */
+  .fejbal { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .modikonok { display:flex; gap:6px; }
+  .modikonok button { width:38px; height:38px; padding:0; border-radius:10px; font-size:.8rem; font-weight:700; color:#fff; background:var(--modc); border:0; }
+  .modikonok button:hover { filter:brightness(1.1); }
+  #frissit { white-space:nowrap; }
+  @media (max-width: 480px) { .flabel, #who { display:none; } #frissit, #logout { padding:6px 10px; } .modikonok button { width:34px; height:34px; } h1.brand { font-size:1.25rem; } }
   @media (max-width: 640px) {
-    .dd-rail { display:flex; flex-direction:column; gap:6px; position:fixed; top:40%; z-index:30; }
-    .dd-rail.bal { left:0; } .dd-rail.jobb { right:0; }
-    .dd-rail button { width:34px; min-height:44px; padding:0; font-size:.78rem; font-weight:600; border-radius:0 8px 8px 0; background:#17191f; color:#fff; border:0; }
-    .dd-rail.jobb button { border-radius:8px 0 0 8px; }
-    .dd-side, .dd-tools { display:none; }
-    body.dd-pop-agentek .dd-side, body.dd-pop-eszkozok .dd-tools { display:flex; position:fixed; z-index:41; left:4vw; right:4vw; top:12vh; max-width:none; max-height:70vh; overflow:auto; background:var(--bg); border-radius:12px; padding:12px; box-shadow:0 10px 40px rgba(0,0,0,.35); }
-    body.dd-pop-agentek .dd-shade, body.dd-pop-eszkozok .dd-shade { display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:40; }
-    body.dd-pop-agentek .dd-side .dd-pop-x, body.dd-pop-eszkozok .dd-tools .dd-pop-x { display:block; align-self:flex-end; }
+    .dd-rail { display:flex; flex-direction:column; gap:6px; position:fixed; top:40%; right:0; z-index:30; }
+    .dd-rail button { width:34px; min-height:44px; padding:0; font-size:.78rem; font-weight:600; border-radius:8px 0 0 8px; background:#17191f; color:#fff; border:0; }
+    #ddTools:not(.nyitva) { display:none; }
   }
   @media (max-width: 640px) { .dd-side { max-width:none; } .dd-main { order:-1; } .dd-panel .vesz { margin-left:0; flex:1 1 100%; } .dd-panel b { display:none; } .dd-panel button:not(.vesz) { flex:1; } }
 </style>
@@ -219,8 +232,15 @@
 
   <section id="app" class="hidden">
     <header>
-      <h1 class="brand"><img src="/logo.svg" alt="">Ötletek</h1>
-      <div><select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
+      <div class="fejbal">
+        <h1 class="brand"><img src="/logo.svg" alt="">Ötletek</h1>
+        <div class="modikonok" title="Modulok">
+          <button type="button" class="mod-a" data-ddpop="agentek" title="Agentek">A</button>
+          <button type="button" class="mod-e" data-ddpop="e" title="Eszközök">E</button>
+          <button type="button" class="mod-me" data-ddpop="me" title="Metaeszközök">ME</button>
+        </div>
+      </div>
+      <div><button type="button" class="ghost" id="frissit" title="A legújabb verzió betöltése, újraindítás nélkül">⟳<span class="flabel"> Frissítés</span></button> <select id="skinSel" class="skinsel" title="Skin"><option value="snow">Snow</option><option value="eleganto">Elegantó</option><option value="feladatkezelo">Feladatkezelő</option></select> <span id="who" class="author"></span> <button class="ghost" id="logout">Kilépés</button></div>
     </header>
 
     <nav class="tabs">
@@ -307,7 +327,8 @@
         <select id="ddLancSel" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px"></select>
       </div>
       <div class="dd-grid">
-        <aside class="dd-side">
+        <aside class="dd-side dd-modal mod-a" id="ddSide">
+          <span class="dd-cap modcim">A · Agentek</span>
           <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
           <div class="card dd-agent" id="ddOtherAgent"></div>
           <div class="card dd-agent mine" id="ddMyAgent"></div>
@@ -352,22 +373,27 @@
             <div id="ddChatList"><p class="sublabel" style="margin:0">Még nincs üzenet.</p></div>
             <form id="ddChatForm"><textarea id="ddChatInput" placeholder="Írj mindenkinek… (Enter: küldés)" maxlength="2000"></textarea><button type="submit">Küld</button></form>
           </div>
-          <div class="card" id="ddME"><span class="dd-cap">ME · Metaeszközök</span><div id="ddMEList"></div></div>
-          <div class="card" id="ddE"><span class="dd-cap">E · Eszközök</span><div id="ddEList"></div></div>
         </aside>
       </div>
+      <aside class="dd-modal mod-me" id="ddMEPop">
+        <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+        <div class="card" id="ddME"><span class="dd-cap modcim">ME · Metaeszközök</span><div id="ddMEList"></div></div>
+      </aside>
+      <aside class="dd-modal mod-e" id="ddEPop">
+        <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+        <div class="card" id="ddE"><span class="dd-cap modcim">E · Eszközök</span><div id="ddEList"></div></div>
+      </aside>
       <div class="dd-shade" data-ddpop=""></div>
-      <div class="dd-rail bal"><button type="button" data-ddpop="agentek" title="Agentek">A</button></div>
-      <div class="dd-rail jobb"><button type="button" data-ddpop="eszkozok" data-ddcel="ddChat" title="Chat All">All</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button><button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button></div>
+      <div class="dd-rail"><button type="button" data-ddpop="chat" title="Chat All">All</button></div>
       <div class="dd-panel" id="ddPanel">
         <b id="ddPanelName"></b>
         <button id="ddBtnA" title="Agent hozzáadása">A</button>
         <button id="ddBtnS" title="Saját agent stop / újraindítás">S</button>
         <button id="ddBtnC" title="Humán chat (Üzenetek)">C</button>
-        <button type="button" data-ddpop="eszkozok" data-ddcel="ddChat" title="Chat All: közös beszélgetés">All</button>
+        <button type="button" data-ddpop="chat" title="Chat All: közös beszélgetés">All</button>
         <button id="ddBtnI" title="Beleszólás (információ)">i</button>
-        <button type="button" data-ddpop="eszkozok" data-ddcel="ddE" title="Eszközök">E</button>
-        <button type="button" data-ddpop="eszkozok" data-ddcel="ddME" title="Metaeszközök">ME</button>
+        <button type="button" data-ddpop="e" title="Eszközök">E</button>
+        <button type="button" data-ddpop="me" title="Metaeszközök">ME</button>
         <button id="ddBtnVesz" class="vesz">Vészleállító · minden leáll</button>
       </div>
     </div>
@@ -524,7 +550,7 @@ function setTab(t) {
   $("tabDd").classList.toggle("on", t === "dd");
   $("ddView").classList.toggle("hidden", t !== "dd");
   document.body.classList.toggle("wide", t === "dd");
-  if (t !== "dd") document.body.classList.remove("dd-pop-agentek", "dd-pop-eszkozok");
+  if (t !== "dd") ddPanelNyit("");
   if (t === "arch") loadArch();
   ddFul(t === "dd");
   if (t === "chat") { unread = 0; showUnread(); scrollDown(); $("msgInput").focus(); }
@@ -1072,17 +1098,35 @@ function ddEszkLista(el, lista) {
 }
 ddEszkLista($("ddMEList"), DD_ME); ddEszkLista($("ddEList"), DD_E);
 
-// Mobilon az oldalpanelek felugró ablakok (vékony sáv → kinyitva); asztalin a gomb odagörget és felvillantja a modult.
-function ddPanelNyit(mit, cel) {
-  document.body.classList.remove("dd-pop-agentek", "dd-pop-eszkozok");
-  if (!mit) return;
-  const mobil = matchMedia("(max-width: 640px)").matches;
-  if (mobil) document.body.classList.add("dd-pop-" + mit);
-  const el = $(cel || (mit === "agentek" ? "ddMyAgent" : "ddME"));
-  el.scrollIntoView({ behavior: "smooth", block: mobil ? "start" : "center" });
-  el.classList.remove("dd-flash"); void el.offsetWidth; el.classList.add("dd-flash");
+// Modulok (Metriarch-logika): az Agentek, az Eszközök és a Metaeszközök felugró ablakban nyílnak (a bal felső ikonokból
+// és a vezérlőpultról). A Chat All asztalon a csomópont mező jobb oldalán áll, mobilon szintén felugrik.
+const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools" };
+function ddPanelNyit(mit) {
+  document.querySelectorAll(".dd-modal.nyitva, #ddTools.nyitva").forEach(x => x.classList.remove("nyitva"));
+  document.body.classList.remove("dd-pop");
+  if (!mit || !DD_POP[mit]) return;
+  if (tab !== "dd") setTab("dd");
+  const el = $(DD_POP[mit]);
+  if (mit === "chat" && !matchMedia("(max-width: 640px)").matches) {   // asztalon a chat a helyén van: odagörget
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("dd-flash"); void el.offsetWidth; el.classList.add("dd-flash");
+    return;
+  }
+  el.classList.add("nyitva"); document.body.classList.add("dd-pop"); el.scrollTop = 0;
 }
-document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop, b.dataset.ddcel)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddPanelNyit(""); });
+document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop)));
+
+// Frissítés (főmenü): a service worker frissítése, a gyorsítótár ürítése, újratöltés - az appot nem kell újraindítani.
+$("frissit").onclick = async () => {
+  $("frissit").textContent = "⟳…"; $("frissit").disabled = true;
+  try {
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch { /* a frissítés akkor is újratölt */ }
+  location.reload();
+};
 $("ddBtnA").onclick = async () => {
   const fk = prompt("Az új agent fő feladatköre: orchestrator vagy builder?", "builder");
   if (!fk) return;

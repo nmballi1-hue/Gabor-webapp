@@ -162,6 +162,14 @@
       "token_kezdet": 29304571,
       "token_veg": 32822365,
       "tokenek": 3517794
+    },
+    {
+      "kezdet": "2026-12-07T21:07:55.435Z",
+      "veg": "2026-12-07T21:10:24.676Z",
+      "megjegyzes": "Frissites gomb, modul-ikonok (A/E/ME popup)",
+      "token_kezdet": 36485589,
+      "token_veg": 41372876,
+      "tokenek": 4887287
     }
   ]
 }
