@@ -1,0 +1,51 @@
+name: Helyi agent
+
+# Egy issue-ra rátett `agent` címke (vagy kézi indítás) után Dani gépén, a helyi modellel
+# (Aider + LM Studio/Ollama/llama-server) megcsinálja a feladatot, és PR-t nyit.
+# Soha nem ír a main ágra: mindig új ágat tol fel. Leírás: agent/README.md.
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Az issue száma"
+        required: true
+
+# Egyszerre egy futás (egy gép, egy modell).
+concurrency: helyi-agent
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  agent:
+    # Csak az `agent` címkére, és csak Dani vagy Gábor indíthatja.
+    if: >-
+      (github.event_name == 'workflow_dispatch' || github.event.label.name == 'agent') &&
+      contains(fromJSON('["nmballi1-hue","dtholdings18-beep"]'), github.actor)
+    runs-on: [self-hosted, helyi-agent]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Aider telepítése (ha még nincs)
+        run: python -m pip install --disable-pip-version-check -q aider-chat
+
+      - name: Agent futtatása
+        env:
+          GH_TOKEN: ${{ secrets.AGENT_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          INDITO: ${{ github.actor }}
+          PYTHONUTF8: "1"
+        run: python agent/futtat.py

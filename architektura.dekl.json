@@ -12,7 +12,7 @@
   "mappak": {
     "./": "A repó gyökere: beállítások, séma, agent-eszközök.",
     ".github/": "GitHub-beállítások.",
-    ".github/workflows/": "Automatikus futások: élesítés minden push után, ötletlista kérésre.",
+    ".github/workflows/": "Automatikus futások: élesítés minden push után, ötletlista kérésre, helyi agent `agent` címkére.",
     "data/": "A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).",
     "dd/": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.",
     "functions/": "A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.",
@@ -26,11 +26,12 @@
     "functions/api/dd/lanc/": "Láncok: lista, új lánc, egy lánc teljesen.",
     "functions/api/dd/lepes/": "Lépések: új lépés és mezők módosítása (csak tervezés és beállítás alatt).",
     "functions/api/dd/agent/": "Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).",
-    "functions/api/dd/agent/lepes/": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles)."
+    "functions/api/dd/agent/lepes/": "Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles).",
+    "agent/": "Helyi agent: egy `agent` címkés issue-t Dani gépén a helyi modell (Aider + LM Studio) megold, és PR-t nyit."
   },
   "fajlok": {
     ".dev.vars.example": "Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.",
-    ".gitignore": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env.",
+    ".gitignore": "Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).",
     "README.md": "Telepítés, felhasználók kezelése, helyi futtatás, fájllista.",
     "CLAUDE.md": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
     "architektura.dekl.json": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
@@ -86,6 +87,10 @@
     "functions/api/dd/agent/allapot.js": "GET ?utan=<napló-id> (Bearer): a gép 10 mp-es lekérdezése – agent, lánc és szerep, saját lépések, új események, kurzor, vesz, stop.",
     "functions/api/dd/agent/jel.js": "POST (Bearer): szívverés, dd_agent.utolso_jel = most.",
     "functions/api/dd/agent/lepes/[[id]].js": "POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.",
-    "dd/proba_minta.mjs": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben."
+    "dd/proba_minta.mjs": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
+    "agent/README.md": "A helyi agent használata (issue + agent címke → PR) és az egyszeri beállítás Dani gépén (LM Studio, runner, engedély).",
+    "agent/beallitas.json": "A helyi agent beállításai (modell-szerver, modell, kontextus, tiltott fájlok); a gépen AGENT_* változókkal felülírható.",
+    "agent/futtat.py": "A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.",
+    ".github/workflows/helyi-agent.yml": "Issue-ra tett agent címke (vagy kézi indítás) → a self-hosted runneren (Dani gépe, helyi-agent címke) lefut az agent/futtat.py; csak Dani és Gábor indíthatja, a main-re nem ír."
   }
 }

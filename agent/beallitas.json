@@ -1,0 +1,20 @@
+{
+  "_leiras": "A helyi agent beállításai. A gépen a runner .env fájlja (AGENT_API_BASE, AGENT_MODELL, AGENT_KONTEXTUS, AGENT_SZERKESZTES) felülírja. Leírás: agent/README.md.",
+  "api_base": "http://localhost:1234/v1",
+  "modell": "gemma-4-12b-heretic",
+  "kontextus": 32768,
+  "szerkesztes": "whole",
+  "idokorlat_perc": 40,
+  "map_tokens": 1024,
+  "csak_olvasasra": ["CLAUDE.md", "ARCHITEKTURA.md"],
+  "tiltott_fajlok": [
+    ".dev.vars",
+    ".env",
+    "dd/sema.json",
+    "dd/schema.sql",
+    "dd/minta_lanc.sql",
+    "functions/_dd_sema.js",
+    "functions/_dd_tipusok.ts",
+    ".github/workflows/"
+  ]
+}
