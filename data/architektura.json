@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "4091499b8389c76f",
+  "forras_hash": "84e0e10aaf17a2d2",
   "mappak": [
     {
       "path": "./",
@@ -77,7 +77,7 @@
     },
     {
       "path": "ideas/",
-      "leiras": null
+      "leiras": "A jóváhagyott ötletek Markdown-fájlként (a commit-ideas.yml írja ide, kézzel nem szerkesztendő)."
     },
     {
       "path": "public/",
@@ -189,8 +189,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 12589,
-      "lines": 98,
+      "bytes": 12712,
+      "lines": 99,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },

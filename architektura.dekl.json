@@ -14,6 +14,7 @@
     ".github/": "GitHub-beállítások.",
     ".github/workflows/": "Automatikus futások: élesítés minden push után, ötletlista kérésre, helyi agent `agent` címkére.",
     "data/": "A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).",
+    "ideas/": "A jóváhagyott ötletek Markdown-fájlként (a commit-ideas.yml írja ide, kézzel nem szerkesztendő).",
     "dd/": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.",
     "functions/": "A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.",
     "functions/api/": "Az /api/... végpontok, fájlonként egy útvonal.",
