@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:52:02.317Z",
+  "frissitve": "2026-12-08T01:52:04.350Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "4ac1ea9",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:52:02+01:00",
+        "uzenet": "Eszkozok: Muhely modul (a muhely.py parancsai kornyezetenkent)"
+      },
       {
         "sha": "3a915f5",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,12 +123,6 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:38:58+01:00",
         "uzenet": "figyelo: a BOM-os allapotfajlt is beolvassa"
-      },
-      {
-        "sha": "bf88759",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:31:55+01:00",
-        "uzenet": "figyelo/indit.ps1: a felhasznaloi kornyezeti valtozokat regi ablakbol is betolti"
       }
     ]
   },
@@ -797,6 +797,142 @@
         "kod": "allapotlap",
         "mi": "a ciklus-allapotleiras (allapotleiras L5-L7, domain/allapotleiras.json): szamok, osszevetes, uzemeltetes, teljesseg, osszefoglalo - kimenet, olvasaskor szamolva; --json; --claude: a masodik Claude-fiok elemzese",
         "kornyezet": "vallalati_mukodes"
+      }
+    ]
+  },
+  "output": {
+    "hol": "C:/Muhely/domain/kiadvanyok.json -> docs/kiadvanyok/<nev>/",
+    "kiadvanyok": [
+      {
+        "kod": "parancsok",
+        "cim": "Parancsok összeírása",
+        "mi": "mind a parancs: mit csinal, hol erheto el, hanyszor futott - a parancsok atbeszelesehez",
+        "formatumok": [
+          "html",
+          "pdf",
+          "png"
+        ],
+        "hol": [
+          "Parancsok",
+          "Vezerlopult"
+        ]
+      },
+      {
+        "kod": "pillanatkep",
+        "cim": "Pillanatkép",
+        "mi": "amit egy nezet eppen mutat - barmelyik nezetbol, kod nelkul",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": []
+      },
+      {
+        "kod": "futas",
+        "cim": "Futás",
+        "mi": "egy parancsfutas: ki inditotta, mi lett, mi valtozott, a teljes kimenet",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": []
+      },
+      {
+        "kod": "futasok",
+        "cim": "Futások összegzése",
+        "mi": "a futasnaplo absztrahalva: ki inditott, mi lett, melyik mappakban valtozott valami",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": [
+          "Futtatas",
+          "Naplo",
+          "Vezerlopult"
+        ]
+      },
+      {
+        "kod": "kapu",
+        "cim": "A kapu eredménye",
+        "mi": "a kapu hibai es kerdesei, es amit megmert - lapkent (a kapu ~5 s)",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": [
+          "Vezerlopult",
+          "Architektura",
+          "Attekintes"
+        ]
+      },
+      {
+        "kod": "modulok",
+        "cim": "Modulok és szerepek",
+        "mi": "minden fajl kimondott szerepe, szerepfajtankent",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": [
+          "Architektura",
+          "Osszeallitas"
+        ]
+      },
+      {
+        "kod": "osszeallitasok",
+        "cim": "Környezetek és összeállítások",
+        "mi": "melyik feladathoz mi toltodik be",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": [
+          "Osszeallitas",
+          "Vezerlopult"
+        ]
+      },
+      {
+        "kod": "retegek",
+        "cim": "A kilenc réteg",
+        "mi": "a retegek kerdese es allapota, es melyik parancs melyikben dolgozik",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": [
+          "Retegek",
+          "Modell"
+        ]
+      },
+      {
+        "kod": "dio_os_altalanos",
+        "cim": "Dió havi jelentés — Általános",
+        "mi": "az OS havi termelese es eredmenye: eredmeny, bevetel, kiadas, arres, napi bevetel, 12 honap, a hat terulet es a Stand - ket oldal",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": []
+      },
+      {
+        "kod": "dio_os_reszletes",
+        "cim": "Dió havi jelentés — Részletes",
+        "mi": "az altalanos, utana minden terulet (es a Stand) a kinyitott nezet szerint: fo osszesito, minden almodul egy sorban",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": []
+      },
+      {
+        "kod": "dio_os_teljes",
+        "cim": "Dió havi jelentés — Teljes",
+        "mi": "az altalanos, utana minden terulet minden almodulja nyitva: grafikonok, tablazatok",
+        "formatumok": [
+          "html",
+          "pdf"
+        ],
+        "hol": []
       }
     ]
   }

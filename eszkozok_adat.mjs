@@ -45,6 +45,10 @@ try {
 const cli = olvas(join(MUHELY, "domain", "cli.json"));
 if (cli) ki.muhely = { hol: "C:/Muhely/muhely.py, domain/cli.json", parancsok: (cli.parancsok || []).map(({ kod, mi, kornyezet }) => ({ kod, mi, kornyezet })) };
 
+// Output: a kiadvanyok (domain/kiadvanyok.json)
+const kiad = olvas(join(MUHELY, "domain", "kiadvanyok.json"));
+if (kiad) ki.output = { hol: "C:/Muhely/domain/kiadvanyok.json -> docs/kiadvanyok/<nev>/", kiadvanyok: Object.entries(kiad.kiadvanyok || {}).map(([kod, k]) => ({ kod, cim: k.cim, mi: k.mi, formatumok: k.formatumok || [], hol: k.hol || [] })) };
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

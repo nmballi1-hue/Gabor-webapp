@@ -1568,6 +1568,13 @@ const ESZK_MODUL = {
       const cs = {}; for (const p of m.parancsok) (cs[p.kornyezet || "általános"] ||= []).push(p);
       for (const k of Object.keys(cs).sort()) { el.append(h("h4", null, `${k} (${cs[k].length})`)); for (const p of cs[k]) el.append(eszkSor(p.mi || "", p.kod)); }
     } },
+  "Output": { kod: "output", mi: "A kiadványok: melyik anyagból milyen lap készül (HTML, PDF, PNG). A gépen készülnek: python C:/Muhely/muhely.py kiadvany <név>.",
+    async rajzol(el, a) {
+      const o = a.output; if (!o) { el.append(h("p", "sublabel", "Nincs adat (a gyűjtő nem futott Gábor gépén).")); return; }
+      el.append(h("p", "sublabel", `${o.kiadvanyok.length} kiadvány · ${o.hol}`));
+      for (const k of o.kiadvanyok) { const fo = h("span"); fo.append(h("b", null, k.cim || k.kod), h("br"), h("span", "sublabel", k.mi || ""));
+        el.append(eszkSor(fo, k.kod, [k.formatumok.join(", "), k.hol.join(", ")].filter(Boolean).join(" · "))); }
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];
