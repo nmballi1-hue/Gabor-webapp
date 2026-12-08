@@ -1,7 +1,7 @@
 # Intuition – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 4ab2ed23e069147a
+> forrás-hash: 60014899d30a92ff
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -20,7 +20,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `CLAUDE.md` (110 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
   - `TERKEP.md` (346 sor) – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
-  - `architektura.dekl.json` (124 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (125 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (198 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (71 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
   - `dd_gen.mjs` (287 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
@@ -102,7 +102,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/dd/lepes/index.js` (23 sor) – POST: új lépés (kötelező mezők, végrehajtó alakja, var_ra, eredet) – csak tervezés és beállítás alatt. Humán sütivel (eredet alap: ✎ prompt) vagy agent Bearer-tokennel a saját láncába (alap: ⚙ auto).
 - **functions/api/dd/otlet/** – Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc).
   - `functions/api/dd/otlet/[id].js` (14 sor) – POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.
-- **functions/api/dd/push/**
+- **functions/api/dd/push/** – Web Push kiegészítők: próba-értesítés a saját feliratkozásokra (a szolgáltató válaszával).
   - `functions/api/dd/push/proba.js` (10 sor) – Proba-ertesites (human): POST - a hivo sajat feliratkozasaira most csenget, es visszaadja, mit valaszolt a push-szolgaltato.
 - **functions/api/ideas/** – Ötletek: lista, új, törlés.
   - `functions/api/ideas/[id].js` (12 sor) – DELETE: saját ötlet törlése.
