@@ -160,5 +160,26 @@ r = await a(orch, "POST", `/api/dd/agent/lepes/${encodeURIComponent(fl)}`, { all
 var_("Gabor orchestratora inditja (human:gabor lepes)", r.s === 200 && r.j.lepes.allapot === "fut", r);
 r = await a(orch, "POST", `/api/dd/agent/lepes/${encodeURIComponent(fl)}`, { allapot: "kesz", kimenet: "abc1234 · proba RENDBEN" });
 var_("kesz, kimenettel", r.s === 200 && r.j.lepes.allapot === "kesz" && r.j.lepes.kimenet.startsWith("abc1234"), r);
+// Browser agent: Web search modul (dd_kereses) - human felveszi, a figyelo elviszi es visszairja; push-feliratkozas
+r = await h("gabor", "POST", "/api/dd/kereses", { kerdes: "proba kerdes", modell: "haiku" });
+var_("uj kereses: var", r.s === 201 && r.j.kereses.allapot === "var", r);
+const kid = r.j.kereses.id;
+r = await h("gabor", "POST", "/api/dd/kereses", { kerdes: "x", modell: "opus" });
+var_("ismeretlen modell elutasitva", r.s === 400, r);
+r = await a(orch, "GET", "/api/dd/agent/kereses");
+var_("a figyelo elviszi: fut", r.s === 200 && r.j.kereses?.id === kid && r.j.kereses.allapot === "fut", r);
+r = await a(orch, "GET", "/api/dd/agent/kereses");
+var_("masodszor nincs mit elvinni", r.s === 200 && r.j.kereses === null, r);
+r = await a(tok.dani, "POST", "/api/dd/agent/kereses", { id: kid, allapot: "kesz", eredmeny: "x" });
+var_("mas agent nem irhatja vissza", r.s === 409, r);
+r = await a(orch, "POST", "/api/dd/agent/kereses", { id: kid, allapot: "kesz", eredmeny: "osszefoglalo", linkek: [{ cim: "A", url: "https://example.com" }, { url: "javascript:alert(1)" }] });
+var_("visszairva: kesz, csak http(s) link", r.s === 200 && r.j.kereses.allapot === "kesz" && r.j.kereses.linkek.length === 1, r);
+r = await h("daniel", "GET", "/api/dd/kereses");
+var_("a lista mutatja (Dani is)", r.j.keresesek?.[0]?.id === kid && r.j.keresesek[0].eredmeny === "osszefoglalo", r);
+r = await h("gabor", "POST", "/api/dd/push", { endpoint: "https://push.example.com/abc", keys: { p256dh: "p", auth: "a" } });
+var_("push-feliratkozas", r.s === 201, r);
+r = await h("gabor", "GET", "/api/dd/push");
+var_("push: a feliratkozas szamolva", r.s === 200 && r.j.feliratkozasaid === 1, r);
+await h("gabor", "DELETE", "/api/dd/push", { endpoint: "https://push.example.com/abc" });
 await h("gabor", "DELETE", `/api/ideas/${otlet}`);
 vege();

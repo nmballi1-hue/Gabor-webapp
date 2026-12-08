@@ -1,7 +1,7 @@
 # Intuition – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: d01a28102ae53867
+> forrás-hash: f37f115bf5c797ed
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -17,10 +17,10 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **./** – A repó gyökere: beállítások, séma, agent-eszközök.
   - `.dev.vars.example` (5 sor) – Minta a helyi titkokhoz (USERS, SESSION_SECRET); másold .dev.vars néven.
   - `.gitignore` (9 sor) – Ami nem kerül a repóba: node_modules, .wrangler, .dev.vars, .env, az Aider munkafájljai (.aider*).
-  - `CLAUDE.md` (105 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
+  - `CLAUDE.md` (106 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
   - `TERKEP.md` (346 sor) – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
-  - `architektura.dekl.json` (118 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (124 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (198 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
   - `claude_ora.mjs` (71 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
   - `dd_gen.mjs` (287 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
@@ -44,7 +44,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `agent/futtat.py` (? sor) – A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.
   - `agent/telepit.ps1` (? sor) – Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (309 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/claude_orak.json` (336 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
   - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
   - `data/token_elszamolas.json` (119 sor) – Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.
   - `data/token_fazisok.json` (15 sor) – Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.
@@ -52,23 +52,26 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - **dd/** – Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció.
   - `dd/helyi.wrangler.json` (7 sor) – Csak helyi wrangler-konfiguráció: a d1 execute --local ezzel éri el ugyanazt a D1-et, amit az npm run dev használ. Élesbe nem megy.
   - `dd/minta_lanc.sql` (30 sor) – GENERÁLT: a minta lánc (DD-2026-12-06-01 „Double-Double motor”: 3 stádium a szereppárral, 9 fejlesztési lépés a var_ra függőségekkel), INSERT OR IGNORE. Csak helyben: npm run dd:minta:local.
-  - `dd/proba_minta.mjs` (165 sor) – A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.
+  - `dd/proba_minta.mjs` (186 sor) – A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.
   - `dd/schema.sql` (90 sor) – GENERÁLT: a dd_* táblák (lánc, stádium, lépés, agent, trigger-napló) kézi futtatáshoz.
   - `dd/sema.json` (640 sor) – A vezérlési lánc sémája: 5 entitás típusokkal, 14 trigger, állapotgépek, jogosultság, agent-API. Export, a Műhelyben szerkesztendő.
 - **figyelo/** – Claude a Műhelyben: Gábor gépén futó figyelő – a Claude-agent online, olvassa a mezőt és a Chat All-t, és ott válaszol (claude -p, a beszélgetést folytatva).
   - `figyelo/.claude_figyelo.json` (6 sor)
-  - `figyelo/README.md` (63 sor) – Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.
-  - `figyelo/claude_figyelo.mjs` (307 sor) – A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.
+  - `figyelo/README.md` (68 sor) – Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.
+  - `figyelo/claude_figyelo.mjs` (373 sor) – A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.
   - `figyelo/indit.ps1` (? sor) – A figyelő indítása (élesre, -Helyi, -Szaraz); a tokeneket a felhasználói környezeti változókból veszi.
+  - `figyelo/vapid_kulcs.mjs` (10 sor) – Egyszeri VAPID-kulcspár generálása a Web Push-hoz; a privát kulcs csak Cloudflare-titokba és .dev.vars-ba kerül.
 - **functions/** – A szerveroldal (Cloudflare Pages Functions). Az _ kezdetű fájlok közös segédek, nem útvonalak.
   - `functions/_auth.js` (79 sor) – Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.
-  - `functions/_db.js` (70 sor) – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.
+  - `functions/_db.js` (91 sor) – A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.
   - `functions/_dd.js` (298 sor) – Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).
   - `functions/_dd_agent.js` (106 sor) – Double-Double agent-API logika: az aktív lánc, a saját lépések (indítható-e), kurzoros események, vész/stop jelzés; a saját lépés írása (tervezett→fut a var_ra után, fut→kész|elbukott) naplóval; szívverés.
   - `functions/_dd_chat.js` (21 sor) – Chat All: a közös beszélgetés (2 humán + agentek) olvasása kurzorral és írása a dd_chat táblába.
+  - `functions/_dd_kereses.js` (45 sor) – Browser agent: a Web search modul keresései (dd_kereses): felvétel (vár), az agent elviszi (fut) és visszaírja (kész/hiba), csak http(s) linkek.
   - `functions/_dd_sema.js` (491 sor) – GENERÁLT: a séma futásidejű konstansai (táblák DDL-je, enumok, kötelező mezők, triggerek, felhasználók, lekérdezési idő).
   - `functions/_dd_tipusok.ts` (? sor) – GENERÁLT: a dd entitások TypeScript-típusai (csak típusok).
   - `functions/_dd_trigger.js` (244 sor) – Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.
+  - `functions/_push.js` (37 sor) – Web Push VAPID-dal, adat nélkül (csak csenget; a sw.js olvassa ki, mi lett kész). Kulcsok: VAPID_PUBLIC, VAPID_PRIVATE (Cloudflare-titok).
 - **functions/api/** – Az /api/... végpontok, fájlonként egy útvonal.
   - `functions/api/architektura.js` (9 sor) – GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).
   - `functions/api/login.js` (10 sor) – POST: felhasználónév + jelszó → munkamenet-süti.
@@ -78,6 +81,8 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/verzio.js` (9 sor) – GET: az app verziója és az utolsó 10 mentés (data/verzio.json).
 - **functions/api/dd/** – Double-Double API: a vezérlési lánc végpontjai (humán: munkamenet-sütivel; agent: Bearer-tokennel).
   - `functions/api/dd/chat.js` (18 sor) – Chat All (humán): GET ?utan=<id> az üzenetek, POST {szoveg} írás; a logika a functions/_dd_chat.js-ben.
+  - `functions/api/dd/kereses.js` (17 sor) – Web search modul (humán): GET az utolsó 30 keresés, POST {kerdes, forrasok?, modell?} új keresés.
+  - `functions/api/dd/push.js` (29 sor) – Web Push feliratkozás (humán): GET a nyilvános kulcs, POST feliratkozás, DELETE leiratkozás (dd_push).
   - `functions/api/dd/tokenek.js` (33 sor) – GET: Gábor Claude-jának tokenjei a Claude-órából (ma, a héten, utolsó kör); a Műhely az agent-kártyák alatt mutatja.
   - `functions/api/dd/trigger.js` (14 sor) – POST {kod, cel_id, indoklas?, …}: bármely humán trigger; a logika a functions/_dd_trigger.js-ben.
 - **functions/api/dd/agent/** – Agentek: a humán oldal (lista, új agent + token) és az agent-API (lekérdezés, saját lépés, szívverés).
@@ -85,6 +90,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/api/dd/agent/chat.js` (20 sor) – Chat All (agent, Bearer): GET ?utan=<id> olvasás, POST {szoveg} írás agent:<id> néven; leállított agent nem írhat.
   - `functions/api/dd/agent/index.js` (16 sor) – GET: az agentek token nélkül; POST {fo_feladatkor}: új agent, a token egyszer látszik, a D1-be csak a SHA-256 hash-e kerül.
   - `functions/api/dd/agent/jel.js` (11 sor) – POST (Bearer): szívverés, dd_agent.utolso_jel = most.
+  - `functions/api/dd/agent/kereses.js` (23 sor) – Web search (agent, Bearer): GET elviszi a legrégebbi várakozót, POST visszaírja az eredményt, utána push mindenkinek.
   - `functions/api/dd/agent/mezo.js` (18 sor) – Agent-API: GET a csomópont mező (az aktív vagy a ?lanc= lánc teljesen, ötlettel és folytatási ponttal) – csak olvas; életjelnek is számít.
 - **functions/api/dd/agent/lepes/** – Agent-API: a saját lépés állapotának írása (gyűjtő útvonal, mert a lépés-id perjeles).
   - `functions/api/dd/agent/lepes/[[id]].js` (15 sor) – POST /api/dd/agent/lepes/<lépés-id> (Bearer) {allapot: fut|kesz|elbukott, kimenet?, megjegyzes?}: a saját lépés írása; vész és stop alatt elutasítva.
@@ -113,11 +119,11 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `ideas/0012-browser-agent.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
 - **public/** – Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).
   - `public/favicon.png` (? sor) – Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).
-  - `public/index.html` (1479 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
+  - `public/index.html` (1577 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
   - `public/logo.svg` (41 sor) – Az Intuition logó: két ív (Dani és Gábor) szemmé áll össze, a pupilla arany szikra; ebből készülnek a PNG-ikonok (icons/, favicon.png) sharp-pal.
   - `public/logo_otletek.svg` (62 sor) – A korábbi Ötletek-logó (villanykörte Dani és Gábor nevével), megőrizve.
   - `public/manifest.webmanifest` (18 sor) – Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.
-  - `public/sw.js` (32 sor) – Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.
+  - `public/sw.js` (56 sor) – Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.
 - **public/icons/** – A telepített app ikonjai (az új logóból).
   - `public/icons/apple-touch-icon.png` (? sor) – iPhone főképernyő-ikon (négyzetes, a sarkokat az iOS kerekíti).
   - `public/icons/icon-192.png` (? sor) – Ikon a telepített apphoz (Android).
@@ -130,14 +136,17 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `GET,POST /api/dd/agent/chat` → `functions/api/dd/agent/chat.js`
 - `GET,POST /api/dd/agent` → `functions/api/dd/agent/index.js`
 - `POST /api/dd/agent/jel` → `functions/api/dd/agent/jel.js`
+- `GET,POST /api/dd/agent/kereses` → `functions/api/dd/agent/kereses.js`
 - `POST /api/dd/agent/lepes/[:id]` → `functions/api/dd/agent/lepes/[[id]].js`
 - `GET /api/dd/agent/mezo` → `functions/api/dd/agent/mezo.js`
 - `GET,POST /api/dd/chat` → `functions/api/dd/chat.js`
+- `GET,POST /api/dd/kereses` → `functions/api/dd/kereses.js`
 - `GET /api/dd/lanc/:id` → `functions/api/dd/lanc/[id].js`
 - `GET,POST /api/dd/lanc` → `functions/api/dd/lanc/index.js`
 - `PATCH /api/dd/lepes/[:id]` → `functions/api/dd/lepes/[[id]].js`
 - `POST /api/dd/lepes` → `functions/api/dd/lepes/index.js`
 - `POST /api/dd/otlet/:id` → `functions/api/dd/otlet/[id].js`
+- `GET,POST,DELETE /api/dd/push` → `functions/api/dd/push.js`
 - `GET /api/dd/tokenek` → `functions/api/dd/tokenek.js`
 - `POST /api/dd/trigger` → `functions/api/dd/trigger.js`
 - `POST,DELETE /api/ideas/:id/approve` → `functions/api/ideas/[id]/approve.js`

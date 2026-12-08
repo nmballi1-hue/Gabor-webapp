@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "d01a28102ae53867",
+  "forras_hash": "f37f115bf5c797ed",
   "mappak": [
     {
       "path": "./",
@@ -155,8 +155,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 27335,
-      "lines": 105,
+      "bytes": 28243,
+      "lines": 106,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -204,8 +204,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 16375,
-      "lines": 118,
+      "bytes": 17337,
+      "lines": 124,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 9699,
-      "lines": 309,
+      "bytes": 10441,
+      "lines": 336,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -274,8 +274,8 @@
     },
     {
       "path": "dd/proba_minta.mjs",
-      "bytes": 12190,
-      "lines": 165,
+      "bytes": 13979,
+      "lines": 186,
       "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
       "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
@@ -309,15 +309,15 @@
     },
     {
       "path": "figyelo/README.md",
-      "bytes": 4632,
-      "lines": 63,
+      "bytes": 6062,
+      "lines": 68,
       "leiras": "Hogyan lesz Claude online a Műhelyben: működés, beállítás (agent-token, claude setup-token), költség.",
       "auto": null
     },
     {
       "path": "figyelo/claude_figyelo.mjs",
-      "bytes": 20789,
-      "lines": 307,
+      "bytes": 25248,
+      "lines": 373,
       "leiras": "A figyelő: 10 mp-enként életjel, új Chat All üzenet (gazda vagy @claude) → a mező és a chat összefoglalója → helyi claude -p (csak olvas, --resume / első alkalommal --fork-session) → válasz a Chat All-ba. Stop és vész alatt hallgat.",
       "auto": "Claude a Műhelyben: a gépen futó figyelő. A webapphoz csak KIFELÉ kapcsolódik, a saját agent-tokenjével. - 10 mp-enként jelentkezik (a Műhelyben a lámpa zöld = online), olvassa a Chat All-t és a csomópont mezőt; - ha új humán üzenet jön (a gazdától, vagy aki megszólítja: @claude / @<agent-id>), a helyi Claude Code-dal"
     },
@@ -329,6 +329,13 @@
       "auto": null
     },
     {
+      "path": "figyelo/vapid_kulcs.mjs",
+      "bytes": 642,
+      "lines": 10,
+      "leiras": "Egyszeri VAPID-kulcspár generálása a Web Push-hoz; a privát kulcs csak Cloudflare-titokba és .dev.vars-ba kerül.",
+      "auto": "VAPID kulcspar a Web Push-hoz (egyszer kell). Kiirja a ket erteket; a privatot SOHA ne tedd a repoba. VAPID_PUBLIC  -> Cloudflare Pages titok/valtozo (es .dev.vars helyi probahoz) VAPID_PRIVATE -> Cloudflare Pages titok (es .dev.vars)"
+    },
+    {
       "path": "functions/_auth.js",
       "bytes": 2804,
       "lines": 79,
@@ -337,8 +344,8 @@
     },
     {
       "path": "functions/_db.js",
-      "bytes": 3061,
-      "lines": 70,
+      "bytes": 3994,
+      "lines": 91,
       "leiras": "A táblák létrehozása az első kérésnél (ensureSchema); a dd_* táblákat a generált _dd_sema.js TABLAK tömbjéből veszi, a régi táblákból hiányzó új oszlopokat (OSZLOP_POTLAS) ALTER-rel pótolja.",
       "auto": "Creates tables on first use, so no separate DB setup step is needed"
     },
@@ -364,6 +371,13 @@
       "auto": "Double-Double \"Chat All\": a kozos beszelgetes - a ket human es az agentek irjak es olvassak. ki: \"gabor\" | \"dani\" | \"agent:<id>\". Kurzoros olvasas (utan = az utolso latott id)."
     },
     {
+      "path": "functions/_dd_kereses.js",
+      "bytes": 2717,
+      "lines": 45,
+      "leiras": "Browser agent: a Web search modul keresései (dd_kereses): felvétel (vár), az agent elviszi (fut) és visszaírja (kész/hiba), csak http(s) linkek.",
+      "auto": "Browser agent: a Web search modul keresesei (dd_kereses). A humán felveszi (var), a gepen futo figyelo elviszi (fut), lefuttatja (claude -p, csak WebSearch + WebFetch), es visszairja (kesz | hiba). Kesz utan push."
+    },
+    {
       "path": "functions/_dd_sema.js",
       "bytes": 13966,
       "lines": 491,
@@ -383,6 +397,13 @@
       "lines": 244,
       "leiras": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
       "auto": "Double-Double: a human triggerek EGY kozponti helye (POST /api/dd/trigger). Sorrend: cel feloldasa -> indoklas -> lanc-allapot -> stadium -> jogosultsag (ki) -> feltetel -> atmenet + naplo. Minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul."
+    },
+    {
+      "path": "functions/_push.js",
+      "bytes": 2386,
+      "lines": 37,
+      "leiras": "Web Push VAPID-dal, adat nélkül (csak csenget; a sw.js olvassa ki, mi lett kész). Kulcsok: VAPID_PUBLIC, VAPID_PRIVATE (Cloudflare-titok).",
+      "auto": "Web Push (VAPID, RFC 8292) adat nelkul: a szerver csak \"csenget\", a service worker a /api/dd/kereses-bol olvassa ki, mi lett kesz (igy nem kell a push-uzenetet titkositani). Kulcsok (Cloudflare-titok / .dev.vars): VAPID_PUBLIC  - a nyilvanos kulcs, base64url (65 bajt, 0x04 + x + y) - a bongeszo ezzel iratkozik fel"
     },
     {
       "path": "functions/api/architektura.js",
@@ -420,6 +441,13 @@
       "auto": "Double-Double agent-API: POST - szivveres (dd_agent.utolso_jel = most)."
     },
     {
+      "path": "functions/api/dd/agent/kereses.js",
+      "bytes": 1126,
+      "lines": 23,
+      "leiras": "Web search (agent, Bearer): GET elviszi a legrégebbi várakozót, POST visszaírja az eredményt, utána push mindenkinek.",
+      "auto": "Browser agent (agent, Bearer): GET - elviszi a legregebbi varakozo keresest (var -> fut), {kereses: null}, ha nincs; POST {id, allapot: kesz | hiba, eredmeny, linkek: [{cim, url}]} - visszairja, utana push mindenkinek, aki feliratkozott."
+    },
+    {
       "path": "functions/api/dd/agent/lepes/[[id]].js",
       "bytes": 746,
       "lines": 15,
@@ -439,6 +467,13 @@
       "lines": 18,
       "leiras": "Chat All (humán): GET ?utan=<id> az üzenetek, POST {szoveg} írás; a logika a functions/_dd_chat.js-ben.",
       "auto": "Double-Double \"Chat All\" (human): GET ?utan=<id> - az uzenetek; POST {szoveg, lanc_id?} - iras."
+    },
+    {
+      "path": "functions/api/dd/kereses.js",
+      "bytes": 709,
+      "lines": 17,
+      "leiras": "Web search modul (humán): GET az utolsó 30 keresés, POST {kerdes, forrasok?, modell?} új keresés.",
+      "auto": "Browser agent, Web search modul (human): GET - az utolso 30 kereses; POST {kerdes, forrasok?, modell?, lanc_id?} - uj kereses (var)."
     },
     {
       "path": "functions/api/dd/lanc/[id].js",
@@ -474,6 +509,13 @@
       "lines": 14,
       "leiras": "POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.",
       "auto": "Double-Double: egy otlet megnyitasa a Muhelyben (POST /api/dd/otlet/<otlet-id>). Ha az otletnek mar van lanca, azt adja vissza; ha nincs, letrehozza (cim es cel az otletbol) es osszekoti. Valasz: {lanc_id, uj} - a felulet erre valt a Muhely fulre es a folytatasi ponthoz gorget."
+    },
+    {
+      "path": "functions/api/dd/push.js",
+      "bytes": 1354,
+      "lines": 29,
+      "leiras": "Web Push feliratkozás (humán): GET a nyilvános kulcs, POST feliratkozás, DELETE leiratkozás (dd_push).",
+      "auto": "Web Push feliratkozas (human): GET - {kulcs} (a VAPID nyilvanos kulcs, null, ha nincs beallitva); POST {endpoint, keys: {p256dh, auth}} - feliratkozas; DELETE {endpoint} - leiratkozas."
     },
     {
       "path": "functions/api/dd/tokenek.js",
@@ -659,8 +701,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 93341,
-      "lines": 1479,
+      "bytes": 100261,
+      "lines": 1577,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -687,8 +729,8 @@
     },
     {
       "path": "public/sw.js",
-      "bytes": 1141,
-      "lines": 32,
+      "bytes": 2596,
+      "lines": 56,
       "leiras": "Service worker (Dani): telepíthetővé teszi az appot, offline a tárolt felületet mutatja; az /api/ hívások mindig a hálózatra mennek.",
       "auto": "Minimal service worker: makes the app installable and shows the cached shell when offline. API calls always go to the network."
     },
@@ -753,6 +795,14 @@
       "file": "functions/api/dd/agent/jel.js"
     },
     {
+      "route": "/api/dd/agent/kereses",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/dd/agent/kereses.js"
+    },
+    {
       "route": "/api/dd/agent/lepes/[:id]",
       "methods": [
         "POST"
@@ -773,6 +823,14 @@
         "POST"
       ],
       "file": "functions/api/dd/chat.js"
+    },
+    {
+      "route": "/api/dd/kereses",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "file": "functions/api/dd/kereses.js"
     },
     {
       "route": "/api/dd/lanc/:id",
@@ -809,6 +867,15 @@
         "POST"
       ],
       "file": "functions/api/dd/otlet/[id].js"
+    },
+    {
+      "route": "/api/dd/push",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ],
+      "file": "functions/api/dd/push.js"
     },
     {
       "route": "/api/dd/tokenek",

@@ -225,6 +225,19 @@
   .dd-tools { flex:1 1 240px; max-width:310px; display:flex; flex-direction:column; gap:12px; }
   .dd-tool { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); font-size:.86rem; }
   .dd-tool:first-of-type { border-top:0; }
+  .dd-tool.nyithato { cursor:pointer; } .dd-tool.nyithato b { text-decoration:underline dotted; }
+  /* Browser agent: Web search modul */
+  #ddWebPop { max-width:640px; width:calc(100vw - 24px); max-height:84vh; overflow:auto; }
+  #ddWebForm { display:flex; flex-direction:column; gap:6px; }
+  #ddWebForm textarea { min-height:60px; }
+  #ddWebForm .sor { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  #ddWebForm .sor input { flex:1 1 200px; }
+  .dd-ker { border-top:1px solid var(--line); padding:8px 0; font-size:.88rem; }
+  .dd-ker .fej { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .dd-ker .eredm { white-space:pre-wrap; margin:6px 0 4px; }
+  .dd-ker a { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pill.var { background:var(--soft); } .pill.fut { background:#2f6fd0; color:#fff; } .pill.kesz { background:#2e8b57; color:#fff; } .pill.hiba { background:#c0392b; color:#fff; }
+  #ddBtnPush { font-weight:700; }
   .dd-tool b { flex:none; font-weight:600; }
   .dd-tool .hol { flex:1 1 100%; font-family:ui-monospace, Consolas, monospace; font-size:.72rem; word-break:break-all; }
   .dd-tool span { color:var(--muted); }
@@ -464,6 +477,20 @@
         <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
         <div class="card" id="ddE"><span class="dd-cap modcim">E · Eszközök</span><div id="ddEList"></div></div>
       </aside>
+      <aside class="dd-modal mod-e" id="ddWebPop">
+        <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+        <div class="card"><span class="dd-cap modcim">E · Web search (browser agent)</span>
+          <p class="sublabel" style="margin:4px 0 8px">A keresést a gépen futó figyelő végzi (Claude, csak webes keresés és oldalolvasás). Az eredmény itt jelenik meg, nem a chatben; ha kész, értesítés jön.</p>
+          <form id="ddWebForm">
+            <textarea id="ddWebKerdes" placeholder="Mit keressen? (kötelező)" maxlength="1000"></textarea>
+            <div class="sor"><input id="ddWebForras" placeholder="Források (nem kötelező, vesszővel)" maxlength="500">
+              <select id="ddWebModell"><option value="haiku">haiku (gyors, olcsó)</option><option value="sonnet">sonnet (alaposabb)</option></select>
+              <button type="submit">Indítás</button></div>
+          </form>
+          <div class="sor" style="margin:8px 0"><button type="button" class="ghost small" id="ddWebErtesit">Értesítések bekapcsolása</button> <span class="sublabel" id="ddWebErtesitAll"></span></div>
+          <div id="ddWebLista"></div>
+        </div>
+      </aside>
       <div class="dd-rail"><button type="button" data-ddpop="chat" title="Chat All">All</button></div>
       <div class="dd-panel" id="ddPanel">
         <b id="ddPanelName"></b>
@@ -474,6 +501,7 @@
         <button id="ddBtnI" title="Beleszólás (információ)">i</button>
         <button type="button" data-ddpop="e" title="Eszközök">E</button>
         <button type="button" data-ddpop="me" title="Metaeszközök">ME</button>
+        <button id="ddBtnPush" title="Pushold: a gépen futó figyelő git pull --rebase, majd push a main-re (élesítés)">⇪ Pushold</button>
         <button id="ddBtnVesz" class="vesz">Vészleállító · minden leáll</button>
       </div>
     </div>
@@ -1010,7 +1038,11 @@ function ddEr(eredet, plusz) {
   return i;
 }
 
-function ddMutat() { if (location.hash === "#dd" && me) setTab("dd"); }
+function ddMutat() {
+  if (!me) return;
+  if (location.hash === "#dd") setTab("dd");
+  else if (location.hash === "#dd-web") { setTab("dd"); setTimeout(() => ddPanelNyit("web"), 0); }
+}
 window.addEventListener("hashchange", ddMutat);
 
 function ddFul(aktiv) {
@@ -1373,11 +1405,13 @@ const DD_E = [
   ["ReadMe humán", "az Olvassel leírások", null],
   ["Terv", "fejlesztési tervek", "domain/fejlesztesi_terv_*.json"],
 ];
+const DD_ESZK_MODUL = { "Web search": "web" };   // eszköz -> saját felugró modul
 function ddEszkLista(el, lista) {
   el.innerHTML = "";
   for (const [nev, mi, hol] of lista) {
     const sor = h("div", "dd-tool");
     sor.append(h("b", null, nev), h("span", null, mi));
+    if (DD_ESZK_MODUL[nev]) { sor.classList.add("nyithato"); sor.title = "Megnyitás"; sor.onclick = () => ddPanelNyit(DD_ESZK_MODUL[nev]); }
     if (!hol) sor.append(h("span", "pill", "nyitott")); else sor.append(h("span", "hol", hol));
     el.append(sor);
   }
@@ -1387,7 +1421,7 @@ ddMiniEszk("ddMiniE", DD_E); ddMiniEszk("ddMiniME", DD_ME); ddMiniRajzol();
 
 // Modulok (Metriarch-logika): az Agentek, az Eszközök és a Metaeszközök felugró ablakban nyílnak (a bal felső ikonokból
 // és a vezérlőpultról). A Chat All asztalon a csomópont mező jobb oldalán áll, mobilon szintén felugrik.
-const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools" };
+const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools", web: "ddWebPop" };
 function ddPanelNyit(mit) {
   document.querySelectorAll(".dd-modal.nyitva, #ddTools.nyitva").forEach(x => x.classList.remove("nyitva"));
   document.body.classList.remove("dd-pop");
@@ -1401,10 +1435,74 @@ function ddPanelNyit(mit) {
     return;
   }
   el.classList.add("nyitva"); document.body.classList.add("dd-pop"); el.scrollTop = 0;
+  if (mit === "web") webBetolt();
   document.querySelectorAll(`.modikonok [data-ddpop="${mit}"]`).forEach(b => b.classList.add("aktiv"));
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddPanelNyit(""); });
 document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click", () => ddPanelNyit(b.dataset.ddpop)));
+
+// ---- Browser agent: Web search modul (keresések, értesítés) ----
+const KER_ALL = { var: "vár", fut: "fut", kesz: "kész", hiba: "hiba" };
+let webTimer = null;
+async function webBetolt() {
+  clearTimeout(webTimer);
+  if (!$("ddWebPop").classList.contains("nyitva")) return;
+  try {
+    const { keresesek } = await api("/api/dd/kereses");
+    const box = $("ddWebLista"); box.innerHTML = "";
+    if (!keresesek.length) box.append(h("p", "sublabel", "Még nincs keresés."));
+    for (const k of keresesek) {
+      const d = h("div", "dd-ker"), fej = h("div", "fej");
+      fej.append(h("span", `pill ${k.allapot}`, KER_ALL[k.allapot] || k.allapot), h("b", null, k.kerdes),
+        h("span", "sublabel", `${DD_NEV[k.ki] || k.ki} · ${k.modell} · ${fmtDate(k.ido)}${k.forrasok ? " · források: " + k.forrasok : ""}`));
+      d.append(fej);
+      if (k.eredmeny) d.append(h("div", "eredm", k.eredmeny));
+      for (const l of k.linkek || []) { const a = h("a", null, l.cim || l.url); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; d.append(a); }
+      box.append(d);
+    }
+    if (keresesek.some(k => k.allapot === "var" || k.allapot === "fut")) webTimer = setTimeout(webBetolt, 10000);
+  } catch (e) { $("ddWebLista").textContent = e.message; }
+  ertesitAllapot();
+}
+$("ddWebForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const kerdes = $("ddWebKerdes").value.trim(); if (!kerdes) return;
+  try {
+    await api("/api/dd/kereses", { method: "POST", body: { kerdes, forrasok: $("ddWebForras").value.trim() || null, modell: $("ddWebModell").value, lanc_id: dd.lancId } });
+    $("ddWebKerdes").value = ""; $("ddWebForras").value = ""; webBetolt();
+  } catch (x) { alert(x.message); }
+};
+const b64uBajt = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function ertesitAllapot() {
+  const el = $("ddWebErtesitAll");
+  if (!("PushManager" in window) || !navigator.serviceWorker) { el.textContent = "ez a böngésző nem tud értesítést (iPhone-on: telepítsd a főképernyőre, iOS 16.4+)"; return; }
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = reg && await reg.pushManager.getSubscription();
+  el.textContent = sub ? "bekapcsolva ezen az eszközön" : (Notification.permission === "denied" ? "a böngészőben tiltva" : "kikapcsolva");
+  $("ddWebErtesit").textContent = sub ? "Értesítések kikapcsolása" : "Értesítések bekapcsolása";
+}
+$("ddWebErtesit").onclick = async () => {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) { await api("/api/dd/push", { method: "DELETE", body: { endpoint: sub.endpoint } }); await sub.unsubscribe(); return ertesitAllapot(); }
+    const { kulcs } = await api("/api/dd/push");
+    if (!kulcs) return alert("A szerveren még nincs beállítva az értesítés kulcsa (VAPID).");
+    if (await Notification.requestPermission() !== "granted") return ertesitAllapot();
+    const uj = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBajt(kulcs) });
+    await api("/api/dd/push", { method: "POST", body: uj.toJSON() });
+    ertesitAllapot();
+  } catch (x) { alert("Az értesítés nem kapcsolható be: " + x.message); }
+};
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.nyisd === "web") ddPanelNyit("web"); });
+
+// Pushold (vezérlőpult): a Chat All-ba "@claude pushold" megy; a gazda gépén futó figyelő
+// git pull --rebase, majd push a main-re (élesítés), és egy sorban visszaírja az eredményt.
+$("ddBtnPush").onclick = async () => {
+  if (!confirm("Pushold: a gépen lévő helyi commitok a main ágra mennek, és élesre kerülnek. Mehet?")) return;
+  try { await api("/api/dd/chat", { method: "POST", body: { szoveg: "@claude pushold", lanc_id: dd.lancId } }); ddPanelNyit("chat"); }
+  catch (x) { alert(x.message); }
+};
 
 // Verzió és mentések (főmenü): /api/verzio (data/verzio.json, a mentes.mjs írja)
 async function verzioBetolt() {

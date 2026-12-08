@@ -50,6 +50,27 @@ export async function ensureSchema(db) {
       ki TEXT NOT NULL,
       szoveg TEXT NOT NULL,
       ido TEXT NOT NULL DEFAULT (datetime('now')))`),
+    // Browser agent (Web search modul, DD-2026-12-07-02): a keresesek es a push-feliratkozasok. A dd_chat-hoz
+    // hasonloan meg nem a generalt semaban; a Muhely double.json eszkozok.web_search a deklaracio.
+    db.prepare(`CREATE TABLE IF NOT EXISTS dd_kereses (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      lanc_id TEXT,
+      ki TEXT NOT NULL,
+      kerdes TEXT NOT NULL,
+      forrasok TEXT,
+      modell TEXT NOT NULL DEFAULT 'haiku' CHECK (modell IN ('haiku', 'sonnet')),
+      allapot TEXT NOT NULL DEFAULT 'var' CHECK (allapot IN ('var', 'fut', 'kesz', 'hiba')),
+      eredmeny TEXT,
+      linkek TEXT,
+      agent TEXT,
+      ido TEXT NOT NULL DEFAULT (datetime('now')),
+      kesz_ido TEXT)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS dd_push (
+      endpoint TEXT PRIMARY KEY,
+      ki TEXT NOT NULL,
+      p256dh TEXT,
+      auth TEXT,
+      ido TEXT NOT NULL DEFAULT (datetime('now')))`),
   ]);
   await oszlopokPotlasa(db);
   ready = true;

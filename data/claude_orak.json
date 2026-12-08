@@ -311,6 +311,25 @@
         "ido": "2026-12-07T23:58:21.695Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-08T00:07:23.869Z",
+      "veg": "2026-12-08T00:12:07.809Z",
+      "megjegyzes": "Browser agent: Web search modul, push-ertesites, pushold a vezerlopulton",
+      "token_kezdet": 197000,
+      "usage_kezdet": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:07:23.866Z"
+      },
+      "token_veg": 260000,
+      "tokenek": 63000,
+      "usage_veg": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:12:07.808Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }
