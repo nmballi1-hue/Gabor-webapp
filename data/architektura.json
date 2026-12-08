@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "a6d1542dd4fa3a65",
+  "forras_hash": "3c8ada7e736de1db",
   "mappak": [
     {
       "path": "./",
@@ -163,8 +163,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 35779,
-      "lines": 114,
+      "bytes": 36841,
+      "lines": 115,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -233,15 +233,15 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 13311,
-      "lines": 440,
+      "bytes": 13586,
+      "lines": 448,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
     {
       "path": "data/eszkozok.json",
-      "bytes": 4842,
-      "lines": 130,
+      "bytes": 36236,
+      "lines": 1085,
       "leiras": "Az Eszközök nézet-moduljainak adata (GitHub, Fotó, Adatbázis, Műhely, Output, ReadMe, Terv): az eszkozok_adat.mjs gyűjti a gépről és a repóból.",
       "auto": null
     },
@@ -261,15 +261,15 @@
     },
     {
       "path": "data/tobbletkeret.json",
-      "bytes": 1380,
-      "lines": 60,
+      "bytes": 1490,
+      "lines": 66,
       "leiras": "A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).",
       "auto": null
     },
     {
       "path": "data/token_elszamolas.json",
-      "bytes": 6408,
-      "lines": 257,
+      "bytes": 6588,
+      "lines": 265,
       "leiras": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
       "auto": null
     },
@@ -338,8 +338,8 @@
     },
     {
       "path": "eszkozok_adat.mjs",
-      "bytes": 1650,
-      "lines": 25,
+      "bytes": 5740,
+      "lines": 79,
       "leiras": "Az Eszközök nézet-moduljainak adatgyűjtője: a Műhelyből (C:/Muhely) és a repóból → data/eszkozok.json; a claude_ora.mjs stop is futtatja.",
       "auto": "Az Eszkozok nezet-moduljainak adata (Muhely: E lista). Gabor gepen fut, mert a forrasok egy resze a Muhelyben el (C:/Muhely); a repobol is gyujt. Kimenet: data/eszkozok.json (a /api/eszkozok adja a feluletnek, a deployjal frissul). Hasznalat: node eszkozok_adat.mjs   (a claude_ora.mjs stop is futtatja)"
     },
@@ -758,8 +758,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 110511,
-      "lines": 1754,
+      "bytes": 116291,
+      "lines": 1815,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },

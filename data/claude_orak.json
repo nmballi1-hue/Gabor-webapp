@@ -423,6 +423,25 @@
         "ido": "2026-12-08T01:38:03.733Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-08T01:48:34.842Z",
+      "veg": "2026-12-08T01:52:56.482Z",
+      "megjegyzes": "Eszkozok nezet-moduljai: GitHub, Foto, Adatbazis, Muhely, Output, ReadMe AI, ReadMe human, Terv",
+      "usage_kezdet": {
+        "ot_ora": 30,
+        "heti": 42,
+        "ido": "2026-12-08T01:48:34.839Z"
+      },
+      "extra_kezdet": 3.68,
+      "extra_veg": 3.68,
+      "extra_eur": 0,
+      "usage_veg": {
+        "ot_ora": 31,
+        "heti": 42,
+        "ido": "2026-12-08T01:52:56.475Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }
