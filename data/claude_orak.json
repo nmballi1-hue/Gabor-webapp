@@ -385,6 +385,25 @@
         "ido": "2026-12-08T01:09:34.952Z"
       },
       "usage_heti_valtozas": 1
+    },
+    {
+      "kezdet": "2026-12-08T01:25:45.569Z",
+      "veg": "2026-12-08T01:26:11.138Z",
+      "megjegyzes": "Egyszeri kivetel a DD-2026-12-08-01 lancra",
+      "usage_kezdet": {
+        "ot_ora": 29,
+        "heti": 42,
+        "ido": "2026-12-08T01:25:45.551Z"
+      },
+      "extra_kezdet": 3.68,
+      "extra_veg": 3.68,
+      "extra_eur": 0,
+      "usage_veg": {
+        "ot_ora": 29,
+        "heti": 42,
+        "ido": "2026-12-08T01:26:11.134Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }

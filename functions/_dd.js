@@ -11,8 +11,9 @@ export { json, STADIUMOK, TRIGGEREK, AGENT_LEKERDEZES_MP };
 
 export const HUMANOK = ["dani", "gabor"];
 // Egyszeri kivetel a ket humanos jovahagyas alol: lanc -> aki egyedul is atviheti a fejlesztesbe (T_JOVAHAGY; a naploban latszik).
-// Gabor kerese, 2026-12-08: "most az egyszer ne kelljen" (Browser agent, a fejlesztes probaja). Hasznalat utan torolheto.
-export const EGYSZERI_KIVETEL = { "DD-2026-12-07-02": "gabor" };
+// Gabor kerese, 2026-12-08: "most az egyszer ne kelljen" (Browser agent, a fejlesztes probaja); ugyanigy a Kepszerkeszto
+// lancra (DD-2026-12-08-01, Gabor: "2." - az F1 Dani jovahagyasa nelkul induljon). Hasznalat utan torolheto.
+export const EGYSZERI_KIVETEL = { "DD-2026-12-07-02": "gabor", "DD-2026-12-08-01": "gabor" };
 const KESZ = new Set(["kesz", "jovahagyva"]);
 
 // ---- azonositas

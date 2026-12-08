@@ -1,33 +1,33 @@
 {
   "_mi": "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:09:35.781Z",
+  "frissitve": "2026-12-08T01:26:11.964Z",
   "osszesen": {
     "terv": {
-      "lepesek": 95,
-      "tokenek": 24973835,
-      "kimenet": 119680,
-      "api_usd": 9.38
+      "lepesek": 96,
+      "tokenek": 25079652,
+      "kimenet": 120660,
+      "api_usd": 9.83
     },
     "fejlesztes": {
-      "lepesek": 1190,
-      "tokenek": 286289617,
-      "kimenet": 830428,
-      "api_usd": 92.87
+      "lepesek": 1208,
+      "tokenek": 290392467,
+      "kimenet": 837943,
+      "api_usd": 98.17
     }
   },
   "ma": {
     "nap": "2026-12-08",
-    "lepesek": 408,
-    "tokenek": 93963309,
-    "kimenet": 267064,
-    "api_usd": 30.55
+    "lepesek": 427,
+    "tokenek": 98171976,
+    "kimenet": 275559,
+    "api_usd": 36.28
   },
   "penz": {
     "penznem": "EUR",
     "merve": {
       "tobbletkeret_eur": 3.68,
       "tobbletkeret_kezdet": "2026-12-07T23:41:58Z",
-      "leolvasva": "2026-12-08T01:09:34.953Z",
+      "leolvasva": "2026-12-08T01:26:11.135Z",
       "idosor": [
         {
           "ido": "2026-12-07T23:45:00Z",
@@ -40,12 +40,20 @@
         {
           "ido": "2026-12-08T01:09:34.953Z",
           "eur": 3.68
+        },
+        {
+          "ido": "2026-12-08T01:25:45.563Z",
+          "eur": 3.68
+        },
+        {
+          "ido": "2026-12-08T01:26:11.135Z",
+          "eur": 3.68
         }
       ]
     },
     "becsult": {
-      "api_usd": 102.25,
-      "api_eur": 87.94,
+      "api_usd": 108,
+      "api_eur": 92.88,
       "usd_eur": 0.86,
       "pro_aranyos_eur": 2.4,
       "pro_havidij_eur": 18,
@@ -89,12 +97,12 @@
       "munkamenet": "f3c8c627",
       "kezdet": "2026-12-06T02:47:00Z",
       "veg": null,
-      "lepesek": 80,
-      "tokenek": 33269229,
-      "kimenet": 75297,
-      "api_usd": 9.72,
+      "lepesek": 82,
+      "tokenek": 33510087,
+      "kimenet": 75761,
+      "api_usd": 10.35,
       "elso": "2026-12-06T02:47:49.554Z",
-      "utolso": "2026-12-07T23:41:29.692Z"
+      "utolso": "2026-12-08T01:10:45.280Z"
     },
     {
       "kod": "dd_3_tovabb",
@@ -103,12 +111,12 @@
       "munkamenet": "ffd3de60",
       "kezdet": "2026-12-06T00:00:00Z",
       "veg": null,
-      "lepesek": 387,
-      "tokenek": 95269194,
-      "kimenet": 269149,
-      "api_usd": 30.3,
+      "lepesek": 388,
+      "tokenek": 95712088,
+      "kimenet": 269421,
+      "api_usd": 32.52,
       "elso": "2026-12-06T03:48:28.080Z",
-      "utolso": "2026-12-07T23:41:21.455Z"
+      "utolso": "2026-12-08T01:10:30.697Z"
     },
     {
       "kod": "otlet_muhely",
@@ -117,12 +125,12 @@
       "munkamenet": "e0bbe7e5",
       "kezdet": "2026-12-07T21:00:00Z",
       "veg": null,
-      "lepesek": 148,
-      "tokenek": 34704467,
-      "kimenet": 106175,
-      "api_usd": 10.56,
+      "lepesek": 149,
+      "tokenek": 35031105,
+      "kimenet": 106416,
+      "api_usd": 12.19,
       "elso": "2026-12-07T22:50:29.297Z",
-      "utolso": "2026-12-07T23:41:12.357Z"
+      "utolso": "2026-12-08T01:10:17.121Z"
     },
     {
       "kod": "figyelo_korok",
@@ -145,12 +153,12 @@
       "munkamenet": "36f56570",
       "kezdet": "2026-12-07T21:00:00Z",
       "veg": null,
-      "lepesek": 15,
-      "tokenek": 925557,
-      "kimenet": 6359,
-      "api_usd": 0.69,
+      "lepesek": 16,
+      "tokenek": 1031374,
+      "kimenet": 7339,
+      "api_usd": 1.14,
       "elso": "2026-12-07T23:41:45.615Z",
-      "utolso": "2026-12-08T00:22:58.892Z"
+      "utolso": "2026-12-08T01:23:12.738Z"
     },
     {
       "kod": "browser_agent",
@@ -159,12 +167,12 @@
       "munkamenet": "225b0d03",
       "kezdet": "2026-12-07T21:00:00Z",
       "veg": null,
-      "lepesek": 188,
-      "tokenek": 40160405,
-      "kimenet": 127641,
-      "api_usd": 12.82,
+      "lepesek": 190,
+      "tokenek": 40813617,
+      "kimenet": 127940,
+      "api_usd": 12.97,
       "elso": "2026-12-07T23:39:27.427Z",
-      "utolso": "2026-12-08T01:05:07.557Z"
+      "utolso": "2026-12-08T01:10:07.961Z"
     },
     {
       "kod": "token_penz",
@@ -173,12 +181,12 @@
       "munkamenet": "e39b7719",
       "kezdet": "2026-12-07T21:00:00Z",
       "veg": null,
-      "lepesek": 32,
-      "tokenek": 5157210,
-      "kimenet": 19805,
-      "api_usd": 2.37,
+      "lepesek": 44,
+      "tokenek": 7596458,
+      "kimenet": 26044,
+      "api_usd": 3.02,
       "elso": "2026-12-08T01:05:10.450Z",
-      "utolso": "2026-12-08T01:09:31.498Z"
+      "utolso": "2026-12-08T01:26:07.021Z"
     }
   ],
   "hetek": {
@@ -198,16 +206,16 @@
     },
     "2026-12-07": {
       "terv": {
-        "lepesek": 15,
-        "tokenek": 925557,
-        "kimenet": 6359,
-        "api_usd": 0.69
+        "lepesek": 16,
+        "tokenek": 1031374,
+        "kimenet": 7339,
+        "api_usd": 1.14
       },
       "fejlesztes": {
-        "lepesek": 793,
-        "tokenek": 188601470,
-        "kimenet": 521469,
-        "api_usd": 60.36
+        "lepesek": 811,
+        "tokenek": 192704320,
+        "kimenet": 528984,
+        "api_usd": 65.65
       }
     }
   },
@@ -225,10 +233,10 @@
       "api_usd": 25.56
     },
     "2026-12-08": {
-      "lepesek": 408,
-      "tokenek": 93963309,
-      "kimenet": 267064,
-      "api_usd": 30.55
+      "lepesek": 427,
+      "tokenek": 98171976,
+      "kimenet": 275559,
+      "api_usd": 36.28
     },
     "2026-12-07": {
       "lepesek": 400,
