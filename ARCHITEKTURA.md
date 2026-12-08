@@ -1,7 +1,7 @@
 # Intuition – Dani & Gábor közös webappja
 
 > Generált összefoglaló agenteknek (`node architektura.mjs`). Előbb ezt olvasd, a kódot csak célzottan.
-> forrás-hash: 27f72b8485b02043
+> forrás-hash: a6d1542dd4fa3a65
 
 Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mérés, és ez az architektúra-nézet. Cloudflare Pages (statikus oldal + Functions) és D1 (SQLite). A main ágra küldött változást a GitHub Actions élesíti.
 
@@ -20,10 +20,11 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `CLAUDE.md` (114 sor) – A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).
   - `README.md` (80 sor) – Telepítés, felhasználók kezelése, helyi futtatás, fájllista.
   - `TERKEP.md` (346 sor) – Generált (mentes.mjs): a csomag térképe embernek és AI-nak – mi ez, honnan indulj, felület, Double-Double, API, táblák, mappák és fájlok, ami nincs benne, verziók.
-  - `architektura.dekl.json` (129 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
+  - `architektura.dekl.json` (132 sor) – Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.
   - `architektura.mjs` (198 sor) – Kinyerő agent: kódból + deklarációból összefoglaló (data/architektura.json, ARCHITEKTURA.md), ellenőrzés, keresés.
-  - `claude_ora.mjs` (89 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
+  - `claude_ora.mjs` (91 sor) – Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.
   - `dd_gen.mjs` (287 sor) – Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).
+  - `eszkozok_adat.mjs` (25 sor) – Az Eszközök nézet-moduljainak adatgyűjtője: a Műhelyből (C:/Muhely) és a repóból → data/eszkozok.json; a claude_ora.mjs stop is futtatja.
   - `kuld.mjs` (44 sor) – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
   - `mentes.mjs` (137 sor) – Mentés és verzió: verziószám (data/verzio.json), TERKEP.md generálása, commit, git-cimke (v…) és teljes zip az output/ mappába (a Műhely double.json-jával).
   - `package.json` (16 sor) – npm-parancsok (dev, db:init, deploy, dd:minta:local, dd:proba:local) és a wrangler függőség.
@@ -44,10 +45,11 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `agent/futtat.py` (? sor) – A helyi agent futtatója: az issue-ból utasítás, Aider a helyi modellel, a tiltott fájlok visszavonása, új ág, push, PR és komment. --ellenoriz / --proba helyben.
   - `agent/telepit.ps1` (? sor) – Egyszeri Windows-telepítő Dani gépére: Ollama, Git, Python 3.12, Aider, Ollama-modell a GGUF-ból, GitHub runner szolgáltatásként.
 - **data/** – A repóban élő adat, ami a deployjal kerül ki (Claude órája, az architektúra-összefoglaló).
-  - `data/claude_orak.json` (429 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/claude_orak.json` (440 sor) – Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.
+  - `data/eszkozok.json` (130 sor) – Az Eszközök nézet-moduljainak adata (GitHub, Fotó, Adatbázis, Műhely, Output, ReadMe, Terv): az eszkozok_adat.mjs gyűjti a gépről és a repóból.
   - `data/kezi_orak.json` (13 sor) – Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.
   - `data/penz_beallitas.json` (19 sor) – A pénz-becslés paraméterei: Pro havidíj, USD/EUR, API-listaár modellenként (a token_elszamolas.mjs becsült pénze).
-  - `data/tobbletkeret.json` (54 sor) – A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).
+  - `data/tobbletkeret.json` (60 sor) – A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).
   - `data/token_elszamolas.json` (257 sor) – Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.
   - `data/token_fazisok.json` (83 sor) – Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.
   - `data/verzio.json` (13 sor) – Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.
@@ -78,6 +80,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `functions/_push.js` (60 sor) – Web Push VAPID-dal, adat nélkül (csak csenget; a sw.js olvassa ki, mi lett kész). Kulcsok: VAPID_PUBLIC, VAPID_PRIVATE (Cloudflare-titok).
 - **functions/api/** – Az /api/... végpontok, fájlonként egy útvonal.
   - `functions/api/architektura.js` (9 sor) – GET: az architektúra-összefoglaló az Architektúra fülnek (data/architektura.json).
+  - `functions/api/eszkozok.js` (18 sor) – Eszközök nézet-moduljai: a data/eszkozok.json és a webapp élő D1-táblái (név, sorok száma).
   - `functions/api/login.js` (10 sor) – POST: felhasználónév + jelszó → munkamenet-süti.
   - `functions/api/logout.js` (6 sor) – POST: a süti törlése.
   - `functions/api/me.js` (9 sor) – GET: ki van belépve (vagy null).
@@ -125,7 +128,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `ideas/0012-browser-agent.md` (8 sor) – Jóváhagyott ötlet (a commit-ideas workflow írja)
 - **public/** – Ami a böngészőbe megy: a felület, a logó, az ikonok és a telepíthetőség (manifest).
   - `public/favicon.png` (? sor) – Böngészőfül-ikon PNG-ben (ahol az SVG nem megy).
-  - `public/index.html` (1700 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
+  - `public/index.html` (1754 sor) – A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.
   - `public/logo.svg` (41 sor) – Az Intuition logó: két ív (Dani és Gábor) szemmé áll össze, a pupilla arany szikra; ebből készülnek a PNG-ikonok (icons/, favicon.png) sharp-pal.
   - `public/logo_otletek.svg` (62 sor) – A korábbi Ötletek-logó (villanykörte Dani és Gábor nevével), megőrizve.
   - `public/manifest.webmanifest` (18 sor) – Telepíthetőség (Dani): név, ikonok, címsor nélküli megnyitás.
@@ -156,6 +159,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
 - `GET,POST,DELETE /api/dd/push` → `functions/api/dd/push.js`
 - `GET /api/dd/tokenek` → `functions/api/dd/tokenek.js`
 - `POST /api/dd/trigger` → `functions/api/dd/trigger.js`
+- `GET /api/eszkozok` → `functions/api/eszkozok.js`
 - `POST,DELETE /api/ideas/:id/approve` → `functions/api/ideas/[id]/approve.js`
 - `DELETE /api/ideas/:id` → `functions/api/ideas/[id].js`
 - `GET,POST /api/ideas` → `functions/api/ideas/index.js`
@@ -202,6 +206,7 @@ Két ember közös felülete: ötletfal, üzenetek, heti óravállalás és mér
   - `node dd_gen.mjs export [forras]`
   - `node dd_gen.mjs`
   - `node dd_gen.mjs proba`
+- `eszkozok_adat.mjs` – Az Eszközök nézet-moduljainak adatgyűjtője: a Műhelyből (C:/Muhely) és a repóból → data/eszkozok.json; a claude_ora.mjs stop is futtatja.
 - `kuld.mjs` – Üzenet vagy ötlet küldése parancssorból az élő oldalra; belépési adat a .env-ből.
   - `node kuld.mjs uzenet "Az uzenet szovege"`
   - `node kuld.mjs otlet "Az otlet cime" "Reszletek (nem kotelezo)"`

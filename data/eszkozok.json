@@ -1,0 +1,129 @@
+{
+  "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
+  "frissitve": "2026-12-08T01:49:57.773Z",
+  "github": {
+    "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
+    "commitok": [
+      {
+        "sha": "47af75c",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:38:06+01:00",
+        "uzenet": "Muhely: mappa-fa a Chat All alatt (mappa kinyilik, fajl: leiras es megnyitas)"
+      },
+      {
+        "sha": "7fa6876",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:30:14+01:00",
+        "uzenet": "Kepszerkeszto F1: fejlesztesi tervezet (dd/tervek), commitok stadiumonkent a csomopont mezoben"
+      },
+      {
+        "sha": "fdf7132",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:26:12+01:00",
+        "uzenet": "Egyszeri kivetel a Kepszerkeszto lancra (DD-2026-12-08-01): Gabor egyedul atviheti a fejlesztesbe"
+      },
+      {
+        "sha": "7efdd10",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:09:36+01:00",
+        "uzenet": "Token- es penz-elszamolas: 12-08 szakaszok, tobbletkeret (--extra), penz mert/becsult, Orak es Muhely kartya"
+      },
+      {
+        "sha": "36051dd",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:56:07+01:00",
+        "uzenet": "Architektura: push/ mappa leirasa"
+      },
+      {
+        "sha": "552fc62",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:55:56+01:00",
+        "uzenet": "Proba-ertesites: a push-szolgaltato valasza lathato (diagnosztika)"
+      },
+      {
+        "sha": "585293e",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:33:46+01:00",
+        "uzenet": "Egyszeri kivetel: gomb a feluleten, ha mar jovahagytal (Atvitel a fejlesztesbe a masik human nelkul)"
+      },
+      {
+        "sha": "321ab05",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:27:33+01:00",
+        "uzenet": "Browser agent fejlesztes: egyszeri kivetel a jovahagyas alol (DD-2026-12-07-02), F1 torles, F2 ujra"
+      },
+      {
+        "sha": "f140d2a",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:21:20+01:00",
+        "uzenet": "Magatol: VAPID-kulcs a D1-ben, @claude fejleszd lepes nelkul a stadium tervezett lepesei"
+      },
+      {
+        "sha": "8f67709",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:12:26+01:00",
+        "uzenet": "Naplo: Browser agent es Pushold"
+      },
+      {
+        "sha": "a60eabb",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:12:09+01:00",
+        "uzenet": "Browser agent: Web search modul, Web Push ertesites, Pushold a vezerlopulton"
+      },
+      {
+        "sha": "4acde26",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T01:03:36+01:00",
+        "uzenet": "Browser agent T1: Web search eszkoz deklaralva, az E lista frissitve"
+      },
+      {
+        "sha": "cac192f",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:58:23+01:00",
+        "uzenet": "Muhely: fejlesztes inditasa a chatbol (@claude fejleszd), a terv a mezore kerul"
+      },
+      {
+        "sha": "b4a9859",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:50:45+01:00",
+        "uzenet": "Token-elszamolas frissitve"
+      },
+      {
+        "sha": "e662567",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:50:16+01:00",
+        "uzenet": "Muhely: a figyelo tervez (@claude tervezd), a gazda orchestratora lepest vehet fel"
+      },
+      {
+        "sha": "042e3f3",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:38:58+01:00",
+        "uzenet": "figyelo: a BOM-os allapotfajlt is beolvassa"
+      },
+      {
+        "sha": "bf88759",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:31:55+01:00",
+        "uzenet": "figyelo/indit.ps1: a felhasznaloi kornyezeti valtozokat regi ablakbol is betolti"
+      },
+      {
+        "sha": "b31b119",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:17:00+01:00",
+        "uzenet": "Claude online a Muhelyben: figyelo a gepen (Chat All, csomopont mezo, beszelgetes folytatasa)"
+      },
+      {
+        "sha": "028672e",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:05:59+01:00",
+        "uzenet": "Architektura-osszefoglalo es Claude-ora a rebase utan"
+      },
+      {
+        "sha": "c3b110d",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T00:03:30+01:00",
+        "uzenet": "Otlet -> Muhely: lanc otletenkent, ontologia, folytatasi pont, naplo a mezoben, eredet-jeloles"
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "27f72b8485b02043",
+  "forras_hash": "a6d1542dd4fa3a65",
   "mappak": [
     {
       "path": "./",
@@ -212,8 +212,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 18061,
-      "lines": 129,
+      "bytes": 18562,
+      "lines": 132,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -226,16 +226,23 @@
     },
     {
       "path": "claude_ora.mjs",
-      "bytes": 4876,
-      "lines": 89,
+      "bytes": 5046,
+      "lines": 91,
       "leiras": "Claude fejlesztési órája: indítás/leállítás, a data/claude_orak.json-ba ír; a --token kapcsolóval a munka tokenjét is; stopkor a token-elszámolást is frissíti.",
       "auto": "Claude fejlesztesi oraja. Claude maga inditja es allitja le, amikor ezen az appon dolgozik. Az adat a data/claude_orak.json fajlban van; a git-tel egyutt kerul ki, es az Orak ful mutatja. Belepes nem kell hozza: nem az eles oldalra ir, hanem a repoba."
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 13032,
-      "lines": 429,
+      "bytes": 13311,
+      "lines": 440,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
+      "auto": null
+    },
+    {
+      "path": "data/eszkozok.json",
+      "bytes": 4842,
+      "lines": 130,
+      "leiras": "Az Eszközök nézet-moduljainak adata (GitHub, Fotó, Adatbázis, Műhely, Output, ReadMe, Terv): az eszkozok_adat.mjs gyűjti a gépről és a repóból.",
       "auto": null
     },
     {
@@ -254,8 +261,8 @@
     },
     {
       "path": "data/tobbletkeret.json",
-      "bytes": 1270,
-      "lines": 54,
+      "bytes": 1380,
+      "lines": 60,
       "leiras": "A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).",
       "auto": null
     },
@@ -328,6 +335,13 @@
       "lines": 287,
       "leiras": "Double-Double generátor: export (a Műhely double.json-jából a dd/sema.json), generálás (JS-konstansok, TS-típusok, SQL, a minta lánc SQL-je, az ALTER-rel pótolható oszlopok listája) és próba (séma-ellenőrzés, naprakész-e).",
       "auto": "Double-Double generator: a vezerlesi lanc semajabol general. node dd_gen.mjs export [forras]  -> dd/sema.json a Muhely deklaraciojabol (alap: C:/Muhely/domain/double.json -> vezerlesi_lanc/semak; csak Gabor gepen van meg)"
+    },
+    {
+      "path": "eszkozok_adat.mjs",
+      "bytes": 1650,
+      "lines": 25,
+      "leiras": "Az Eszközök nézet-moduljainak adatgyűjtője: a Műhelyből (C:/Muhely) és a repóból → data/eszkozok.json; a claude_ora.mjs stop is futtatja.",
+      "auto": "Az Eszkozok nezet-moduljainak adata (Muhely: E lista). Gabor gepen fut, mert a forrasok egy resze a Muhelyben el (C:/Muhely); a repobol is gyujt. Kimenet: data/eszkozok.json (a /api/eszkozok adja a feluletnek, a deployjal frissul). Hasznalat: node eszkozok_adat.mjs   (a claude_ora.mjs stop is futtatja)"
     },
     {
       "path": "figyelo/.claude_figyelo.json",
@@ -568,6 +582,13 @@
       "auto": "Double-Double: barmely human trigger {kod, cel_id, indoklas?, ...} -> jogosultsag, feltetel, allapotatmenet, naplo. A logika egy helyen: functions/_dd_trigger.js."
     },
     {
+      "path": "functions/api/eszkozok.js",
+      "bytes": 921,
+      "lines": 18,
+      "leiras": "Eszközök nézet-moduljai: a data/eszkozok.json és a webapp élő D1-táblái (név, sorok száma).",
+      "auto": "Az Eszkozok nezet-moduljainak adata: a gepen gyujtott osszefoglalo (data/eszkozok.json, eszkozok_adat.mjs) es a webapp sajat D1-adatbazisanak elo tablai (nev, sorok szama)."
+    },
+    {
       "path": "functions/api/ideas/[id]/approve.js",
       "bytes": 1385,
       "lines": 30,
@@ -737,8 +758,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 106621,
-      "lines": 1700,
+      "bytes": 110511,
+      "lines": 1754,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -934,6 +955,13 @@
         "POST"
       ],
       "file": "functions/api/dd/trigger.js"
+    },
+    {
+      "route": "/api/eszkozok",
+      "methods": [
+        "GET"
+      ],
+      "file": "functions/api/eszkozok.js"
     },
     {
       "route": "/api/ideas/:id/approve",
@@ -1160,6 +1188,11 @@
         "node dd_gen.mjs",
         "node dd_gen.mjs proba"
       ]
+    },
+    {
+      "file": "eszkozok_adat.mjs",
+      "summary": "Az Eszközök nézet-moduljainak adatgyűjtője: a Műhelyből (C:/Muhely) és a repóból → data/eszkozok.json; a claude_ora.mjs stop is futtatja.",
+      "usage": []
     },
     {
       "file": "kuld.mjs",

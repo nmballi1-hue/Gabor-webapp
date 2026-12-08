@@ -81,6 +81,8 @@ if (cmd === "start") {
   save(); console.log(`Claude oraja leallt: ${mins(open.kezdet, now)} perc${tok}.`);
   // a token-elszamolas (terv / fejlesztes, az elejetol) frissitese a munkamenet-naplokbol
   try { await import("./token_elszamolas.mjs"); } catch (e) { console.warn("token-elszamolas kimaradt:", e.message); }
+  // az Eszkozok nezet-moduljainak adata (Muhely + repo)
+  try { await import("./eszkozok_adat.mjs"); } catch (e) { console.warn("eszkozok-adat kimaradt:", e.message); }
 } else if (cmd === "allapot") {
   console.log(open ? `Fut ${mins(open.kezdet, now)} perce: ${open.megjegyzes}` : "All.");
 } else {

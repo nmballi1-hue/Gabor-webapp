@@ -236,6 +236,13 @@
   .dd-tool:first-of-type { border-top:0; }
   .dd-tool.nyithato { cursor:pointer; } .dd-tool.nyithato b { text-decoration:underline dotted; }
   /* Browser agent: Web search modul */
+  #ddEszkPop { max-width:720px; width:calc(100vw - 24px); max-height:84vh; overflow:auto; }
+  #ddEszkTartalom .esz-sor { display:flex; gap:8px; align-items:baseline; padding:5px 0; border-bottom:1px solid var(--line, rgba(127,127,127,.18)); font-size:.86rem; }
+  #ddEszkTartalom .esz-sor code { flex:0 0 auto; }
+  #ddEszkTartalom .esz-sor .esz-fo { flex:1; min-width:0; }
+  #ddEszkTartalom .esz-sor .esz-mell { flex:0 0 auto; color:var(--muted); font-size:.76rem; }
+  #ddEszkTartalom h4 { margin:12px 0 4px; font-size:.82rem; }
+  #ddEszkTartalom pre { white-space:pre-wrap; font-size:.8rem; max-height:50vh; overflow:auto; }
   #ddWebPop { max-width:640px; width:calc(100vw - 24px); max-height:84vh; overflow:auto; }
   #ddWebForm { display:flex; flex-direction:column; gap:6px; }
   #ddWebForm textarea { min-height:60px; }
@@ -488,6 +495,13 @@
       <aside class="dd-modal mod-e" id="ddEPop">
         <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
         <div class="card" id="ddE"><span class="dd-cap modcim">E · Eszközök</span><div id="ddEList"></div></div>
+      </aside>
+      <aside class="dd-modal mod-e" id="ddEszkPop">
+        <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
+        <div class="card"><span class="dd-cap modcim" id="ddEszkCim">E · Eszköz</span>
+          <p class="sublabel" id="ddEszkMi" style="margin:4px 0 8px"></p>
+          <div id="ddEszkTartalom"></div>
+        </div>
       </aside>
       <aside class="dd-modal mod-e" id="ddWebPop">
         <button class="dd-pop-x ghost" type="button" data-ddpop="">Bezárás ✕</button>
@@ -1501,6 +1515,43 @@ const DD_ME = [
   ["Tudástár", "tudástárak listája", "domain/tudastarak.json"],
   ["Archívum", "még nincs deklarálva", null],
 ];
+// Eszköz-nézetmodulok: egy közös felugró ablak (#ddEszkPop), eszközönként egy rajzoló.
+// Adat: /api/eszkozok (data/eszkozok.json a gépről, node eszkozok_adat.mjs + a webapp élő D1-táblái).
+const eszkIdo = (iso) => iso ? new Date(iso).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+function eszkSor(fo, bal, mell) {
+  const s = h("div", "esz-sor"); if (bal != null) s.append(h("code", null, bal));
+  const f = h("span", "esz-fo"); if (fo instanceof Node) f.append(fo); else f.textContent = fo; s.append(f);
+  if (mell) s.append(h("span", "esz-mell", mell)); return s;
+}
+function eszkLink(szoveg, url) { const a = h("a", null, szoveg); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; }
+const ESZK_MODUL = {
+  "GitHub": { kod: "github", mi: "A közös repó: az utolsó commitok élőben a GitHubról (ha az nem elérhető, a legutóbbi deploy állapota).",
+    async rajzol(el, a) {
+      const repo = (a.github && a.github.repo) || "https://github.com/nmballi1-hue/Gabor-webapp";
+      el.append(h("p", null, ""), eszkLink("A repó megnyitása ↗", repo));
+      let lista, honnan = "élő (GitHub)";
+      try {
+        const r = await fetch("https://api.github.com/repos/nmballi1-hue/Gabor-webapp/commits?per_page=20");
+        if (!r.ok) throw new Error(r.status);
+        lista = (await r.json()).map(c => ({ sha: c.sha.slice(0, 7), szerzo: c.commit.author.name, ido: c.commit.author.date, uzenet: c.commit.message.split("\n")[0], url: c.html_url }));
+      } catch { lista = (a.github && a.github.commitok) || []; honnan = "a legutóbbi deploy állapota"; }
+      el.append(h("h4", null, `Utolsó commitok · ${honnan}`));
+      for (const c of lista) el.append(eszkSor(c.url ? eszkLink(c.uzenet, c.url) : c.uzenet, c.sha, `${c.szerzo} · ${eszkIdo(c.ido)}`));
+    } },
+};
+async function eszkBetolt(kod) {
+  const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];
+  const el = $("ddEszkTartalom"); el.innerHTML = "";
+  if (!m) { el.append(h("p", "sublabel", "Ismeretlen eszköz.")); return; }
+  $("ddEszkCim").textContent = `E · ${nev}`; $("ddEszkMi").textContent = m.mi;
+  el.append(h("p", "sublabel", "Betöltés…"));
+  try {
+    dd.eszkAdat ||= await api("/api/eszkozok");
+    el.innerHTML = ""; await m.rajzol(el, dd.eszkAdat);
+    if (dd.eszkAdat.frissitve) el.append(h("p", "sublabel", `a gépről gyűjtött adat: ${eszkIdo(dd.eszkAdat.frissitve)} (pushkor frissül)`));
+  } catch (e) { el.innerHTML = ""; el.append(h("p", "sublabel", "Nem tölthető be: " + e.message)); }
+}
+
 const DD_E = [
   ["GitHub", "a közös repó", null],
   ["Fotó", "csatolt fotók", "adat/os_futtatas/foto"],
@@ -1512,7 +1563,8 @@ const DD_E = [
   ["ReadMe humán", "az Olvassel leírások", null],
   ["Terv", "fejlesztési tervek", "domain/fejlesztesi_terv_*.json"],
 ];
-const DD_ESZK_MODUL = { "Web search": "web" };   // eszköz -> saját felugró modul
+const DD_ESZK_MODUL = { "Web search": "web" };   // eszköz -> saját felugró modul (a nézet-modulok: ESZK_MODUL)
+for (const [nev, m] of Object.entries(ESZK_MODUL)) DD_ESZK_MODUL[nev] = "eszk:" + m.kod;
 function ddEszkLista(el, lista) {
   el.innerHTML = "";
   for (const [nev, mi, hol] of lista) {
@@ -1528,8 +1580,9 @@ ddMiniEszk("ddMiniE", DD_E); ddMiniEszk("ddMiniME", DD_ME); ddMiniRajzol();
 
 // Modulok (Metriarch-logika): az Agentek, az Eszközök és a Metaeszközök felugró ablakban nyílnak (a bal felső ikonokból
 // és a vezérlőpultról). A Chat All asztalon a csomópont mező jobb oldalán áll, mobilon szintén felugrik.
-const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools", web: "ddWebPop" };
+const DD_POP = { agentek: "ddSide", e: "ddEPop", me: "ddMEPop", chat: "ddTools", web: "ddWebPop", eszk: "ddEszkPop" };
 function ddPanelNyit(mit) {
+  if (mit && mit.startsWith("eszk:")) { dd.eszkKod = mit.slice(5); mit = "eszk"; }
   document.querySelectorAll(".dd-modal.nyitva, #ddTools.nyitva").forEach(x => x.classList.remove("nyitva"));
   document.body.classList.remove("dd-pop");
   document.querySelectorAll(".modikonok .aktiv").forEach(b => b.classList.remove("aktiv"));
@@ -1543,6 +1596,7 @@ function ddPanelNyit(mit) {
   }
   el.classList.add("nyitva"); document.body.classList.add("dd-pop"); el.scrollTop = 0;
   if (mit === "web") webBetolt();
+  if (mit === "eszk") eszkBetolt(dd.eszkKod);
   document.querySelectorAll(`.modikonok [data-ddpop="${mit}"]`).forEach(b => b.classList.add("aktiv"));
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddPanelNyit(""); });

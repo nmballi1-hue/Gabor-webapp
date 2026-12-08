@@ -1,0 +1,24 @@
+// Az Eszkozok nezet-moduljainak adata (Muhely: E lista). Gabor gepen fut, mert a forrasok egy resze a Muhelyben el
+// (C:/Muhely); a repobol is gyujt. Kimenet: data/eszkozok.json (a /api/eszkozok adja a feluletnek, a deployjal frissul).
+// Hasznalat: node eszkozok_adat.mjs   (a claude_ora.mjs stop is futtatja)
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { execSync } from "node:child_process";
+
+const ITT = new URL(".", import.meta.url);
+const MUHELY = process.env.MUHELY_DIR || "C:/Muhely";
+const ki = { _mi: "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)", frissitve: new Date().toISOString() };
+const olvas = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
+const sh = (c) => { try { return execSync(c, { cwd: ITT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch { return ""; } };
+
+// GitHub: az utolso commitok (a felulet elsore elo GitHub API-bol olvas; ez a tartalek)
+ki.github = {
+  repo: "https://github.com/nmballi1-hue/Gabor-webapp",
+  commitok: sh('git log -20 --format=%h%x09%an%x09%aI%x09%s').trim().split("\n").filter(Boolean)
+    .map((s) => { const [sha, szerzo, ido, uzenet] = s.split("\t"); return { sha, szerzo, ido, uzenet }; }),
+};
+
+const out = new URL("data/eszkozok.json", ITT);
+const regi = olvas(out) || {};
+for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad
+writeFileSync(out, JSON.stringify(ki, null, 2) + "\n");
+console.log("eszkozok:", Object.keys(ki).filter((k) => !k.startsWith("_") && k !== "frissitve").join(", "));
