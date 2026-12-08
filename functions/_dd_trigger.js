@@ -5,6 +5,9 @@ import { TRIGGEREK, STADIUMOK } from "./_dd_sema.js";
 import { lanc as lancOlvas, lancTeljes, naploSor, varRaHiba, vegrehajtoHiba } from "./_dd.js";
 
 const MOST = "datetime('now')";
+// Egyszeri kivetel a ket humanos jovahagyas alol: lanc -> aki egyedul is atviheti a fejlesztesbe (a naploban latszik).
+// Gabor kerese, 2026-12-08: "most az egyszer ne kelljen" (Browser agent, a fejlesztes probaja). Hasznalat utan torolheto.
+const EGYSZERI_KIVETEL = { "DD-2026-12-07-02": "gabor" };
 
 class Elutasit {
   constructor(status, ok) { this.status = status; this.ok = ok; }
@@ -168,16 +171,17 @@ async function atmenet(db, b, { L, st, akt, lepes, agent, tl, r }) {
     case "T_JOVAHAGY": {
       if (st.beallitas.allapot !== "fut") nem(409, "A beallitas nem fut");
       const sajat = `jovahagyta_${r}`, masik = `jovahagyta_${r === "dani" ? "gabor" : "dani"}`;
-      if (st.beallitas[sajat]) nem(409, "Mar jovahagytad; a masik human jovahagyasa kell");
-      stSet("beallitas", `${sajat} = ${MOST}`);
-      if (!st.beallitas[masik]) return { stmts, honnan: "beallitas fut", hova: "egy jovahagyas" };
+      const kivetel = EGYSZERI_KIVETEL[L.id] === r;
+      if (st.beallitas[sajat] && !kivetel) nem(409, "Mar jovahagytad; a masik human jovahagyasa kell");
+      if (!st.beallitas[sajat]) stSet("beallitas", `${sajat} = ${MOST}`);
+      if (!st.beallitas[masik] && !kivetel) return { stmts, honnan: "beallitas fut", hova: "egy jovahagyas" };
       stSet("beallitas", "allapot = 'kesz'");
       stSet("fejlesztes", "allapot = 'fut'");
       lancSet("aktualis_stadium = 'fejlesztes'");
       // a T_VISSZA miatt felfuggesztett fejlesztesi lepesek ujra a sor elejere allnak
       stmts.push(db.prepare(`UPDATE dd_lepes SET allapot = 'tervezett', elozo_allapot = NULL, modositva = ${MOST}
         WHERE lanc_id = ? AND stadium = 'fejlesztes' AND allapot = 'felfuggesztve'`).bind(L.id));
-      return { stmts, honnan: "beallitas", hova: "fejlesztes" };
+      return { stmts, honnan: "beallitas", hova: kivetel && !st.beallitas[masik] ? "fejlesztes (egyszeri kivetel: a masik human jovahagyasa nelkul)" : "fejlesztes" };
     }
     case "T_OK_COMMIT": {
       if (lepes.stadium !== "fejlesztes") nem(409, "Csak fejlesztesi lepes");

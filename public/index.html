@@ -1444,6 +1444,11 @@ document.querySelectorAll("[data-ddpop]").forEach(b => b.addEventListener("click
 // ---- Browser agent: Web search modul (keresések, értesítés) ----
 const KER_ALL = { var: "vár", fut: "fut", kesz: "kész", hiba: "hiba" };
 let webTimer = null;
+function webGomb(felirat, fn) {
+  const b = h("button", "ghost small", felirat); b.type = "button";
+  b.onclick = async () => { try { if (await fn()) webBetolt(); } catch (x) { alert(x.message); } };
+  return b;
+}
 async function webBetolt() {
   clearTimeout(webTimer);
   if (!$("ddWebPop").classList.contains("nyitva")) return;
@@ -1458,6 +1463,10 @@ async function webBetolt() {
       d.append(fej);
       if (k.eredmeny) d.append(h("div", "eredm", k.eredmeny));
       for (const l of k.linkek || []) { const a = h("a", null, l.cim || l.url); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; d.append(a); }
+      const gombok = h("div", "fej");
+      if (k.allapot === "kesz" || k.allapot === "hiba") gombok.append(webGomb("Újra", () => api("/api/dd/kereses", { method: "POST", body: { ujra: k.id } })));
+      if (k.allapot !== "fut") gombok.append(webGomb("Törlés", () => confirm("Törlöd ezt a keresést?") && api("/api/dd/kereses", { method: "DELETE", body: { id: k.id } })));
+      if (gombok.childNodes.length) d.append(gombok);
       box.append(d);
     }
     if (keresesek.some(k => k.allapot === "var" || k.allapot === "fut")) webTimer = setTimeout(webBetolt, 10000);

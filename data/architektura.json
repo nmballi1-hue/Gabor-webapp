@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "ddd5279fffc4df25",
+  "forras_hash": "b29a7c8455a60188",
   "mappak": [
     {
       "path": "./",
@@ -155,8 +155,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 30716,
-      "lines": 108,
+      "bytes": 31924,
+      "lines": 109,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 10730,
-      "lines": 347,
+      "bytes": 11250,
+      "lines": 366,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -274,8 +274,8 @@
     },
     {
       "path": "dd/proba_minta.mjs",
-      "bytes": 14182,
-      "lines": 189,
+      "bytes": 14891,
+      "lines": 200,
       "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
       "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
@@ -372,8 +372,8 @@
     },
     {
       "path": "functions/_dd_kereses.js",
-      "bytes": 2717,
-      "lines": 45,
+      "bytes": 3774,
+      "lines": 64,
       "leiras": "Browser agent: a Web search modul keresései (dd_kereses): felvétel (vár), az agent elviszi (fut) és visszaírja (kész/hiba), csak http(s) linkek.",
       "auto": "Browser agent: a Web search modul keresesei (dd_kereses). A humán felveszi (var), a gepen futo figyelo elviszi (fut), lefuttatja (claude -p, csak WebSearch + WebFetch), es visszairja (kesz | hiba). Kesz utan push."
     },
@@ -393,8 +393,8 @@
     },
     {
       "path": "functions/_dd_trigger.js",
-      "bytes": 13699,
-      "lines": 244,
+      "bytes": 14204,
+      "lines": 248,
       "leiras": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
       "auto": "Double-Double: a human triggerek EGY kozponti helye (POST /api/dd/trigger). Sorrend: cel feloldasa -> indoklas -> lanc-allapot -> stadium -> jogosultsag (ki) -> feltetel -> atmenet + naplo. Minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul."
     },
@@ -470,10 +470,10 @@
     },
     {
       "path": "functions/api/dd/kereses.js",
-      "bytes": 709,
-      "lines": 17,
+      "bytes": 1184,
+      "lines": 27,
       "leiras": "Web search modul (humán): GET az utolsó 30 keresés, POST {kerdes, forrasok?, modell?} új keresés.",
-      "auto": "Browser agent, Web search modul (human): GET - az utolso 30 kereses; POST {kerdes, forrasok?, modell?, lanc_id?} - uj kereses (var)."
+      "auto": "Browser agent, Web search modul (human): GET - az utolso 30 kereses; POST {kerdes, forrasok?, modell?, lanc_id?} - uj kereses (var); POST {ujra: id} - a kesz/hibas kereses ujra var; DELETE {id} - torles (a futo nem)."
     },
     {
       "path": "functions/api/dd/lanc/[id].js",
@@ -701,8 +701,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 100261,
-      "lines": 1577,
+      "bytes": 100916,
+      "lines": 1586,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -828,7 +828,8 @@
       "route": "/api/dd/kereses",
       "methods": [
         "GET",
-        "POST"
+        "POST",
+        "DELETE"
       ],
       "file": "functions/api/dd/kereses.js"
     },

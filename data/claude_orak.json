@@ -349,6 +349,25 @@
         "ido": "2026-12-08T00:21:18.998Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-08T00:26:20.857Z",
+      "veg": "2026-12-08T00:27:32.977Z",
+      "megjegyzes": "Browser lanc: egyszeri kivetel, F1-F2 (torles, ujra)",
+      "token_kezdet": 305000,
+      "usage_kezdet": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:26:20.856Z"
+      },
+      "token_veg": 330000,
+      "tokenek": 25000,
+      "usage_veg": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:27:32.975Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }

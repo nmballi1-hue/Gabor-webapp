@@ -176,6 +176,17 @@ r = await a(orch, "POST", "/api/dd/agent/kereses", { id: kid, allapot: "kesz", e
 var_("visszairva: kesz, csak http(s) link", r.s === 200 && r.j.kereses.allapot === "kesz" && r.j.kereses.linkek.length === 1, r);
 r = await h("daniel", "GET", "/api/dd/kereses");
 var_("a lista mutatja (Dani is)", r.j.keresesek?.[0]?.id === kid && r.j.keresesek[0].eredmeny === "osszefoglalo", r);
+// F1-F2: ujrainditas es torles
+r = await h("gabor", "POST", "/api/dd/kereses", { ujra: kid });
+var_("ujra: a kesz kereses ujra var, eredmeny nelkul", r.s === 200 && r.j.kereses.allapot === "var" && !r.j.kereses.eredmeny, r);
+r = await h("gabor", "POST", "/api/dd/kereses", { ujra: kid });
+var_("a varo nem indithato ujra", r.s === 409, r);
+await a(orch, "GET", "/api/dd/agent/kereses");
+r = await h("gabor", "DELETE", "/api/dd/kereses", { id: kid });
+var_("a futo nem torolheto", r.s === 409, r);
+await a(orch, "POST", "/api/dd/agent/kereses", { id: kid, allapot: "hiba", eredmeny: "x" });
+r = await h("gabor", "DELETE", "/api/dd/kereses", { id: kid });
+var_("a hibas torolheto", r.s === 200, r);
 r = await h("gabor", "POST", "/api/dd/push", { endpoint: "https://push.example.com/abc", keys: { p256dh: "p", auth: "a" } });
 var_("push-feliratkozas", r.s === 201, r);
 r = await h("gabor", "GET", "/api/dd/push");

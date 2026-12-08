@@ -42,3 +42,22 @@ export async function keresesEredmeny(db, agentId, b) {
     .bind(allapot, String(b.eredmeny || "").slice(0, 8000), JSON.stringify(linkek), id).first();
   return { status: 200, kereses: ki_(sor) };
 }
+
+// F1: torles (a futo nem torolheto: a figyelo eppen dolgozik rajta)
+export async function keresesTorol(db, id) {
+  const k = await db.prepare("SELECT allapot FROM dd_kereses WHERE id = ?").bind(parseInt(id, 10) || 0).first();
+  if (!k) return { status: 404, error: "Nincs ilyen keresés" };
+  if (k.allapot === "fut") return { status: 409, error: "A futó keresés nem törölhető" };
+  await db.prepare("DELETE FROM dd_kereses WHERE id = ?").bind(parseInt(id, 10)).run();
+  return { status: 200, ok: true };
+}
+
+// F2: ujrainditas (kesz vagy hiba -> var; az eredmeny torlodik, a figyelo ujra elviszi)
+export async function keresesUjra(db, id) {
+  const sor = await db.prepare(
+    `UPDATE dd_kereses SET allapot = 'var', eredmeny = NULL, linkek = NULL, agent = NULL, kesz_ido = NULL, ido = datetime('now')
+      WHERE id = ? AND allapot IN ('kesz', 'hiba') RETURNING *`
+  ).bind(parseInt(id, 10) || 0).first();
+  if (!sor) return { status: 409, error: "Csak kész vagy hibás keresés indítható újra" };
+  return { status: 200, kereses: ki_(sor) };
+}
