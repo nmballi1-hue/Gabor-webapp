@@ -41,6 +41,10 @@ try {
   db.close();
 } catch (e) { console.warn("adatbazis kimaradt:", e.message); }
 
+// Muhely: a muhely.py parancsai (domain/cli.json)
+const cli = olvas(join(MUHELY, "domain", "cli.json"));
+if (cli) ki.muhely = { hol: "C:/Muhely/muhely.py, domain/cli.json", parancsok: (cli.parancsok || []).map(({ kod, mi, kornyezet }) => ({ kod, mi, kornyezet })) };
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

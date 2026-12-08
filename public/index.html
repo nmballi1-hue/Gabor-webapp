@@ -1561,6 +1561,13 @@ const ESZK_MODUL = {
       el.append(h("h4", null, m ? `Metriarch SQL a gépen: ${m.hol} (${m.tablak.length} tábla, ${m.tablak.reduce((s, t) => s + t.sorok, 0).toLocaleString("hu-HU")} sor)` : "Metriarch SQL a gépen: nincs adat"));
       for (const t of (m && m.tablak) || []) el.append(eszkSor(t.nev, null, `${t.sorok.toLocaleString("hu-HU")} sor`));
     } },
+  "Műhely": { kod: "muhely", mi: "A Műhely (muhely.py) parancsai környezetenként: mit csinál a parancs. A gépen futnak: python C:/Muhely/muhely.py <parancs>.",
+    async rajzol(el, a) {
+      const m = a.muhely; if (!m) { el.append(h("p", "sublabel", "Nincs adat (a gyűjtő nem futott Gábor gépén).")); return; }
+      el.append(h("p", "sublabel", `${m.parancsok.length} parancs · ${m.hol}`));
+      const cs = {}; for (const p of m.parancsok) (cs[p.kornyezet || "általános"] ||= []).push(p);
+      for (const k of Object.keys(cs).sort()) { el.append(h("h4", null, `${k} (${cs[k].length})`)); for (const p of cs[k]) el.append(eszkSor(p.mi || "", p.kod)); }
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];

@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:51:21.236Z",
+  "frissitve": "2026-12-08T01:52:02.317Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "3a915f5",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:51:29+01:00",
+        "uzenet": "Eszkozok: Adatbazis modul (a webapp elo D1-tablai es a Metriarch SQL a gepen)"
+      },
       {
         "sha": "2bd2d55",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,12 +123,6 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:31:55+01:00",
         "uzenet": "figyelo/indit.ps1: a felhasznaloi kornyezeti valtozokat regi ablakbol is betolti"
-      },
-      {
-        "sha": "b31b119",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:17:00+01:00",
-        "uzenet": "Claude online a Muhelyben: figyelo a gepen (Chat All, csomopont mezo, beszelgetes folytatasa)"
       }
     ]
   },
@@ -437,6 +437,366 @@
       {
         "nev": "volt_tetel",
         "sorok": 0
+      }
+    ]
+  },
+  "muhely": {
+    "hol": "C:/Muhely/muhely.py, domain/cli.json",
+    "parancsok": [
+      {
+        "kod": "rendszerepites",
+        "mi": "a lanc: elemzes, onkritika, tervezes - a tervnel MEGALL",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "fejlesztesi_terv",
+        "mi": "a legutolso tervezesbol atadasi dokumentum",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "rgtkapu",
+        "mi": "az RGT-tabla kapuja: a kimondott tabla meg igaz-e",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "rsa",
+        "mi": "a rendszerek strukturalis leirasa + kapu",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "lefedettseg",
+        "mi": "deklaracios lefedettseg: mi van meg hatra",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "arch",
+        "mi": "architecture explorer export (csak olvasas)",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "graf",
+        "mi": "graf- es dashboard-adat a kulso feluletnek",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "terkep",
+        "mi": "a megjelenitesi reteg terkepe (csak olvasas)",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "feluletproba",
+        "mi": "a proba: amit a felulet kirajzol, a deklaraciobol jon-e",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "keszletek",
+        "mi": "kodban allo zart keszletek: melyik fed at egy deklaralttal, es melyik nincs meg atnezve",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "kapuproba",
+        "mi": "a kapu sajat probaja: minden katalogizalt szabalyt szandekosan elront, es meri, hogy megall-e",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "valtozatlan",
+        "mi": "a valtozatlan-e proba: a deklaralt kimenetek a regi kodon es a mostanin, ugyanazon az allapoton",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "kiadvany",
+        "mi": "kiadvany (output): egy anyag lapja HTML-ben, PDF-ben, PNG-ben, az aktiv szkin szineivel",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "ugynok",
+        "mi": "az ugynok-reteg: kerdezz, ne olvass - kod, parancs, futas, kapu, dekl, valtozas (ugynok ?)",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "futasok",
+        "mi": "a futasnaplo: mi futott, ki inditotta, mi lett, mi valtozott a mappakban",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "osszeallitas",
+        "mi": "az iv: mi toltodik be, es mi irhato a slotokba",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "kontextus",
+        "mi": "a kontextusok: melyik rendszeren dolgozol",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "hatokor",
+        "mi": "mekkora reszgrafokon tud futni az elemzes",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "deklaraciok",
+        "mi": "mi szamit deklaracionak - a keszlet",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "anyagfajta",
+        "mi": "mi szamolt, mi tudas, mi allapot, mi kimenet",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "megvalositas",
+        "mi": "a kod kimondja, mit valosit meg",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "dio_dashboard",
+        "mi": "a Dio_OS dashboard adata, a kor zarasaval",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "os_tudastar",
+        "mi": "az OS sajat tudastara, szakaszonkent",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "szkin",
+        "mi": "a felulet szinei - deklaraciobol",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "ontologia",
+        "mi": "mi van a kornyezetben, es friss-e",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "tudastar",
+        "mi": "a tudastar osszefoglaloja: index + validalas + riport",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "t20",
+        "mi": "a tudastar 2.0 allapota es a szabalyreteg szamonkerese",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "vizsga",
+        "mi": "a tananyag allapota: melyik temakor jon, milyen szinten",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "onkritika",
+        "mi": "mi letezik, mi all magas szinten, mi nincs",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "kronikas",
+        "mi": "A2: mi tortent, amirol nincs leiras",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "kalibral",
+        "mi": "A5: a kimondott itelet vs a mert allapot",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "diagnoszta",
+        "mi": "A1: mi romlott el, miert, mi a teendo",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "verzio",
+        "mi": "a kornyezet verzioja + erettsegi matrix",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "verziok",
+        "mi": "a kornyezet verzioi",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "frissit",
+        "mi": "minden szarmaztatott leiras ujragyartasa",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "naplo",
+        "mi": "epitesi naplo: mi epult, mikor, melyik retegen",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "fejlesztes",
+        "mi": "a kozeg sajat fejlesztesi sora",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "munkaido",
+        "mi": "mennyi munka van a kozegben: merve es kimondva",
+        "kornyezet": "rgm_epites"
+      },
+      {
+        "kod": "epit",
+        "mi": "approve-all + build + export; ha a projektnek sql_lanc-a van (metriarch), utana az SQL-lanc (TS050 = msql epit)",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "allapot",
+        "mi": "build, staging, export allapot",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "ellenoriz",
+        "mi": "a projektek sajat ellenorzese",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "validal",
+        "mi": "A3: a beepites nem mozditotta-e el a szamokat",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "proba",
+        "mi": "adatszintu proba: a szamok nem mozdultak-e",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "nyit",
+        "mi": "munkafuzet megnyitasa",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "parancsok",
+        "mi": "mit tud a munkafuzet",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "futtat",
+        "mi": "egy parancs lefuttatasa",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "lanc",
+        "mi": "tobb parancs, sorrendben",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "tukor",
+        "mi": "a munkafuzetek tukrozese SQLite-ba",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "rgt",
+        "mi": "strukturalis leiras Excelbe, generalva",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "lap",
+        "mi": "a munkafuzet tartalma konzolban (Excel nelkul)",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "lista",
+        "mi": "mi van a nyilvantartasban",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "uj",
+        "mi": "F04: uj rendszer vazanak belyegzese",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "bevitel",
+        "mi": "diktalt bevitel: a postalada egy kore",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "metrika",
+        "mi": "metrikak Pythonban + osszevetes a munkafuzettel",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "fogyasztas",
+        "mi": "havi fogyasztas-zarosor a Bevetel lapra",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "torol",
+        "mi": "tetelek torlese - megerositessel, naploval",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "zaras",
+        "mi": "ciklus lezarasa es archivalasa",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "archivum",
+        "mi": "mi van eddig lezarva",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "attekinto",
+        "mi": "a kornyezet allapota Excelben",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "dosszie",
+        "mi": "teljes allapotleiras egy dokumentumban",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "menu",
+        "mi": "a parancsok menuje",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "menuvalaszt",
+        "mi": "a menubol valasztott tetel futtatasa",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "claude",
+        "mi": "feladat Claude-nak gepeles nelkul: urlap -> claude_bemenet/olvasatlan; figyel/atvesz/lista az ugyeleteshez, allapot a visszajelzeshez",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "webapp",
+        "mi": "a Dio_OS Feladatkezelo telefonos webappja (PWA, csak a Lista; domain/webapp.json, docs/WEBAPP.md): indit | allapot | leallit = a szerver a 127.0.0.1-en, hatterben (kifele a Tailscale Funnel) | meghivo <felhasznalo> = egyszer hasznalhato kod, az elso belepesnel ezzel valaszt jelszot | lista = ki allitott be jelszot, munkamenetek | proba = a szerver es az API a DB masolatan",
+        "kornyezet": "os_futtatas"
+      },
+      {
+        "kod": "orszem",
+        "mi": "a hatter-orszem (terv 11, domain/orszem.json): a deklaralt pipeline-ok (elsokent a diktalt bemenet) a Claude apptol es a Metriarchtol fuggetlenul; allapot | indit | leallit | telepit / eltavolit (Feladatutemezo: bejelentkezeskor, hibanal ujraindul) | fut | proba",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "diktalas_bemenet",
+        "mi": "a diktalt bemenet gep oldala (terv 9, OS Input Protocol 1.0): export = a _semak.json, a generalt _utmutato.md, a README sema-resze es a skill-zip a Drive Metriarch_Bemenet mappaba (domain/diktalas_bemenet.json); atvesz = egy kor (bejovo -> tervezet vagy elutasitott, run log, registry); figyel = hatterben percenkent (a felhasznalo inditja, D30); verifikal <packet_id> = a Verifier ujra; valodi = a mert valodi kor (FIZETOS, csak --igen-nel hiv); mod = a semak modja es validalasi szamlaloja, mod <sema> atnezes|automatikus [--megis] = az atkapcsolas (a felhasznalo dontese; allapot: adat/diktalas_bemenet/modok.json); ellenoriz = a lanc visszaellenorzese (ragadt, SQL nelkuli, registry nelkuli, gyanus de rogzitett; csak jelent); proba = ideiglenes mappaban, API nelkul",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "msql",
+        "mi": "a Metriarch SQL-lanca (a builder es a dispatcher utodja): epit = TS050 + VA060 + RP070, kor = a command_queue, futtat <PARANCS>, figyel; a kimenet az adat/metriarch_api ala",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "ciklus",
+        "mi": "a havi ciklus (terv 5, D7): allapot = a nyitott es a kovetkezo; indit = az uj havi ciklus nyitasa, a regi lezarul (--igen nelkul csak a terv); a tabla: bev_ciklus az adat/metriarch_sql.db-ben",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "osciklus",
+        "mi": "a Dio OS heti / havi protokoll-ciklusa ([ciklus/parancs]): allapot = a futo ciklusok; indit = a ciklus a sablonbol (idempotens); zar = befejez + archiv (--igen nelkul csak a terv, a Vezerlopult ezt kerdezi meg); a tabla: os_ciklus az adat/metriarch_sql.db-ben",
+        "kornyezet": "os_konfiguracio"
+      },
+      {
+        "kod": "teljesseg",
+        "mi": "a ciklus teljessege (allapotleiras L2-L3, domain/teljesseg.json): javaslat = a gep javaslata a rendszeres tetelekre (csak kiir); EEEE-HH = a ciklus vizsgalata - csak olvas, a zarast nem allitja meg (D4)",
+        "kornyezet": "vallalati_mukodes"
+      },
+      {
+        "kod": "allapotlap",
+        "mi": "a ciklus-allapotleiras (allapotleiras L5-L7, domain/allapotleiras.json): szamok, osszevetes, uzemeltetes, teljesseg, osszefoglalo - kimenet, olvasaskor szamolva; --json; --claude: a masodik Claude-fiok elemzese",
+        "kornyezet": "vallalati_mukodes"
       }
     ]
   }
