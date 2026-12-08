@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:52:10.348Z",
+  "frissitve": "2026-12-08T01:52:13.131Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "0043aa8",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:52:11+01:00",
+        "uzenet": "Eszkozok: ReadMe human modul (OLVASSEL.md)"
+      },
       {
         "sha": "9d3ca3e",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,12 +123,6 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:58:23+01:00",
         "uzenet": "Muhely: fejlesztes inditasa a chatbol (@claude fejleszd), a terv a mezore kerul"
-      },
-      {
-        "sha": "b4a9859",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:50:45+01:00",
-        "uzenet": "Token-elszamolas frissitve"
       }
     ]
   },
@@ -971,5 +971,114 @@
   "readme_human": {
     "hol": "C:/Muhely/OLVASSEL.md",
     "szoveg": "# Műhely — vezérlőpult\n\nEz a mappa a projektek **fölött** áll. Nem tartalmaz adatot és nem ismer\negyetlen munkafüzet belsejét sem: csak azt tudja, hogy melyik projekt hol\nlakik, és milyen parancs-ID-ket lehet nekik küldeni.\n\n```\nC:\\Muhely\\\n    projektek.json   a nyilvántartás: név, gyökér, munkafüzet, láncok\n    muhely.py        a pult (parancssor)\n    muhely.bat       menü — dupla kattintásra\n    lanc.bat         a teljes Dió kör egy kattintással\n    export.bat       csak a közös mappa újraírása\n    allapot.bat      hol tart minden\n    ellenoriz.bat    mind a négy projekt ellenőrzése\n```\n\n## Miért így\n\n**A whitelist nem itt van, hanem a munkafüzetekben.** Minden munkafüzetben\náll egy `modApi` modul, benne a parancsok katalógusa (`\"ID|modul.eljárás|leírás\"`).\nA pult csak egy ID-t küld — szabad eljárásnevet soha. Ha egy projekt belül\nátalakul, a pult nem törik el; ha egy parancs megszűnik, a munkafüzet\nmondja meg, nem a pult találgat.\n\n**A pult nem épít saját kézből.** Az `epit` parancs a projekt saját\n`builder.py`-ját hívja, a projekt gyökeréből. Így a build minden\nbiztonsági lépése (backup, önteszt, rollback) érvényben marad.\n\n**A Metriarch munkafüzethez nem nyúl.** A nyilvántartásban `api: false`;\nahhoz kizárólag a saját `builder.py`-ján keresztül dolgozunk.\n\n## Használat\n\n```\npython muhely.py lista                      mi van a nyilvántartásban\npython muhely.py allapot                    build, staging, export állapot\npython muhely.py ellenoriz [projekt]        a projektek saját ellenőrzése\npython muhely.py epit <projekt>             approve-all + build + export\npython muhely.py nyit <projekt>             megnyitás Excelben\npython muhely.py parancsok <projekt>        mit tud a munkafüzet\npython muhely.py futtat <projekt> <PARANCS> [időszak]\npython muhely.py lanc [dio|export] [időszak]\n```\n\nA `lanc dio` az a sorrend, ami eddig csak beszélgetésben létezett:\n\n```\ndio_db     SZAMOLAS\ndio_db     EXPORT_CSV      ->  C:\\Dio_Export\nstand      SZAMOLAS\nstand      EXPORT_CSV      ->  C:\\Dio_Export\ndashboard  FRISSITES       <-  C:\\Dio_Export\n```\n\nHa egy lépés elbukik, a lánc **megáll** — a többi nem fut le. Egy rossz\nexportra épülő KPI rosszabb, mint a hiányzó KPI.\n\n## A visszaút\n\nMinden parancs JSON-t ad vissza, és ugyanazt kiírja a projekt\n`exports\\run_status.json` fájljába is:\n\n```json\n{\"command\":\"EXPORT_CSV\",\"status\":\"Success\",\"message\":\"modMetrika.ExportCsv\",\n \"ms\":1840,\"workbook\":\"Dio_DB_2026.xlsm\",\"time\":\"2026-09-27 08:12:03\"}\n```\n\nEz azért számít, mert a futásidejű hiba így **szövegként** marad meg, nem\nképernyőképen. Amit a pult futtat, azt utólag el lehet olvasni.\n"
+  },
+  "terv": {
+    "muhely": [
+      {
+        "szam": 12,
+        "nev": "Fejlesztési terv 12",
+        "cel": "Az adat-ciklust a dátum zárja (nyitott / zárási időszak N napig / lezárt), lezárt hónapba csak utólagos rögzítés megy indokkal; a zárási kimenetek a zárási időszak végén készülnek és nem íródnak felül; a protokoll-határidő a ciklus vége + N nap, a nyitva maradt tétel áthozott",
+        "kezdet": "2026-11-21",
+        "cimke": "terv12",
+        "szakaszok": 2,
+        "lepesek": 7
+      },
+      {
+        "szam": 11,
+        "nev": "Fejlesztési terv 11",
+        "cel": "Háttér-őrszem: önálló Python-csomag, ami bejelentkezéskor magától indul (Feladatütemező), a Claude apptól és a Metriarchtól függetlenül futtatja a deklarált pipeline-okat (elsőként a diktált bemenetet), visszalép hibánál, szívverést ír és naplóz",
+        "kezdet": "2026-11-14",
+        "cimke": "terv11",
+        "szakaszok": 1,
+        "lepesek": 5
+      },
+      {
+        "szam": 9,
+        "nev": "Fejlesztési terv 9",
+        "cel": "Diktált bemenet: a Drive Metriarch_Bemenet/bejovo mappába érkező, az Építész által írt és a felhasználó által jóváhagyott OS_INPUT_1.0 csomagok ellenőrizve (Executor + Verifier), visszakövethetően (run log, registry) az SQL-be kerülnek – sémánként előbb átnézéssel, validálás után automatikusan",
+        "kezdet": "2026-11-12",
+        "cimke": "terv9",
+        "szakaszok": 10,
+        "lepesek": 31
+      },
+      {
+        "szam": 8,
+        "nev": "Fejlesztési terv 8",
+        "cel": "Stand SQL-ben: a 2026-os heti leltárak (41 időszak) betöltve és ellenőrizve, az új hetek a Stand felületén, a havi mutatók és a Dió készlet-zóna a stand_* táblákból",
+        "kezdet": "2026-11-11",
+        "cimke": "terv8",
+        "szakaszok": 5,
+        "lepesek": 13
+      },
+      {
+        "szam": 7,
+        "nev": "Fejlesztési terv 7",
+        "cel": "Egy környezet = egy keret egy kijelzőn: bal felső sarokban a környezetválasztó (aktív nagy és színes, a többi három kicsi és szürke, kattintásra külön ablakban vagy a másik monitoron), fölül a Meta eszközök (DT2) narancs keretben, balra az Eszközök (DT1) zöld keretben, középen a környezet, az egész ",
+        "kezdet": "2026-11-08",
+        "cimke": "terv7",
+        "szakaszok": 8,
+        "lepesek": 18
+      },
+      {
+        "szam": 6,
+        "nev": "Fejlesztési terv 6",
+        "cel": "Az OS Futtatás környezet (a piros sáv negyedik eleme) egy ClickUp-szerű munkakörnyezet lesz: terek, listák, feladatok egyedi mezőkkel és státuszokkal, lista/tábla/kanban/naptár/idővonal nézet, függőség, időmérés, célok, automatizmus – az SQL-ben, deklarációból, a meglévő TD-dokkban",
+        "kezdet": "2026-11-08",
+        "cimke": "terv6",
+        "szakaszok": 7,
+        "lepesek": 24
+      },
+      {
+        "szam": 5,
+        "nev": "Fejlesztési terv 5",
+        "cel": "Input → SQL: a DT1 Input felülete marad, a rögzítés azonnal az SQL új tábláiba ír; a Dió dashboard és a KPI-kártyák az SQL-ből olvasnak; a munkafüzet a Fő frissítésből kapja; a havi ciklust a Ciklus indítás nyitja",
+        "kezdet": "2026-11-07",
+        "cimke": "terv5",
+        "szakaszok": 8,
+        "lepesek": 19
+      },
+      {
+        "szam": 4,
+        "nev": "Fejlesztési terv 4",
+        "cel": "Térkép: a Metriarch három nézetszintje (DT1, DT2, Környezetek) ikonokkal és hierarchiával, teljes képernyős környezetválasztó, egységes bevitel, SQL a fő tár, Összeállítás + Visual",
+        "kezdet": "2026-11-02",
+        "cimke": "terv4",
+        "szakaszok": 9,
+        "lepesek": 34
+      },
+      {
+        "szam": 3,
+        "nev": "Fejlesztési terv 3",
+        "cel": "Claude API a Metriarch-ban: szerepenként mért, kevés tokenes hívások - szövegréteg, bevitelsegítő, kérdező panel, elemző",
+        "kezdet": "2026-10-29",
+        "cimke": "terv3",
+        "szakaszok": 6,
+        "lepesek": 17
+      },
+      {
+        "szam": 2,
+        "nev": "Fejlesztési terv 2",
+        "cel": "A Metriarch dashboardjai új architektúrán: napi áttekintés, futtatás, riport külön nézetben, gyors-sáv + űrlap bevitellel",
+        "kezdet": "2026-10-29",
+        "cimke": "terv2",
+        "szakaszok": 4,
+        "lepesek": 19
+      },
+      {
+        "szam": 1,
+        "nev": "Fejlesztési terv 1",
+        "cel": "A Metriarch (Excel/VBA) teljes architektúrája SQL + Python alapra",
+        "kezdet": "2026-10-28",
+        "cimke": "terv1",
+        "szakaszok": 4,
+        "lepesek": 33
+      }
+    ],
+    "lanc_tervek": [
+      {
+        "fajl": "dd/tervek/DD-2026-12-08-01.md",
+        "cim": "DD-2026-12-08-01 · Képszerkesztő integrálása lokális futtatással – a fejlesztés tervezete"
+      }
+    ]
   }
 }

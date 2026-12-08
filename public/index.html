@@ -1590,6 +1590,15 @@ const ESZK_MODUL = {
       const r = a.readme_human; if (!r) { el.append(h("p", "sublabel", "Nincs adat (a gyűjtő nem futott Gábor gépén).")); return; }
       el.append(h("p", "sublabel", r.hol), h("pre", null, r.szoveg));
     } },
+  "Terv": { kod: "terv", mi: "Fejlesztési tervek: a Műhely tervei (domain/fejlesztesi_terv_*.json) és a Műhely-láncok tervezetei ebben a repóban (dd/tervek).",
+    async rajzol(el, a) {
+      const t = a.terv || {};
+      el.append(h("h4", null, `Lánc-tervezetek a repóban (${(t.lanc_tervek || []).length})`));
+      for (const x of t.lanc_tervek || []) el.append(eszkSor(eszkLink(x.cim, "https://github.com/nmballi1-hue/Gabor-webapp/blob/main/" + x.fajl), null, x.fajl));
+      el.append(h("h4", null, `A Műhely fejlesztési tervei (${(t.muhely || []).length})`));
+      for (const x of t.muhely || []) { const fo = h("span"); fo.append(h("b", null, x.nev || ""), h("br"), h("span", "sublabel", x.cel));
+        el.append(eszkSor(fo, String(x.szam), [x.kezdet, `${x.szakaszok} szakasz, ${x.lepesek} lépés`, x.cimke].filter(Boolean).join(" · "))); }
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];

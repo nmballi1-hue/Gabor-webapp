@@ -58,6 +58,19 @@ ki.readme_ai = { deklaracio: dbl && dbl.readme_ai || null, claude_md: { fejezete
 // ReadMe human: az Olvassel leiras (C:/Muhely/OLVASSEL.md)
 try { ki.readme_human = { hol: "C:/Muhely/OLVASSEL.md", szoveg: readFileSync(join(MUHELY, "OLVASSEL.md"), "utf8").slice(0, 20000) }; } catch { /* nincs a gepen */ }
 
+// Terv: a Muhely fejlesztesi tervei (domain/fejlesztesi_terv_*.json) es a webapp lanc-tervezetei (dd/tervek/*.md)
+const tervek = [];
+for (const f of (() => { try { return readdirSync(join(MUHELY, "domain")); } catch { return []; } })()) {
+  const m = /^fejlesztesi_terv_(\d+)\.json$/.exec(f); if (!m) continue;
+  const t = olvas(join(MUHELY, "domain", f)); if (!t) continue;
+  const sz = Array.isArray(t.szakaszok) ? t.szakaszok : [];
+  tervek.push({ szam: Number(m[1]), nev: t.nev, cel: String(t.cel || "").slice(0, 300), kezdet: t.kezdet || null, cimke: t.cimke || null,
+    szakaszok: sz.length, lepesek: sz.reduce((s, x) => s + ((x && x.lepesek) || []).length, 0) });
+}
+const ddTervek = (() => { try { return readdirSync(new URL("dd/tervek", ITT)).filter((f) => f.endsWith(".md")); } catch { return []; } })()
+  .map((f) => { const sz = readFileSync(new URL("dd/tervek/" + f, ITT), "utf8"); return { fajl: "dd/tervek/" + f, cim: ((/^# (.+)$/m.exec(sz) || [])[1] || f) }; });
+ki.terv = { muhely: tervek.sort((a, b) => b.szam - a.szam), lanc_tervek: ddTervek };
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad
