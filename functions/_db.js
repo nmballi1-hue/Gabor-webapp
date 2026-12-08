@@ -65,6 +65,8 @@ export async function ensureSchema(db) {
       agent TEXT,
       ido TEXT NOT NULL DEFAULT (datetime('now')),
       kesz_ido TEXT)`),
+    // a szerver sajat kulcsai (pl. a Web Push VAPID-kulcspar, ha nincs Cloudflare-titokban) - csak a szerver olvassa
+    db.prepare(`CREATE TABLE IF NOT EXISTS dd_kulcs (nev TEXT PRIMARY KEY, ertek TEXT NOT NULL, ido TEXT NOT NULL DEFAULT (datetime('now')))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS dd_push (
       endpoint TEXT PRIMARY KEY,
       ki TEXT NOT NULL,

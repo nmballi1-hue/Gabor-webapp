@@ -180,6 +180,9 @@ r = await h("gabor", "POST", "/api/dd/push", { endpoint: "https://push.example.c
 var_("push-feliratkozas", r.s === 201, r);
 r = await h("gabor", "GET", "/api/dd/push");
 var_("push: a feliratkozas szamolva", r.s === 200 && r.j.feliratkozasaid === 1, r);
+const kulcs1 = r.j.kulcs;
+r = await h("daniel", "GET", "/api/dd/push");
+var_("VAPID-kulcs magatol (D1), allando", /^[\w-]{87}$/.test(kulcs1 || "") && r.j.kulcs === kulcs1, { kulcs1, k2: r.j.kulcs });
 await h("gabor", "DELETE", "/api/dd/push", { endpoint: "https://push.example.com/abc" });
 await h("gabor", "DELETE", `/api/ideas/${otlet}`);
 vege();

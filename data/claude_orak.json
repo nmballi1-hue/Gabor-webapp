@@ -330,6 +330,25 @@
         "ido": "2026-12-08T00:12:07.808Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-08T00:20:00.241Z",
+      "veg": "2026-12-08T00:21:19.000Z",
+      "megjegyzes": "VAPID automatikusan (D1), fejleszd lepes nelkul",
+      "token_kezdet": 280000,
+      "usage_kezdet": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:20:00.239Z"
+      },
+      "token_veg": 300000,
+      "tokenek": 20000,
+      "usage_veg": {
+        "ot_ora": 100,
+        "heti": 38,
+        "ido": "2026-12-08T00:21:18.998Z"
+      },
+      "usage_heti_valtozas": 0
     }
   ]
 }

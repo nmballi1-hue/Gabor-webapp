@@ -3,7 +3,7 @@
 //   - ha új humán üzenet jön (a gazdától, vagy aki megszólítja: @claude / @<agent-id>), a helyi Claude Code-dal
 //     (claude -p) válaszol, és a választ a Chat All-ba írja. A beszélgetés folytatódik: mindig ugyanazt a
 //     Claude-munkamenetet viszi tovább (az elsőt a megadott munkamenetből ágaztatja le: --fork-session).
-//   - "@claude fejleszd T1": egy író jogú Claude a gépen megcsinálja a lépést (fut -> kész/elbukott), helyi commitig, push nélkül.
+//   - "@claude fejleszd [T1 ...]" (lépés nélkül: az aktuális stádium összes tervezett lépése, sorban): egy író jogú Claude a gépen megcsinálja a lépést (fut -> kész/elbukott), helyi commitig, push nélkül.
 //   - "@claude tervezd <mit>": a Claude lépéseket javasol, a figyelő felveszi őket (⚙, tervezett); indítani a humán indít.
 //   - "@claude pushold" (a vezérlőpult ⇪ gombja is ezt írja): git pull --rebase, majd push a main-re (élesítés). Csak a gazdának.
 //   - Browser agent: a Web search modul "vár" kereséseit elviszi, claude -p-vel (csak WebSearch + WebFetch) lefuttatja,
@@ -240,7 +240,7 @@ async function tervezd(u, mezo, prompt, agent, lancId) {
 // ---- "@claude fejleszd T1 [T2 ...]": a gépen egy író jogú Claude megcsinálja a lépést, helyi commitig (push nincs).
 // Csak a gazda üzenetére, csak tervezett lépésre, egyszerre egy fejlesztés; a lépést fut -> kész/elbukott állapotba viszi,
 // a kimenet (commit, próba) a mezőn látszik. Közben a figyelő tovább válaszol a chatben. Stop/vész alatt nem indul új lépés.
-const FEJLESZD = /@claude\s+fejleszd\s+(.+)/i;
+const FEJLESZD = /@claude\s+fejleszd(?![\w-])(.*)/i;   // lépés nélkül: a stádium összes tervezett lépése
 const REPO = fileURLToPath(new URL("..", import.meta.url));
 let fejlesztes = null;   // a futó fejlesztés (egyszerre egy)
 let jelzo = { stop: false, vesz: false };
@@ -259,7 +259,13 @@ async function fejleszdParancs(u, mezo, agent, lancId) {
   if (fejlesztes) { await chatIr(`⚠ Már fut egy fejlesztés (${fejlesztes}). Megvárom, utána írd újra.`, lancId); return; }
   if (!mezo?.lanc) { await chatIr("⚠ Fejlesztéshez lánc kell: a láncot nyitva tartva írd.", lancId); return; }
   const L = mezo.lanc;
-  const jelek = FEJLESZD.exec(u.szoveg)[1].match(/\b[TBF]\d+\b/gi) || [];
+  const megadott = FEJLESZD.exec(u.szoveg)[1].match(/\b[TBF]\d+\b/gi) || [];
+  // lépés nélkül ("@claude fejleszd"): az aktuális stádium összes tervezett lépése, sorszám szerint
+  const RJ = { tervezes: "T", beallitas: "B", fejlesztes: "F" };
+  const jelek = megadott.length ? megadott : (mezo.lepesek || [])
+    .filter((x) => x.stadium === L.aktualis_stadium && x.allapot === "tervezett")
+    .sort((a, b) => a.sorszam - b.sorszam).map((x) => `${RJ[x.stadium]}${x.sorszam}`);
+  if (!jelek.length) { await chatIr(`⚠ A ${L.id} lánc ${L.aktualis_stadium} stádiumában nincs tervezett lépés. Előbb: @claude tervezd <mit>`, L.id); return; }
   const lepesek = [], hiba = [];
   for (const j of jelek) {
     const l = (mezo.lepesek || []).find((x) => x.id === `${L.id}/${j.toUpperCase()}`);
