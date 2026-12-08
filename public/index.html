@@ -1267,6 +1267,16 @@ function ddRajzol() {
 
 $("ddBtnC").onclick = () => setTab("chat");
 
+// commit-hash a szövegben: 7–40 hexa jegy, betűvel és számmal is (a sima szám, pl. dátum, nem az)
+function ddCommitok(sz) {
+  return [...new Set((String(sz || "").match(/\b[0-9a-f]{7,40}\b/g) || []).filter(x => /[a-f]/.test(x) && /\d/.test(x)))];
+}
+function ddCommitLink(c) {
+  if (!repo) return h("code", null, c.slice(0, 7));
+  const a = h("a", null, c.slice(0, 7)); a.href = `https://github.com/${repo}/commit/${c}`; a.target = "_blank"; a.rel = "noopener";
+  a.title = "GitHubon csak a push után látszik"; return a;
+}
+
 // Mi ez? – az ötlet-lánc ontológiája: ötlet, lánc, lépések állapot és eredet szerint, résztvevők, kapcsolódó fájlok
 function ddOntoRajzol(t) {
   const L = t.lanc, box = $("ddOnto"), o = t.otlet;
@@ -1305,6 +1315,20 @@ function ddOntoRajzol(t) {
   const fajlok = [...new Set(t.lepesek.flatMap(l => String(l.hol || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean)))];
   const f = h("span"); fajlok.forEach((x, i) => { if (i) f.append(" · "); f.append(h("code", null, x)); });
   sor("Fájlok", fajlok.length ? f : h("span", "sublabel", "még nincs (a lépések „hol” mezőiből jön)"));
+  // commitok stádiumonként: a lépések kimenetéből (a figyelő a „kimenet” elejére a commit-hasht írja)
+  const cm = h("div");
+  for (const s of ["tervezes", "beallitas", "fejlesztes"]) {
+    const ls = t.lepesek.filter(l => l.stadium === s && ddCommitok(l.kimenet).length);
+    if (!ls.length) continue;
+    const sr = h("div"); sr.append(h("b", null, DD_STAD[s] + ": "));
+    ls.forEach((l, i) => {
+      if (i) sr.append(" · ");
+      sr.append(l.id.split("/").pop() + " ");
+      ddCommitok(l.kimenet).forEach(c => sr.append(ddCommitLink(c), " "));
+    });
+    cm.append(sr);
+  }
+  sor("Commitok", cm.childNodes.length ? cm : h("span", "sublabel", "még nincs (a lépések kimenetéből jön)"));
   box.append(dl);
   $("ddOntoRov").textContent = o ? `💡 ötletből · ${t.lepesek.length} lépés` : `${t.lepesek.length} lépés`;
 
@@ -1369,7 +1393,10 @@ function ddLepesReszlet(l, sajatEv) {
   const mezo = (k, v) => { if (v) dl.append(h("dt", null, k), h("dd", null, v)); };
   mezo("eredet", (DD_EREDET[l.eredet] || ["·", "nincs jelölve"]).join(" "));
   mezo("mit", l.mit); mezo("hol", l.hol); mezo("összefüggés", l.osszefugges); mezo("kész, ha", l.kesz_ha);
-  mezo("próba", l.proba); mezo("bemenet", l.bemenet); mezo("kimenet", l.kimenet); mezo("reflexió", l.reflexio);
+  mezo("próba", l.proba); mezo("bemenet", l.bemenet); mezo("kimenet", l.kimenet);
+  const cs = ddCommitok(l.kimenet);
+  if (cs.length) { const d = h("dd"); cs.forEach(c => d.append(ddCommitLink(c), " ")); dl.append(h("dt", null, "commit"), d); }
+  mezo("reflexió", l.reflexio);
   mezo("módosítva", fmtDate(l.modositva));
   box.append(dl);
   if (!sajatEv.length) box.append(h("span", "sublabel", "Erre a lépésre még nincs naplóbejegyzés."));

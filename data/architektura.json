@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "9fded7f5e581fa8b",
+  "forras_hash": "1845f93242ace92f",
   "mappak": [
     {
       "path": "./",
@@ -34,6 +34,10 @@
     {
       "path": "dd/",
       "leiras": "Double-Double: a vezérlési lánc sémája (exportálva a Műhelyből), a belőle generált SQL és a minta lánc, valamint a helyi D1-konfiguráció."
+    },
+    {
+      "path": "dd/tervek/",
+      "leiras": "Fejlesztési tervezetek lánconként (<lánc-id>.md): a javasolt lépések és a humánok nyitott kérdései; a mezőbe a lépések a @claude tervezd paranccsal vagy kézzel kerülnek."
     },
     {
       "path": "figyelo/",
@@ -159,8 +163,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 33820,
-      "lines": 111,
+      "bytes": 34236,
+      "lines": 112,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -208,8 +212,8 @@
     },
     {
       "path": "architektura.dekl.json",
-      "bytes": 17712,
-      "lines": 127,
+      "bytes": 18061,
+      "lines": 129,
       "leiras": "Kézzel írt magyarázatok a mappákhoz és fájlokhoz – ebből és a kódból áll össze az Architektúra fül.",
       "auto": null
     },
@@ -229,8 +233,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 11755,
-      "lines": 384,
+      "bytes": 12494,
+      "lines": 410,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -250,15 +254,15 @@
     },
     {
       "path": "data/tobbletkeret.json",
-      "bytes": 665,
-      "lines": 14,
+      "bytes": 1050,
+      "lines": 42,
       "leiras": "A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).",
       "auto": null
     },
     {
       "path": "data/token_elszamolas.json",
-      "bytes": 5958,
-      "lines": 237,
+      "bytes": 6229,
+      "lines": 249,
       "leiras": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
       "auto": null
     },
@@ -312,6 +316,13 @@
       "auto": null
     },
     {
+      "path": "dd/tervek/DD-2026-12-08-01.md",
+      "bytes": 2584,
+      "lines": 30,
+      "leiras": "A Képszerkesztő (lokális futtatás) lánc fejlesztési tervezete: F1–F7 és a nyitott kérdések.",
+      "auto": null
+    },
+    {
       "path": "dd_gen.mjs",
       "bytes": 13291,
       "lines": 287,
@@ -320,7 +331,7 @@
     },
     {
       "path": "figyelo/.claude_figyelo.json",
-      "bytes": 123,
+      "bytes": 124,
       "lines": 6,
       "leiras": null,
       "auto": null
@@ -369,8 +380,8 @@
     },
     {
       "path": "functions/_dd.js",
-      "bytes": 16811,
-      "lines": 302,
+      "bytes": 16648,
+      "lines": 303,
       "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).",
       "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
     },
@@ -726,8 +737,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 101761,
-      "lines": 1617,
+      "bytes": 103175,
+      "lines": 1644,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
