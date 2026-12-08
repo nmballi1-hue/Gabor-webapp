@@ -17,6 +17,15 @@ function hetfo(ymd) {
   return d.toISOString().slice(0, 10);
 }
 
+// penz: a tobbletkeret mert (data/tobbletkeret.json), az API-ar es a Pro aranyos resze becsult (data/penz_beallitas.json)
+const beall = JSON.parse(readFileSync(new URL("data/penz_beallitas.json", ITT), "utf8"));
+const tobblet = JSON.parse(readFileSync(new URL("data/tobbletkeret.json", ITT), "utf8"));
+function apiUsd(model, u) {
+  const a = beall.api_ar_usd_per_millio[model] || beall.api_ar_usd_per_millio.alap;
+  return ((u.input_tokens || 0) * a.input + (u.output_tokens || 0) * a.output
+    + (u.cache_creation_input_tokens || 0) * a.cache_iras + (u.cache_read_input_tokens || 0) * a.cache_olvasas) / 1e6;
+}
+
 // a munkamenet naplofajlja az azonosito eleje alapjan (barmelyik projektmappaban)
 const projektek = join(homedir(), ".claude", "projects");
 function naplo(azon) {
@@ -38,13 +47,13 @@ function lepesek(azon) {
     const m = x.message || {}, u = m.usage;
     if (x.type !== "assistant" || !u || latott.has(m.id)) continue;
     latott.add(m.id);
-    ki.push({ ido: x.timestamp, tokenek: KULCS.reduce((s, k) => s + (u[k] || 0), 0), kimenet: u.output_tokens || 0 });
+    ki.push({ ido: x.timestamp, tokenek: KULCS.reduce((s, k) => s + (u[k] || 0), 0), kimenet: u.output_tokens || 0, usd: apiUsd(m.model, u) });
   }
   return (lepesCache[azon] = { f, ki });
 }
 
-const ures = () => ({ lepesek: 0, tokenek: 0, kimenet: 0 });
-const add = (a, l) => { a.lepesek += 1; a.tokenek += l.tokenek; a.kimenet += l.kimenet; };
+const ures = () => ({ lepesek: 0, tokenek: 0, kimenet: 0, api_usd: 0 });
+const add = (a, l) => { a.lepesek += 1; a.tokenek += l.tokenek; a.kimenet += l.kimenet; a.api_usd += l.usd; };
 const osszesen = { terv: ures(), fejlesztes: ures() }, hetek = {}, napok = {};
 const ki = fazisok.map((fz) => {
   const { f, ki: l } = lepesek(fz.munkamenet), o = ures();
@@ -61,7 +70,24 @@ const ki = fazisok.map((fz) => {
   return { ...fz, ...o, elso, utolso };
 });
 
-const eredmeny = { _mi: "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)", frissitve: new Date().toISOString(), osszesen, fazisok: ki, hetek, napok };
+const kerek = (x) => Math.round(x * 100) / 100;
+for (const a of [osszesen.terv, osszesen.fejlesztes, ...ki, ...Object.values(napok), ...Object.values(hetek).flatMap((h) => [h.terv, h.fejlesztes])]) a.api_usd = kerek(a.api_usd);
+// pénz: mért (többletkeret) és becsült (API-ár, Pro arányos része) külön
+const tsor = tobblet.sor || [], tutolso = tsor[tsor.length - 1] || null;
+const elsoNap = fazisok.reduce((a, f) => (f.kezdet < a ? f.kezdet : a), fazisok[0].kezdet);
+const napokSzama = Math.max(1, Math.ceil((Date.now() - new Date(elsoNap)) / 86400000));
+const apiUsdOssz = kerek(osszesen.terv.api_usd + osszesen.fejlesztes.api_usd);
+const penz = {
+  penznem: "EUR",
+  merve: { tobbletkeret_eur: tutolso ? Number(tutolso.eur) : 0, tobbletkeret_kezdet: tobblet.kezdet || null,
+    leolvasva: tutolso && tutolso.ido, idosor: tsor.map(({ ido, eur }) => ({ ido, eur })) },
+  becsult: { api_usd: apiUsdOssz, api_eur: kerek(apiUsdOssz * beall.usd_eur), usd_eur: beall.usd_eur,
+    pro_aranyos_eur: kerek(beall.pro_havidij_eur / 30 * napokSzama), pro_havidij_eur: beall.pro_havidij_eur, pro_napok: napokSzama },
+};
+penz.osszesen_eur = kerek(penz.merve.tobbletkeret_eur + penz.becsult.pro_aranyos_eur); // amit ténylegesen fizetünk: többletkeret (mért) + Pro arányos (becsült)
+const ma = nap(new Date().toISOString());
+const eredmeny = { _mi: "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)", frissitve: new Date().toISOString(), osszesen, ma: { nap: ma, ...(napok[ma] || ures()) }, penz, fazisok: ki, hetek, napok };
 writeFileSync(new URL("data/token_elszamolas.json", ITT), JSON.stringify(eredmeny, null, 2) + "\n");
 const n = (x) => x.toLocaleString("hu-HU");
 console.log(`terv: ${n(osszesen.terv.tokenek)} token, ${osszesen.terv.lepesek} lepes | fejlesztes: ${n(osszesen.fejlesztes.tokenek)} token, ${osszesen.fejlesztes.lepesek} lepes`);
+console.log(`ma (${ma}): ${n(eredmeny.ma.tokenek)} token, ${eredmeny.ma.lepesek} lepes | penz: tobbletkeret ${penz.merve.tobbletkeret_eur} EUR (mert) + Pro aranyos ${penz.becsult.pro_aranyos_eur} EUR (becsult) = ${penz.osszesen_eur} EUR; API-ar becsles ${apiUsdOssz} USD`);

@@ -61,6 +61,8 @@
     "data/kezi_orak.json": "Utólag, kézzel rögzített órák (bárki nevére: daniel, gabor, claude); az Órák fül a nap hetébe számítja, „kézi” jelöléssel.",
     "data/claude_orak.json": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
     "data/verzio.json": "Az app verziója és a mentések listája; a mentes.mjs írja, a /api/verzio és a főmenü mutatja.",
+    "data/tobbletkeret.json": "A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).",
+    "data/penz_beallitas.json": "A pénz-becslés paraméterei: Pro havidíj, USD/EUR, API-listaár modellenként (a token_elszamolas.mjs becsült pénze).",
     "data/token_fazisok.json": "Gábor Claude-jának szakaszai ezen a webappon (munkamenet, időablak, terv vagy fejlesztés); új munkamenet = új sor.",
     "data/token_elszamolas.json": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
     "functions/_auth.js": "Belépés: USERS-lista, jelszó-ellenőrzés, aláírt (HMAC) munkamenet-süti 30 napra, json() segéd.",

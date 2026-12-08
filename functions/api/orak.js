@@ -93,7 +93,7 @@ export async function onRequestGet({ request, env }) {
   });
 
   const all = [...sess, ...clWeek.map(({ het: _h, ...s }) => s), ...kWeek].sort((a, b) => (a.kezdet < b.kezdet ? 1 : -1));
-  const token_elszamolas = { frissitve: tokenElsz.frissitve, osszesen: tokenElsz.osszesen,
+  const token_elszamolas = { frissitve: tokenElsz.frissitve, osszesen: tokenElsz.osszesen, ma: tokenElsz.ma, penz: tokenElsz.penz,
     fazisok: (tokenElsz.fazisok || []).map(({ kod, cim, tipus, lepesek, tokenek }) => ({ kod, cim, tipus, lepesek, tokenek })) };
   return json({ het, aktualis_het: thisWeek, most: now, users, munkamenetek: all.slice(0, 100), token_elszamolas });
 }

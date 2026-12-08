@@ -1,0 +1,18 @@
+{
+  "_mi": [
+    "A penz-szamitas parameterei (token_elszamolas.mjs). Mert: a tobbletkeret (data/tobbletkeret.json, a Claude-app Usage credits).",
+    "Becsult: (1) a tokenek API-ara (Anthropic elso feles listaar, USD/1M token, modellenkent; a cache-iras 5 perces ara = 1,25 x input);",
+    "(2) a Pro elofizetes aranyos resze (havidij / 30 x a napok szama az elso szakasztol) - a Pro a gep minden Claude-munkajat fedi, nem csak a webappet.",
+    "A havidij es az USD/EUR arfolyam kezi ertek: ha pontosabb kell, itt ird at."
+  ],
+  "usd_eur": 0.86,
+  "pro_havidij_eur": 18,
+  "api_ar_usd_per_millio": {
+    "claude-opus-5-5": { "input": 4, "output": 20, "cache_iras": 5, "cache_olvasas": 0.2 },
+    "claude-opus-5": { "input": 5, "output": 25, "cache_iras": 6.25, "cache_olvasas": 0.5 },
+    "claude-sonnet-5-5": { "input": 2, "output": 10, "cache_iras": 2.5, "cache_olvasas": 0.1 },
+    "claude-haiku-5-5": { "input": 0.1, "output": 0.5, "cache_iras": 0.125, "cache_olvasas": 0.01 },
+    "claude-fable-5-2": { "input": 8, "output": 40, "cache_iras": 10, "cache_olvasas": 0.2 },
+    "alap": { "input": 4, "output": 20, "cache_iras": 5, "cache_olvasas": 0.2 }
+  }
+}

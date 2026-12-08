@@ -862,6 +862,18 @@ function tickHours() {
   }
 }
 
+// Pénz: a többletkeret mért (Claude-app Usage credits), az API-ár és a Pro arányos része becsült
+function penzSorok(p) {
+  const e = (x) => Number(x || 0).toLocaleString("hu-HU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const d = document.createElement("div"); d.className = "tok";
+  const kezd = p.merve.tobbletkeret_kezdet ? new Date(p.merve.tobbletkeret_kezdet).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "–";
+  d.innerHTML = "<b></b><br><span></span><br><span></span>";
+  d.children[0].textContent = `💶 Pénz összesen: ${e(p.osszesen_eur)} (többletkeret ${e(p.merve.tobbletkeret_eur)} mért + Pro arányos ${e(p.becsult.pro_aranyos_eur)} becsült)`;
+  d.children[2].textContent = `többletkeret (Pro limit fölött) ${kezd} óta: ${e(p.merve.tobbletkeret_eur)} · mért`;
+  d.children[4].textContent = `a tokenek API-listaáron: ~${e(p.becsult.api_eur)} (${p.becsult.api_usd} $) · becsült, nem fizetjük`;
+  return d;
+}
+
 // Token-elszámolás az elejétől: terv és fejlesztés, lépésszámmal (data/token_elszamolas.json, pushkor frissül)
 function renderTokenek() {
   const box = $("tokenCard"), te = hours && hours.token_elszamolas;
@@ -877,6 +889,8 @@ function renderTokenek() {
     tabla.append(c);
   }
   box.append(tabla);
+  if (te.ma) { const m = document.createElement("div"); m.className = "tok"; m.textContent = `ma (${te.ma.nap}): ${n(te.ma.tokenek)} token, ${te.ma.lepesek} lépés`; box.append(m); }
+  if (te.penz) box.append(penzSorok(te.penz));
   for (const f of te.fazisok || []) {
     const sor = document.createElement("div"); sor.className = "tok";
     sor.textContent = `${f.tipus === "terv" ? "terv" : "fejl."} · ${f.cim}: ${n(f.tokenek)} token, ${f.lepesek} lépés`;
@@ -1087,6 +1101,12 @@ function ddTokenRajzol() {
   el.append(h("span", "dd-cap", "Tokenek · Gábor Claude-ja"),
     h("div", null, `ma: ${n(t.ma)}`), h("div", null, `a héten: ${n(t.het)}`));
   if (t.utolso) el.append(h("span", "sublabel", `utolsó kör: ${n(t.utolso.tokenek)} – ${t.utolso.megjegyzes}`));
+  if (t.elszamolas) {
+    const z = t.elszamolas;
+    el.append(h("div", null, `összesen (az elejétől): ${n(z.osszesen.tokenek)} · ${z.osszesen.lepesek} lépés`));
+    if (z.ma) el.append(h("div", null, `ma, minden munkamenet: ${n(z.ma.tokenek)} · ${z.ma.lepesek} lépés`));
+    if (z.penz) el.append(penzSorok(z.penz));
+  }
   if (t.usage) el.append(h("div", null, `Pro limit: 5 órás ${t.usage.ot_ora}% · heti ${t.usage.heti}%`),
     h("span", "sublabel", `ma a mért körökben: heti +${t.usage.ma_heti} pont`));
   el.append(h("span", "sublabel", t.frissitve ? `frissítve: ${new Date(t.frissitve).toLocaleString("hu-HU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} (pushkor frissül)` : "még nincs mért kör"));

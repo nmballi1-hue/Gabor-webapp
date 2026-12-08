@@ -368,6 +368,23 @@
         "ido": "2026-12-08T00:27:32.975Z"
       },
       "usage_heti_valtozas": 0
+    },
+    {
+      "kezdet": "2026-12-08T01:06:51.541Z",
+      "veg": "2026-12-08T01:09:34.954Z",
+      "megjegyzes": "Token- es penz-elszamolas: 12-08 szakaszok, tobbletkeret (--extra), penz merve/becsulve, Orak es Muhely kartya",
+      "usage_kezdet": {
+        "ot_ora": 25,
+        "heti": 41,
+        "ido": "2026-12-08T01:06:51.540Z"
+      },
+      "extra_veg": 3.68,
+      "usage_veg": {
+        "ot_ora": 29,
+        "heti": 42,
+        "ido": "2026-12-08T01:09:34.952Z"
+      },
+      "usage_heti_valtozas": 1
     }
   ]
 }

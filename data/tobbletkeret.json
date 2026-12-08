@@ -1,0 +1,29 @@
+{
+  "_mi": [
+    "A Pro limit feletti fizetos tobbletkeret (Claude-app: Usage credits) idosora. Mert adat: a Claude-app usage-kartyajarol / get_usage plan.extraUsage.spent.",
+    "Uj leolvasas: node claude_ora.mjs start|stop \"...\" --extra <osszeg EUR> (a sor vegere kerul)."
+  ],
+  "penznem": "EUR",
+  "kezdet": "2026-12-07T23:41:58Z",
+  "kezdet_megj": "a Pro 5 oras limit 100%-ra futott (a 36f56570 munkamenet naplojaban az elso 'Usage limit reached')",
+  "sor": [
+    {
+      "ido": "2026-12-07T23:45:00Z",
+      "eur": 0.1,
+      "megj": "elso leolvasas (ido kozelito)"
+    },
+    {
+      "ido": "2026-12-08T01:06:00Z",
+      "eur": 3.68,
+      "ot_ora": 25,
+      "heti": 41,
+      "megj": "get_usage"
+    },
+    {
+      "ido": "2026-12-08T01:09:34.953Z",
+      "eur": 3.68,
+      "ot_ora": 29,
+      "heti": 42
+    }
+  ]
+}
