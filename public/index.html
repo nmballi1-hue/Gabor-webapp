@@ -1551,6 +1551,16 @@ const ESZK_MODUL = {
       el.append(h("h4", null, g ? `A gépen: ${g.hol} (${g.gepen.length})` : "A gépen: nincs adat (a gyűjtő nem futott Gábor gépén)"));
       for (const k of (g && g.gepen) || []) el.append(eszkSor(k.ut, null, `${Math.round(k.bajt / 1024)} KB · ${eszkIdo(k.ido)}`));
     } },
+  "Adatbázis": { kod: "adatbazis", mi: "Két adatbázis: a webapp élő D1-adatbázisa (Cloudflare) és a Metriarch SQL-adatbázisa a gépen; táblák és sorok száma.",
+    async rajzol(el, a) {
+      const d1 = Array.isArray(a.d1) ? a.d1 : [];
+      el.append(h("h4", null, `A webapp D1-adatbázisa · élő (${d1.length} tábla)`));
+      if (!Array.isArray(a.d1)) el.append(h("p", "sublabel", "nem olvasható: " + ((a.d1 && a.d1.hiba) || "")));
+      for (const t of d1) el.append(eszkSor(t.nev, null, `${Number(t.sorok).toLocaleString("hu-HU")} sor`));
+      const m = a.adatbazis;
+      el.append(h("h4", null, m ? `Metriarch SQL a gépen: ${m.hol} (${m.tablak.length} tábla, ${m.tablak.reduce((s, t) => s + t.sorok, 0).toLocaleString("hu-HU")} sor)` : "Metriarch SQL a gépen: nincs adat"));
+      for (const t of (m && m.tablak) || []) el.append(eszkSor(t.nev, null, `${t.sorok.toLocaleString("hu-HU")} sor`));
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];

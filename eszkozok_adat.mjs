@@ -31,6 +31,16 @@ function kepek(gyoker, mely = 4) {
 if (existsSync(MUHELY)) ki.foto = { hol: "C:/Muhely/adat", gepen: kepek(join(MUHELY, "adat")).slice(0, 60) };
 ki.foto_app = kepek(new URL("public", ITT).pathname.replace(/^\/([A-Za-z]:)/, "$1"), 2);
 
+// Adatbazis: a Metriarch SQL-adatbazisa a gepen (tablak es sorszam; node:sqlite, csak olvas)
+try {
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(join(MUHELY, "adat", "metriarch_sql.db"), { readOnly: true });
+  const tablak = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all()
+    .map(({ name }) => ({ nev: name, sorok: db.prepare(`SELECT COUNT(*) AS n FROM "${name}"`).get().n }));
+  ki.adatbazis = { hol: "C:/Muhely/adat/metriarch_sql.db", tablak };
+  db.close();
+} catch (e) { console.warn("adatbazis kimaradt:", e.message); }
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

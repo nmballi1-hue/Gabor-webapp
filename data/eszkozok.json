@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:51:08.323Z",
+  "frissitve": "2026-12-08T01:51:21.236Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "2bd2d55",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:51:20+01:00",
+        "uzenet": "Eszkozok: Foto modul (az app kepei elonezettel, a gepen levo kepek listaja)"
+      },
       {
         "sha": "114e2f1",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,12 +123,6 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:17:00+01:00",
         "uzenet": "Claude online a Muhelyben: figyelo a gepen (Chat All, csomopont mezo, beszelgetes folytatasa)"
-      },
-      {
-        "sha": "028672e",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:05:59+01:00",
-        "uzenet": "Architektura-osszefoglalo es Claude-ora a rebase utan"
       }
     ]
   },
@@ -222,5 +222,222 @@
       "bajt": 2351,
       "ido": "2026-12-07T21:45:55.682Z"
     }
-  ]
+  ],
+  "adatbazis": {
+    "hol": "C:/Muhely/adat/metriarch_sql.db",
+    "tablak": [
+      {
+        "nev": "ber_tetel",
+        "sorok": 0
+      },
+      {
+        "nev": "bev_ciklus",
+        "sorok": 2
+      },
+      {
+        "nev": "bev_ciklus_naplo",
+        "sorok": 1
+      },
+      {
+        "nev": "bev_dio_bevetel",
+        "sorok": 79
+      },
+      {
+        "nev": "bev_dio_kiadas",
+        "sorok": 165
+      },
+      {
+        "nev": "bev_jeloles",
+        "sorok": 0
+      },
+      {
+        "nev": "bev_kpi_ertekeles",
+        "sorok": 2
+      },
+      {
+        "nev": "bev_kpi_foglalas",
+        "sorok": 1
+      },
+      {
+        "nev": "bev_kpi_social",
+        "sorok": 3
+      },
+      {
+        "nev": "bev_kpi_teya",
+        "sorok": 0
+      },
+      {
+        "nev": "bev_volt_tetel",
+        "sorok": 5
+      },
+      {
+        "nev": "bev_zaras",
+        "sorok": 2
+      },
+      {
+        "nev": "db_metrika",
+        "sorok": 144
+      },
+      {
+        "nev": "db_ontologia",
+        "sorok": 6
+      },
+      {
+        "nev": "metriarch_oszlop",
+        "sorok": 86
+      },
+      {
+        "nev": "os_cel",
+        "sorok": 0
+      },
+      {
+        "nev": "os_ciklus",
+        "sorok": 3
+      },
+      {
+        "nev": "os_csatolmany",
+        "sorok": 0
+      },
+      {
+        "nev": "os_ellenorzo",
+        "sorok": 0
+      },
+      {
+        "nev": "os_ertek",
+        "sorok": 120
+      },
+      {
+        "nev": "os_feladat",
+        "sorok": 62
+      },
+      {
+        "nev": "os_feladat_lista",
+        "sorok": 0
+      },
+      {
+        "nev": "os_feladattipus",
+        "sorok": 6
+      },
+      {
+        "nev": "os_felelos",
+        "sorok": 52
+      },
+      {
+        "nev": "os_felhasznalo",
+        "sorok": 5
+      },
+      {
+        "nev": "os_fuggoseg",
+        "sorok": 0
+      },
+      {
+        "nev": "os_ido",
+        "sorok": 0
+      },
+      {
+        "nev": "os_komment",
+        "sorok": 0
+      },
+      {
+        "nev": "os_lista",
+        "sorok": 18
+      },
+      {
+        "nev": "os_mezo",
+        "sorok": 98
+      },
+      {
+        "nev": "os_naplo",
+        "sorok": 327
+      },
+      {
+        "nev": "os_sablon",
+        "sorok": 0
+      },
+      {
+        "nev": "os_statusz",
+        "sorok": 90
+      },
+      {
+        "nev": "os_szabaly",
+        "sorok": 0
+      },
+      {
+        "nev": "os_ter",
+        "sorok": 5
+      },
+      {
+        "nev": "os_torolt",
+        "sorok": 2
+      },
+      {
+        "nev": "rekord",
+        "sorok": 110
+      },
+      {
+        "nev": "schema_lookup",
+        "sorok": 29
+      },
+      {
+        "nev": "setup_log",
+        "sorok": 1240
+      },
+      {
+        "nev": "stand_ar",
+        "sorok": 372
+      },
+      {
+        "nev": "stand_ciklus_terv",
+        "sorok": 4
+      },
+      {
+        "nev": "stand_leltar",
+        "sorok": 0
+      },
+      {
+        "nev": "stand_naplo",
+        "sorok": 3
+      },
+      {
+        "nev": "stand_termek",
+        "sorok": 118
+      },
+      {
+        "nev": "stand_tetel",
+        "sorok": 3872
+      },
+      {
+        "nev": "stand_zaras",
+        "sorok": 0
+      },
+      {
+        "nev": "tbl_api_commands",
+        "sorok": 11
+      },
+      {
+        "nev": "tbl_api_exports",
+        "sorok": 5
+      },
+      {
+        "nev": "tbl_node_run",
+        "sorok": 107
+      },
+      {
+        "nev": "tbl_run_registry",
+        "sorok": 214
+      },
+      {
+        "nev": "torzs_sor",
+        "sorok": 100
+      },
+      {
+        "nev": "tukrozes",
+        "sorok": 0
+      },
+      {
+        "nev": "volt_tetel",
+        "sorok": 0
+      }
+    ]
+  }
 }
