@@ -49,6 +49,12 @@ if (cli) ki.muhely = { hol: "C:/Muhely/muhely.py, domain/cli.json", parancsok: (
 const kiad = olvas(join(MUHELY, "domain", "kiadvanyok.json"));
 if (kiad) ki.output = { hol: "C:/Muhely/domain/kiadvanyok.json -> docs/kiadvanyok/<nev>/", kiadvanyok: Object.entries(kiad.kiadvanyok || {}).map(([kod, k]) => ({ kod, cim: k.cim, mi: k.mi, formatumok: k.formatumok || [], hol: k.hol || [] })) };
 
+// ReadMe AI: az agentek kozos leirasa - a Muhely deklaracioja (double.json readme_ai) es ennek a webappnak a CLAUDE.md-je
+const dbl = olvas(join(MUHELY, "domain", "double.json"));
+const cmd = (() => { try { return readFileSync(new URL("CLAUDE.md", ITT), "utf8"); } catch { return ""; } })();
+const allapot = (/## Állapot[^\n]*\n([\s\S]*?)\n## /.exec(cmd) || [])[1] || "";
+ki.readme_ai = { deklaracio: dbl && dbl.readme_ai || null, claude_md: { fejezetek: [...cmd.matchAll(/^## (.+)$/gm)].map((m) => m[1]), allapot: allapot.trim().slice(0, 6000) } };
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

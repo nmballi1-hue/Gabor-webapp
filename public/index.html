@@ -1575,6 +1575,16 @@ const ESZK_MODUL = {
       for (const k of o.kiadvanyok) { const fo = h("span"); fo.append(h("b", null, k.cim || k.kod), h("br"), h("span", "sublabel", k.mi || ""));
         el.append(eszkSor(fo, k.kod, [k.formatumok.join(", "), k.hol.join(", ")].filter(Boolean).join(" · "))); }
     } },
+  "ReadMe AI": { kod: "readme_ai", mi: "Az agentek közös leírása: amit egy agent belépéskor elolvas. Itt: a Műhely deklarációja és ennek a webappnak a CLAUDE.md-je (fejezetek, Állapot).",
+    async rajzol(el, a) {
+      const r = a.readme_ai || {}, d = r.deklaracio;
+      if (d) { el.append(h("h4", null, "A Műhely deklarációja (double.json → readme_ai)"), h("p", null, d._mi || ""));
+        for (const [c, v] of [["forrás", d.forras], ["tartalom", (d.tartalom || []).join(" · ")], ["frissül", (d.frissul || []).join(" · ")], ["párja", d.parja]]) if (v) el.append(eszkSor(v, c)); }
+      const c = r.claude_md;
+      if (c) { el.append(h("h4", null, "A webapp CLAUDE.md-je"), eszkLink("Megnyitás (GitHub) ↗", "https://github.com/nmballi1-hue/Gabor-webapp/blob/main/CLAUDE.md"));
+        for (const f of c.fejezetek) el.append(eszkSor(f, "##"));
+        if (c.allapot) el.append(h("h4", null, "Állapot"), h("pre", null, c.allapot)); }
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];
