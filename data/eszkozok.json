@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:49:57.773Z",
+  "frissitve": "2026-12-08T01:51:08.323Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "114e2f1",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:50:35+01:00",
+        "uzenet": "Eszkozok: kozos nezet-modul keret (/api/eszkozok, eszkozok_adat.mjs) es a GitHub modul (elo commitok)"
+      },
       {
         "sha": "47af75c",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,13 +123,104 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:05:59+01:00",
         "uzenet": "Architektura-osszefoglalo es Claude-ora a rebase utan"
-      },
-      {
-        "sha": "c3b110d",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:03:30+01:00",
-        "uzenet": "Otlet -> Muhely: lanc otletenkent, ontologia, folytatasi pont, naplo a mezoben, eredet-jeloles"
       }
     ]
-  }
+  },
+  "foto": {
+    "hol": "C:/Muhely/adat",
+    "gepen": [
+      {
+        "ut": "fejlesztes_kpi.png",
+        "bajt": 90354,
+        "ido": "2026-10-29T21:33:05.831Z"
+      },
+      {
+        "ut": "terv2/foablak.png",
+        "bajt": 159882,
+        "ido": "2026-10-29T21:09:54.913Z"
+      },
+      {
+        "ut": "terv2/gyorssav.png",
+        "bajt": 10381,
+        "ido": "2026-10-29T21:09:45.399Z"
+      },
+      {
+        "ut": "terv2/futtatas_karanten.png",
+        "bajt": 122846,
+        "ido": "2026-10-29T20:59:54.253Z"
+      },
+      {
+        "ut": "terv2/napi.png",
+        "bajt": 120149,
+        "ido": "2026-10-29T20:58:56.157Z"
+      },
+      {
+        "ut": "terv2/riport.png",
+        "bajt": 82199,
+        "ido": "2026-10-29T20:50:11.843Z"
+      },
+      {
+        "ut": "terv2/futtatas.png",
+        "bajt": 114601,
+        "ido": "2026-10-29T20:50:10.448Z"
+      },
+      {
+        "ut": "terv2/belepo.png",
+        "bajt": 29032,
+        "ido": "2026-10-29T20:50:07.849Z"
+      },
+      {
+        "ut": "terv2/vazlat_v3.png",
+        "bajt": 144788,
+        "ido": "2026-10-29T19:47:30.642Z"
+      },
+      {
+        "ut": "terv2/vazlat_v2.png",
+        "bajt": 106355,
+        "ido": "2026-10-29T19:47:30.228Z"
+      },
+      {
+        "ut": "terv2/vazlat_v1.png",
+        "bajt": 140428,
+        "ido": "2026-10-29T19:47:29.937Z"
+      }
+    ]
+  },
+  "foto_app": [
+    {
+      "ut": "logo_otletek.svg",
+      "bajt": 2900,
+      "ido": "2026-12-07T21:45:55.695Z"
+    },
+    {
+      "ut": "logo.svg",
+      "bajt": 2202,
+      "ido": "2026-12-07T21:45:55.693Z"
+    },
+    {
+      "ut": "icons/maskable-512.png",
+      "bajt": 43549,
+      "ido": "2026-12-07T21:45:55.689Z"
+    },
+    {
+      "ut": "icons/icon-512.png",
+      "bajt": 56587,
+      "ido": "2026-12-07T21:45:55.687Z"
+    },
+    {
+      "ut": "icons/icon-192.png",
+      "bajt": 16146,
+      "ido": "2026-12-07T21:45:55.685Z"
+    },
+    {
+      "ut": "icons/apple-touch-icon.png",
+      "bajt": 14450,
+      "ido": "2026-12-07T21:45:55.684Z"
+    },
+    {
+      "ut": "favicon.png",
+      "bajt": 2351,
+      "ido": "2026-12-07T21:45:55.682Z"
+    }
+  ]
 }

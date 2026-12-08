@@ -17,6 +17,20 @@ ki.github = {
     .map((s) => { const [sha, szerzo, ido, uzenet] = s.split("\t"); return { sha, szerzo, ido, uzenet }; }),
 };
 
+// Foto: a gepen levo kepek (C:/Muhely/adat alatt) es az app sajat kepei (public/)
+import { readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+function kepek(gyoker, mely = 4) {
+  const ki = [];
+  const jar = (d, m) => { let l = []; try { l = readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of l) { const p = join(d, e.name);
+      if (e.isDirectory()) { if (m > 0 && !e.name.startsWith(".") && !e.name.startsWith("models--")) jar(p, m - 1); }
+      else if (/\.(jpe?g|png|gif|webp|heic|svg)$/i.test(e.name)) { const st = statSync(p); ki.push({ ut: relative(gyoker, p).split("\\").join("/"), bajt: st.size, ido: st.mtime.toISOString() }); } } };
+  jar(gyoker, mely); return ki.sort((a, b) => (a.ido < b.ido ? 1 : -1));
+}
+if (existsSync(MUHELY)) ki.foto = { hol: "C:/Muhely/adat", gepen: kepek(join(MUHELY, "adat")).slice(0, 60) };
+ki.foto_app = kepek(new URL("public", ITT).pathname.replace(/^\/([A-Za-z]:)/, "$1"), 2);
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

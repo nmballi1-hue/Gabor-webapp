@@ -1538,6 +1538,19 @@ const ESZK_MODUL = {
       el.append(h("h4", null, `Utolsó commitok · ${honnan}`));
       for (const c of lista) el.append(eszkSor(c.url ? eszkLink(c.uzenet, c.url) : c.uzenet, c.sha, `${c.szerzo} · ${eszkIdo(c.ido)}`));
     } },
+  "Fotó": { kod: "foto", mi: "Képek: a gépen (Műhely adat-mappa) lévők listája, és az app saját képei előnézettel. A gépen lévő képek nem kerülnek fel, csak a nevük.",
+    async rajzol(el, a) {
+      const app = a.foto_app || [];
+      el.append(h("h4", null, `Az app képei (${app.length})`));
+      const racs = h("div"); racs.style.cssText = "display:flex;flex-wrap:wrap;gap:8px";
+      for (const k of app) { const f = h("figure"); f.style.cssText = "margin:0;width:96px;font-size:.7rem;text-align:center";
+        const img = h("img"); img.src = "/" + k.ut; img.alt = k.ut; img.loading = "lazy"; img.style.cssText = "width:96px;height:96px;object-fit:contain;background:rgba(127,127,127,.1);border-radius:6px";
+        f.append(eszkLink("", "/" + k.ut)); f.firstChild.append(img); f.append(h("figcaption", null, k.ut.split("/").pop())); racs.append(f); }
+      el.append(racs);
+      const g = a.foto;
+      el.append(h("h4", null, g ? `A gépen: ${g.hol} (${g.gepen.length})` : "A gépen: nincs adat (a gyűjtő nem futott Gábor gépén)"));
+      for (const k of (g && g.gepen) || []) el.append(eszkSor(k.ut, null, `${Math.round(k.bajt / 1024)} KB · ${eszkIdo(k.ido)}`));
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];
