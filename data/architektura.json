@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "1845f93242ace92f",
+  "forras_hash": "27f72b8485b02043",
   "mappak": [
     {
       "path": "./",
@@ -163,8 +163,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 34236,
-      "lines": 112,
+      "bytes": 35779,
+      "lines": 114,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -233,8 +233,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 12494,
-      "lines": 410,
+      "bytes": 13032,
+      "lines": 429,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -254,15 +254,15 @@
     },
     {
       "path": "data/tobbletkeret.json",
-      "bytes": 1050,
-      "lines": 42,
+      "bytes": 1270,
+      "lines": 54,
       "leiras": "A Pro limit fölötti fizetős többletkeret (Usage credits) idősora EUR-ban; a claude_ora.mjs --extra írja, a token_elszamolas.mjs számol belőle (mért pénz).",
       "auto": null
     },
     {
       "path": "data/token_elszamolas.json",
-      "bytes": 6229,
-      "lines": 249,
+      "bytes": 6408,
+      "lines": 257,
       "leiras": "Generált (token_elszamolas.mjs): tokenek és lépések szakaszonként, hetente és naponta; az Órák fül mutatja.",
       "auto": null
     },
@@ -737,8 +737,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 103175,
-      "lines": 1644,
+      "bytes": 106621,
+      "lines": 1700,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },

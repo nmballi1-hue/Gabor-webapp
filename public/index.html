@@ -151,6 +151,15 @@
   .dd-cm.ag { border-left:3px solid var(--claude); }
   .dd-cm small { display:block; font-size:.7rem; opacity:.75; margin-bottom:1px; }
   #ddChatForm { display:flex; gap:6px; }
+  /* Mappa-fa a Chat All alatt: mappa = kinyithato, fajl = leiras + megnyitas */
+  #ddFaLista { max-height:420px; overflow-y:auto; font-size:.84rem; margin-top:6px; }
+  #ddFaLista details { margin-left:10px; }
+  #ddFaLista > details { margin-left:0; }
+  #ddFaLista summary { cursor:pointer; padding:2px 0; }
+  #ddFaLista .fa-fajl { margin-left:24px; }
+  #ddFaLista .fa-fajl > button { background:none; border:0; padding:2px 0; color:inherit; font:inherit; cursor:pointer; text-align:left; width:auto; }
+  #ddFaLista .fa-fajl > button:hover, #ddFaLista summary:hover { color:var(--accent, #e8a33d); }
+  #ddFaLista .fa-info { margin:2px 0 6px 14px; font-size:.78rem; color:var(--muted); }
   #ddChatForm textarea { min-height:40px; height:40px; margin:0; flex:1; font-size:.88rem; }
   .dd-agent .nm { font-weight:600; font-size:1.1rem; }
   .pill { display:inline-block; align-self:flex-start; font-size:.75rem; font-weight:600; border-radius:999px; padding:2px 10px; background:#edece6; color:#3e4250; white-space:nowrap; }
@@ -466,6 +475,9 @@
           <div class="card" id="ddChat"><span class="dd-cap">Chat All · közös beszélgetés (humánok és agentek)</span>
             <div id="ddChatList"><p class="sublabel" style="margin:0">Még nincs üzenet.</p></div>
             <form id="ddChatForm"><textarea id="ddChatInput" placeholder="Írj mindenkinek… (Enter: küldés)" maxlength="2000"></textarea><button type="submit">Küld</button></form>
+          </div>
+          <div class="card" id="ddFa"><span class="dd-cap">Mappák · a repó szerkezete</span>
+            <div id="ddFaLista"><p class="sublabel" style="margin:0">Betöltés…</p></div>
           </div>
         </aside>
       </div>
@@ -1077,7 +1089,7 @@ async function ddBetolt() {
     sel.value = dd.lancId || "";
     dd.t = dd.lancId ? await api(`/api/dd/lanc/${encodeURIComponent(dd.lancId)}`) : { agentek: lista.agentek, lanc: null, stadiumok: [], lepesek: [], esemenyek: [] };
     dd.tok = await api("/api/dd/tokenek").catch(() => null);
-    ddChatBetolt();
+    ddChatBetolt(); ddFaBetolt();
     ddRajzol(); ddTokenRajzol(); $("ddError").textContent = "";
     if (dd.gorgess) { dd.gorgess = false; ddFolytatasra(); }
   } catch (e) { $("ddError").textContent = e.message; }
@@ -1402,6 +1414,50 @@ function ddLepesReszlet(l, sajatEv) {
   if (!sajatEv.length) box.append(h("span", "sublabel", "Erre a lépésre még nincs naplóbejegyzés."));
   for (const e of [...sajatEv].reverse()) box.append(ddEvSor(e, false));
   return box;
+}
+
+// Mappa-fa (a Chat All alatt): a repó mappái és fájljai az architektúra-összefoglalóból (/api/architektura).
+// Mappára kattintva kinyílik, fájlra kattintva a leírása és a megnyitás (GitHub; a public/ fájlok az appban is).
+const FA_GITHUB = "https://github.com/nmballi1-hue/Gabor-webapp/blob/main/";
+async function ddFaBetolt() {
+  if (dd.fa) return;
+  const box = $("ddFaLista");
+  try {
+    const a = await api("/api/architektura"); dd.fa = true;
+    const gyoker = { mappak: {}, fajlok: [] }, leiras = {};
+    for (const m of a.mappak || []) leiras[m.path.replace(/\/$/, "")] = m.leiras;
+    for (const f of a.fajlok || []) {
+      const reszek = f.path.split("/"), nev = reszek.pop(); let cs = gyoker, ut = "";
+      for (const r of reszek) { ut = ut ? ut + "/" + r : r; cs = cs.mappak[r] ||= { mappak: {}, fajlok: [], ut }; }
+      cs.fajlok.push({ ...f, nev });
+    }
+    const rajzol = (cs) => {
+      const ki = [];
+      for (const nev of Object.keys(cs.mappak).sort()) {
+        const m = cs.mappak[nev], d = h("details"), sum = h("summary", null, `📁 ${nev}/`);
+        if (leiras[m.ut]) sum.title = leiras[m.ut];
+        d.append(sum);
+        if (leiras[m.ut]) d.append(h("div", "fa-info", leiras[m.ut]));
+        d.addEventListener("toggle", () => { if (d.open && !d.dataset.kesz) { d.dataset.kesz = 1; d.append(...rajzol(m)); } });
+        ki.push(d);
+      }
+      for (const f of cs.fajlok.sort((x, y) => x.nev.localeCompare(y.nev))) {
+        const sor = h("div", "fa-fajl"), b = h("button", null, `📄 ${f.nev}`); b.type = "button";
+        b.onclick = () => {
+          const volt = sor.querySelector(".fa-info"); if (volt) { volt.remove(); return; }
+          const info = h("div", "fa-info");
+          info.append(h("div", null, f.leiras || "nincs leírása"), h("div", null, `${f.lines ?? "?"} sor · ${Number(f.bytes || 0).toLocaleString("hu-HU")} bájt`));
+          const gh = h("a", null, "Megnyitás (GitHub) ↗"); gh.href = FA_GITHUB + f.path; gh.target = "_blank"; gh.rel = "noopener";
+          info.append(gh);
+          if (f.path.startsWith("public/")) { const app = h("a", null, " · az appban ↗"); app.href = "/" + f.path.slice(7); app.target = "_blank"; app.rel = "noopener"; info.append(app); }
+          sor.append(info);
+        };
+        sor.append(b); ki.push(sor);
+      }
+      return ki;
+    };
+    box.innerHTML = ""; box.append(...rajzol(gyoker));
+  } catch (e) { box.innerHTML = ""; box.append(h("p", "sublabel", "A mappa-fa nem tölthető be: " + e.message)); }
 }
 
 // Chat All: a közös beszélgetés (/api/dd/chat); az agentek a /api/dd/agent/chat-en írnak és olvasnak

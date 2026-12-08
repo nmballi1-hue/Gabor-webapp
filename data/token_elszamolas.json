@@ -1,6 +1,6 @@
 {
   "_mi": "generalt: node token_elszamolas.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:26:11.964Z",
+  "frissitve": "2026-12-08T01:38:04.758Z",
   "osszesen": {
     "terv": {
       "lepesek": 96,
@@ -9,25 +9,25 @@
       "api_usd": 9.83
     },
     "fejlesztes": {
-      "lepesek": 1208,
-      "tokenek": 290392467,
-      "kimenet": 837943,
-      "api_usd": 98.17
+      "lepesek": 1222,
+      "tokenek": 293428741,
+      "kimenet": 845496,
+      "api_usd": 99
     }
   },
   "ma": {
     "nap": "2026-12-08",
-    "lepesek": 427,
-    "tokenek": 98171976,
-    "kimenet": 275559,
-    "api_usd": 36.28
+    "lepesek": 441,
+    "tokenek": 101208250,
+    "kimenet": 283112,
+    "api_usd": 37.12
   },
   "penz": {
     "penznem": "EUR",
     "merve": {
       "tobbletkeret_eur": 3.68,
       "tobbletkeret_kezdet": "2026-12-07T23:41:58Z",
-      "leolvasva": "2026-12-08T01:26:11.135Z",
+      "leolvasva": "2026-12-08T01:38:03.734Z",
       "idosor": [
         {
           "ido": "2026-12-07T23:45:00Z",
@@ -48,12 +48,20 @@
         {
           "ido": "2026-12-08T01:26:11.135Z",
           "eur": 3.68
+        },
+        {
+          "ido": "2026-12-08T01:37:08.201Z",
+          "eur": 3.68
+        },
+        {
+          "ido": "2026-12-08T01:38:03.734Z",
+          "eur": 3.68
         }
       ]
     },
     "becsult": {
-      "api_usd": 108,
-      "api_eur": 92.88,
+      "api_usd": 108.83,
+      "api_eur": 93.59,
       "usd_eur": 0.86,
       "pro_aranyos_eur": 2.4,
       "pro_havidij_eur": 18,
@@ -181,12 +189,12 @@
       "munkamenet": "e39b7719",
       "kezdet": "2026-12-07T21:00:00Z",
       "veg": null,
-      "lepesek": 44,
-      "tokenek": 7596458,
-      "kimenet": 26044,
-      "api_usd": 3.02,
+      "lepesek": 58,
+      "tokenek": 10632732,
+      "kimenet": 33597,
+      "api_usd": 3.86,
       "elso": "2026-12-08T01:05:10.450Z",
-      "utolso": "2026-12-08T01:26:07.021Z"
+      "utolso": "2026-12-08T01:37:58.352Z"
     }
   ],
   "hetek": {
@@ -212,10 +220,10 @@
         "api_usd": 1.14
       },
       "fejlesztes": {
-        "lepesek": 811,
-        "tokenek": 192704320,
-        "kimenet": 528984,
-        "api_usd": 65.65
+        "lepesek": 825,
+        "tokenek": 195740594,
+        "kimenet": 536537,
+        "api_usd": 66.49
       }
     }
   },
@@ -233,10 +241,10 @@
       "api_usd": 25.56
     },
     "2026-12-08": {
-      "lepesek": 427,
-      "tokenek": 98171976,
-      "kimenet": 275559,
-      "api_usd": 36.28
+      "lepesek": 441,
+      "tokenek": 101208250,
+      "kimenet": 283112,
+      "api_usd": 37.12
     },
     "2026-12-07": {
       "lepesek": 400,
