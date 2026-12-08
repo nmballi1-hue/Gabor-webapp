@@ -1178,7 +1178,11 @@ function ddRajzol() {
       ddGomb("Elég, jöhet a beállítás", () => ddTrigger("T_ELEG", L.id), ""));
     if (fut && a === "beallitas" && !st.beallitas[`jovahagyta_${en}`])
       acts.append(ddGomb("Terv és beállítás jóváhagyása", () => ddTrigger("T_JOVAHAGY", L.id), ""));
-    if (fut && a === "beallitas" && st.beallitas[`jovahagyta_${en}`]) acts.append(h("span", "sublabel", `Jóváhagytad – ${DD_NEV[masik]} jóváhagyására vár.`));
+    if (fut && a === "beallitas" && st.beallitas[`jovahagyta_${en}`]) {
+      acts.append(h("span", "sublabel", `Jóváhagytad – ${DD_NEV[masik]} jóváhagyására vár.`));
+      if (t.egyszeri_kivetel === en)   // egyszeri kivétel erre a láncra: egyedül is átviheted (a naplóban látszik)
+        acts.append(ddGomb(`Átvitel a fejlesztésbe ${DD_NEV[masik]} nélkül (egyszeri kivétel)`, () => ddTrigger("T_JOVAHAGY", L.id), ""));
+    }
     if (fut && a !== "tervezes") acts.append(ddGomb("Vissza egy stádiummal", () => ddTrigger("T_VISSZA", L.id, {}, "Miért mentek vissza? (kötelező)")));
   }
 

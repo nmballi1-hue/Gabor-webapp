@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "b29a7c8455a60188",
+  "forras_hash": "e7b8cb8b886551c5",
   "mappak": [
     {
       "path": "./",
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/claude_orak.json",
-      "bytes": 11250,
-      "lines": 366,
+      "bytes": 11474,
+      "lines": 374,
       "leiras": "Claude munkamenetei (kezdet, vég, megjegyzés); a claude_ora.mjs írja.",
       "auto": null
     },
@@ -351,8 +351,8 @@
     },
     {
       "path": "functions/_dd.js",
-      "bytes": 16392,
-      "lines": 298,
+      "bytes": 16811,
+      "lines": 302,
       "leiras": "Double-Double motor: jogosultság (humán leképezés, agent-token hash), lánc/lépés beolvasás, var_ra-ellenőrzés (kör is), új lánc/lépés/agent, napló; ötlet ↔ lánc (dd_otlet_lanc), folytatási pont, lépés-eredet (⚙ ✎ ℹ ⇄).",
       "auto": "Double-Double motor: kozos segedek a dd API-nak (jogosultsag, beolvasas, allapotgepek, naplo). A sema a generalt _dd_sema.js-bol jon (node dd_gen.mjs) - itt csak a viselkedes el."
     },
@@ -393,8 +393,8 @@
     },
     {
       "path": "functions/_dd_trigger.js",
-      "bytes": 14204,
-      "lines": 248,
+      "bytes": 14165,
+      "lines": 245,
       "leiras": "Double-Double: a humán triggerek egy központi helye – cél feloldása, indoklás, lánc-állapot, stádium, jogosultság (ki), feltétel, állapotátmenet és napló (alkalmazva / elutasítva). T_JOVAHAGY csak mindkét humánnal.",
       "auto": "Double-Double: a human triggerek EGY kozponti helye (POST /api/dd/trigger). Sorrend: cel feloldasa -> indoklas -> lanc-allapot -> stadium -> jogosultsag (ki) -> feltetel -> atmenet + naplo. Minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul."
     },
@@ -701,8 +701,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 100916,
-      "lines": 1586,
+      "bytes": 101200,
+      "lines": 1590,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },

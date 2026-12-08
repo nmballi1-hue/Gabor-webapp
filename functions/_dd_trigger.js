@@ -2,12 +2,9 @@
 // Sorrend: cel feloldasa -> indoklas -> lanc-allapot -> stadium -> jogosultsag (ki) -> feltetel -> atmenet + naplo.
 // Minden dontes (alkalmazva / elutasitva) a dd_trigger_naplo-ba kerul.
 import { TRIGGEREK, STADIUMOK } from "./_dd_sema.js";
-import { lanc as lancOlvas, lancTeljes, naploSor, varRaHiba, vegrehajtoHiba } from "./_dd.js";
+import { lanc as lancOlvas, lancTeljes, naploSor, varRaHiba, vegrehajtoHiba, EGYSZERI_KIVETEL } from "./_dd.js";
 
 const MOST = "datetime('now')";
-// Egyszeri kivetel a ket humanos jovahagyas alol: lanc -> aki egyedul is atviheti a fejlesztesbe (a naploban latszik).
-// Gabor kerese, 2026-12-08: "most az egyszer ne kelljen" (Browser agent, a fejlesztes probaja). Hasznalat utan torolheto.
-const EGYSZERI_KIVETEL = { "DD-2026-12-07-02": "gabor" };
 
 class Elutasit {
   constructor(status, ok) { this.status = status; this.ok = ok; }
