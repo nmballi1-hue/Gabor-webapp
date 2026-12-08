@@ -487,7 +487,7 @@
               <select id="ddWebModell"><option value="haiku">haiku (gyors, olcsó)</option><option value="sonnet">sonnet (alaposabb)</option></select>
               <button type="submit">Indítás</button></div>
           </form>
-          <div class="sor" style="margin:8px 0"><button type="button" class="ghost small" id="ddWebErtesit">Értesítések bekapcsolása</button> <span class="sublabel" id="ddWebErtesitAll"></span></div>
+          <div class="sor" style="margin:8px 0"><button type="button" class="ghost small" id="ddWebErtesit">Értesítések bekapcsolása</button> <button type="button" class="ghost small" id="ddWebProba">Próba-értesítés</button> <span class="sublabel" id="ddWebErtesitAll"></span></div>
           <div id="ddWebLista"></div>
         </div>
       </aside>
@@ -1506,6 +1506,13 @@ $("ddWebErtesit").onclick = async () => {
     await api("/api/dd/push", { method: "POST", body: uj.toJSON() });
     ertesitAllapot();
   } catch (x) { alert("Az értesítés nem kapcsolható be: " + x.message); }
+};
+$("ddWebProba").onclick = async () => {
+  try {
+    const r = await api("/api/dd/push/proba", { method: "POST", body: {} });
+    if (!r.reszletek.length) return alert("Nincs feliratkozásod: előbb kapcsold be az értesítést.");
+    alert(r.reszletek.map(x => `${x.szolgaltato}: ${x.status}${x.status >= 200 && x.status < 300 ? " – elküldve, pár másodpercen belül jönnie kell" : " – " + (x.valasz || "hiba")}`).join(" | "));
+  } catch (x) { alert(x.message); }
 };
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.nyisd === "web") ddPanelNyit("web"); });
 

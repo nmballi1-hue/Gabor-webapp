@@ -9,7 +9,7 @@
     "Ami a repóban él és a deployjal frissül (data/), azt Claude belépés nélkül írhatja: így mér a Claude-óra.",
     "Agent először az ARCHITEKTURA.md-t olvassa; a kódot csak célzottan (node architektura.mjs keres <szó>)."
   ],
-  "forras_hash": "e7b8cb8b886551c5",
+  "forras_hash": "4ab2ed23e069147a",
   "mappak": [
     {
       "path": "./",
@@ -70,6 +70,10 @@
     {
       "path": "functions/api/dd/otlet/",
       "leiras": "Ötlet → Műhely: egy ötlet láncának megnyitása vagy létrehozása (ötletenként legfeljebb egy lánc)."
+    },
+    {
+      "path": "functions/api/dd/push/",
+      "leiras": null
     },
     {
       "path": "functions/api/ideas/",
@@ -155,8 +159,8 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 31924,
-      "lines": 109,
+      "bytes": 32550,
+      "lines": 110,
       "leiras": "A két fejlesztő agent (Gábor és Dani Claude-ja) közös felülete: teendők, projekt-összefoglaló, szabályok, állapot, napló/üzenetek, és a végén a közösen jóváhagyott ötletek listája (ebből indulj ki).",
       "auto": null
     },
@@ -274,8 +278,8 @@
     },
     {
       "path": "dd/proba_minta.mjs",
-      "bytes": 14891,
-      "lines": 200,
+      "bytes": 15123,
+      "lines": 202,
       "leiras": "A 8. lépés: a minta lánc végigjátszása a helyi D1-en (két humán + Gábor builder agentje: tervezés, beállítás két jóváhagyással, fejlesztés var_ra-sorrendben, vészleállítás futó lépés közben). npm run dd:proba:local – csak helyben.",
       "auto": "Double-Double 8. lepes: a minta lanc vegigjatszasa a helyi D1-en (ket human + Gabor builder agentje). Elotte: npm run dev (http://localhost:8788) es .dev.vars. Inditas: npm run dd:proba:local (az torli a helyi dd_* adatot, ujrairja a minta lancot, aztan ezt futtatja). Elesben SOHA."
     },
@@ -400,8 +404,8 @@
     },
     {
       "path": "functions/_push.js",
-      "bytes": 3684,
-      "lines": 56,
+      "bytes": 4197,
+      "lines": 60,
       "leiras": "Web Push VAPID-dal, adat nélkül (csak csenget; a sw.js olvassa ki, mi lett kész). Kulcsok: VAPID_PUBLIC, VAPID_PRIVATE (Cloudflare-titok).",
       "auto": "Web Push (VAPID, RFC 8292) adat nelkul: a szerver csak \"csenget\", a service worker a /api/dd/kereses-bol olvassa ki, mi lett kesz (igy nem kell a push-uzenetet titkositani). Kulcsok (Cloudflare-titok / .dev.vars): VAPID_PUBLIC  - a nyilvanos kulcs, base64url (65 bajt, 0x04 + x + y) - a bongeszo ezzel iratkozik fel"
     },
@@ -509,6 +513,13 @@
       "lines": 14,
       "leiras": "POST: az ötlet Műhely-lánca – ha van, azt adja, ha nincs, létrehozza (cím és cél az ötletből) és összeköti; {lanc_id, uj}.",
       "auto": "Double-Double: egy otlet megnyitasa a Muhelyben (POST /api/dd/otlet/<otlet-id>). Ha az otletnek mar van lanca, azt adja vissza; ha nincs, letrehozza (cim es cel az otletbol) es osszekoti. Valasz: {lanc_id, uj} - a felulet erre valt a Muhely fulre es a folytatasi ponthoz gorget."
+    },
+    {
+      "path": "functions/api/dd/push/proba.js",
+      "bytes": 403,
+      "lines": 10,
+      "leiras": null,
+      "auto": "Proba-ertesites (human): POST - a hivo sajat feliratkozasaira most csenget, es visszaadja, mit valaszolt a push-szolgaltato."
     },
     {
       "path": "functions/api/dd/push.js",
@@ -701,8 +712,8 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 101200,
-      "lines": 1590,
+      "bytes": 101769,
+      "lines": 1597,
       "leiras": "A teljes felület: belépés, Ötletek, Üzenetek, Órák, Architektúra fül, és a Műhely (Double-Double) fül (az URL végén #dd közvetlenül ide nyit: csomópont mező, agentek, napló, vezérlőpult vészleállítóval) – HTML, CSS és JS egy fájlban.",
       "auto": null
     },
@@ -868,6 +879,13 @@
         "POST"
       ],
       "file": "functions/api/dd/otlet/[id].js"
+    },
+    {
+      "route": "/api/dd/push/proba",
+      "methods": [
+        "POST"
+      ],
+      "file": "functions/api/dd/push/proba.js"
     },
     {
       "route": "/api/dd/push",

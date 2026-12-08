@@ -38,18 +38,22 @@ async function vapidJwt(k, aud) {
   return `${alairando}.${b64u(sig)}`;
 }
 
-// Mindenkinek csenget, aki feliratkozott; a lejart feliratkozast (404/410) torli. Visszaad: {kuldve, hiba}.
-export async function pushMindenkinek(env) {
+// Csenget mindenkinek, aki feliratkozott (ki: csak az o feliratkozasai); a lejart feliratkozast (404/410) torli.
+// Visszaad: {kuldve, hiba, reszletek: [{szolgaltato, status, valasz}]} - a Proba-ertesites gomb ezt mutatja.
+export async function pushMindenkinek(env, ki = null) {
   const k = await vapidKulcs(env);
-  const { results } = await env.DB.prepare("SELECT endpoint FROM dd_push").all();
+  const { results } = await (ki ? env.DB.prepare("SELECT endpoint FROM dd_push WHERE ki = ?").bind(ki) : env.DB.prepare("SELECT endpoint FROM dd_push")).all();
   let kuldve = 0, hiba = 0;
+  const reszletek = [];
   for (const { endpoint } of results) {
+    const szolgaltato = new URL(endpoint).host;
     try {
       const jwt = await vapidJwt(k, new URL(endpoint).origin);
-      const r = await fetch(endpoint, { method: "POST", headers: { Authorization: `vapid t=${jwt}, k=${k.pub}`, TTL: "86400", Urgency: "normal", "Content-Length": "0" } });
+      const r = await fetch(endpoint, { method: "POST", headers: { Authorization: `vapid t=${jwt}, k=${k.pub}`, TTL: "86400", Urgency: "high", "Content-Length": "0" } });
       if (r.status === 404 || r.status === 410) await env.DB.prepare("DELETE FROM dd_push WHERE endpoint = ?").bind(endpoint).run();
       if (r.ok) kuldve++; else hiba++;
-    } catch { hiba++; }
+      reszletek.push({ szolgaltato, status: r.status, valasz: r.ok ? "" : (await r.text().catch(() => "")).slice(0, 300) });
+    } catch (e) { hiba++; reszletek.push({ szolgaltato, status: 0, valasz: String(e && e.message || e).slice(0, 300) }); }
   }
-  return { kuldve, hiba };
+  return { kuldve, hiba, reszletek };
 }
