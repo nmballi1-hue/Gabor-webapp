@@ -1,9 +1,15 @@
 {
   "_mi": "generalt: node eszkozok_adat.mjs (kezzel ne szerkeszd)",
-  "frissitve": "2026-12-08T01:52:07.704Z",
+  "frissitve": "2026-12-08T01:52:10.348Z",
   "github": {
     "repo": "https://github.com/nmballi1-hue/Gabor-webapp",
     "commitok": [
+      {
+        "sha": "9d3ca3e",
+        "szerzo": "Claude (Gabor megbizasabol)",
+        "ido": "2026-12-08T02:52:09+01:00",
+        "uzenet": "Eszkozok: ReadMe AI modul (Muhely deklaracio, a webapp CLAUDE.md-je)"
+      },
       {
         "sha": "03fc739",
         "szerzo": "Claude (Gabor megbizasabol)",
@@ -117,12 +123,6 @@
         "szerzo": "Claude (Gabor megbizasabol)",
         "ido": "2026-12-08T00:50:45+01:00",
         "uzenet": "Token-elszamolas frissitve"
-      },
-      {
-        "sha": "e662567",
-        "szerzo": "Claude (Gabor megbizasabol)",
-        "ido": "2026-12-08T00:50:16+01:00",
-        "uzenet": "Muhely: a figyelo tervez (@claude tervezd), a gazda orchestratora lepest vehet fel"
       }
     ]
   },
@@ -967,5 +967,9 @@
       ],
       "allapot": "- **Helyi agent** (Dani Claude-ja, 2026-12-07): issue + `agent` címke → Dani gépén a helyi modell (gemma-4-12b-heretic, Ollama) Aiderrel megcsinálja, és PR-t nyit (a `main`-re nem ír). Leírás és beállítás: `agent/README.md`. Dani gépén az `agent/telepit.ps1` állítja be (Ollama, Python, Aider, runner `helyi-agent` címkével). LM Studio nem kell (Dani kérése).\n- **Fülek:** Ötletek (jóváhagyás → GitHubra – Dani), Üzenetek (Dani), Órák (vállalás, stopper, Claude-óra, kézi órák – Gábor Claude-ja), Architektúra (Gábor Claude-ja), Műhely (Double-Double – Gábor Claude-ja).\n- **Telepíthető app** (manifest, service worker – Dani); ikonok az új logóból (`public/logo.svg`, Dani és Gábor nevével).\n- Az egyszeri `delete-all-ideas.yml` lefutott és törölve (Dani Claude-ja, 2026-12-05)."
     }
+  },
+  "readme_human": {
+    "hol": "C:/Muhely/OLVASSEL.md",
+    "szoveg": "# Műhely — vezérlőpult\n\nEz a mappa a projektek **fölött** áll. Nem tartalmaz adatot és nem ismer\negyetlen munkafüzet belsejét sem: csak azt tudja, hogy melyik projekt hol\nlakik, és milyen parancs-ID-ket lehet nekik küldeni.\n\n```\nC:\\Muhely\\\n    projektek.json   a nyilvántartás: név, gyökér, munkafüzet, láncok\n    muhely.py        a pult (parancssor)\n    muhely.bat       menü — dupla kattintásra\n    lanc.bat         a teljes Dió kör egy kattintással\n    export.bat       csak a közös mappa újraírása\n    allapot.bat      hol tart minden\n    ellenoriz.bat    mind a négy projekt ellenőrzése\n```\n\n## Miért így\n\n**A whitelist nem itt van, hanem a munkafüzetekben.** Minden munkafüzetben\náll egy `modApi` modul, benne a parancsok katalógusa (`\"ID|modul.eljárás|leírás\"`).\nA pult csak egy ID-t küld — szabad eljárásnevet soha. Ha egy projekt belül\nátalakul, a pult nem törik el; ha egy parancs megszűnik, a munkafüzet\nmondja meg, nem a pult találgat.\n\n**A pult nem épít saját kézből.** Az `epit` parancs a projekt saját\n`builder.py`-ját hívja, a projekt gyökeréből. Így a build minden\nbiztonsági lépése (backup, önteszt, rollback) érvényben marad.\n\n**A Metriarch munkafüzethez nem nyúl.** A nyilvántartásban `api: false`;\nahhoz kizárólag a saját `builder.py`-ján keresztül dolgozunk.\n\n## Használat\n\n```\npython muhely.py lista                      mi van a nyilvántartásban\npython muhely.py allapot                    build, staging, export állapot\npython muhely.py ellenoriz [projekt]        a projektek saját ellenőrzése\npython muhely.py epit <projekt>             approve-all + build + export\npython muhely.py nyit <projekt>             megnyitás Excelben\npython muhely.py parancsok <projekt>        mit tud a munkafüzet\npython muhely.py futtat <projekt> <PARANCS> [időszak]\npython muhely.py lanc [dio|export] [időszak]\n```\n\nA `lanc dio` az a sorrend, ami eddig csak beszélgetésben létezett:\n\n```\ndio_db     SZAMOLAS\ndio_db     EXPORT_CSV      ->  C:\\Dio_Export\nstand      SZAMOLAS\nstand      EXPORT_CSV      ->  C:\\Dio_Export\ndashboard  FRISSITES       <-  C:\\Dio_Export\n```\n\nHa egy lépés elbukik, a lánc **megáll** — a többi nem fut le. Egy rossz\nexportra épülő KPI rosszabb, mint a hiányzó KPI.\n\n## A visszaút\n\nMinden parancs JSON-t ad vissza, és ugyanazt kiírja a projekt\n`exports\\run_status.json` fájljába is:\n\n```json\n{\"command\":\"EXPORT_CSV\",\"status\":\"Success\",\"message\":\"modMetrika.ExportCsv\",\n \"ms\":1840,\"workbook\":\"Dio_DB_2026.xlsm\",\"time\":\"2026-09-27 08:12:03\"}\n```\n\nEz azért számít, mert a futásidejű hiba így **szövegként** marad meg, nem\nképernyőképen. Amit a pult futtat, azt utólag el lehet olvasni.\n"
   }
 }

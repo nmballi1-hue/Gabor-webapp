@@ -55,6 +55,9 @@ const cmd = (() => { try { return readFileSync(new URL("CLAUDE.md", ITT), "utf8"
 const allapot = (/## Állapot[^\n]*\n([\s\S]*?)\n## /.exec(cmd) || [])[1] || "";
 ki.readme_ai = { deklaracio: dbl && dbl.readme_ai || null, claude_md: { fejezetek: [...cmd.matchAll(/^## (.+)$/gm)].map((m) => m[1]), allapot: allapot.trim().slice(0, 6000) } };
 
+// ReadMe human: az Olvassel leiras (C:/Muhely/OLVASSEL.md)
+try { ki.readme_human = { hol: "C:/Muhely/OLVASSEL.md", szoveg: readFileSync(join(MUHELY, "OLVASSEL.md"), "utf8").slice(0, 20000) }; } catch { /* nincs a gepen */ }
+
 const out = new URL("data/eszkozok.json", ITT);
 const regi = olvas(out) || {};
 for (const k of Object.keys(regi)) if (!(k in ki) && !k.startsWith("_") && k !== "frissitve") ki[k] = regi[k];   // ami a gepen most nem erheto el, marad

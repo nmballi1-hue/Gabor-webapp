@@ -1585,6 +1585,11 @@ const ESZK_MODUL = {
         for (const f of c.fejezetek) el.append(eszkSor(f, "##"));
         if (c.allapot) el.append(h("h4", null, "Állapot"), h("pre", null, c.allapot)); }
     } },
+  "ReadMe humán": { kod: "readme_human", mi: "Az emberi nyelvű leírás (Olvassel): mi ez a környezet, hogyan használd.",
+    async rajzol(el, a) {
+      const r = a.readme_human; if (!r) { el.append(h("p", "sublabel", "Nincs adat (a gyűjtő nem futott Gábor gépén).")); return; }
+      el.append(h("p", "sublabel", r.hol), h("pre", null, r.szoveg));
+    } },
 };
 async function eszkBetolt(kod) {
   const nev = Object.keys(ESZK_MODUL).find(n => ESZK_MODUL[n].kod === kod), m = ESZK_MODUL[nev];
