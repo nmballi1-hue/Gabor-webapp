@@ -112,3 +112,4 @@ Ebből indulj ki: ezek a jóváhagyott ötletek, ezek szerint fejlesztjük az ap
 - **Kepszerkeszto integralasa lokalis futtatassal** (daniel, 2026-12-07): [ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md](ideas/0010-kepszerkeszto-integralasa-lokalis-futtatassal.md)
 - **Local AI agent integralasa** (daniel, 2026-12-07): [ideas/0011-local-ai-agent-integralasa.md](ideas/0011-local-ai-agent-integralasa.md)
 - **Browser agent** (gabor, 2026-12-07): [ideas/0012-browser-agent.md](ideas/0012-browser-agent.md)
+- **Dzsuva pince** (daniel, 2026-12-10): [ideas/0013-dzsuva-pince.md](ideas/0013-dzsuva-pince.md)
